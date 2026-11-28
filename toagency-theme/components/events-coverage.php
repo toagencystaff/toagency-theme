@@ -12,6 +12,8 @@ $ec_k = $ec_i[$ec_lang];
 $ec_groups = array(
   'it' => array(
     array("Milano","Milan","Milan","Milán",false,'milano'),
+    array("Bergamo","Bergamo","Bergame","Bérgamo",false,'bergamo'),
+    array("Brescia","Brescia","Brescia","Brescia",false,'brescia'),
     array("Roma","Rome","Rome","Roma",false,'roma'),
     array("Torino","Turin","Turin","Turín",true,'torino'),
     array("Genova","Genoa","Gênes","Génova",false,'genova'),
@@ -19,10 +21,15 @@ $ec_groups = array(
     array("Rimini","Rimini","Rimini","Rímini",false,'rimini'),
     array("Emilia-Romagna","Emilia-Romagna","Émilie-Romagne","Emilia-Romaña"),
     array("Verona","Verona","Vérone","Verona",false,'verona'),
+    array("Venezia","Venice","Venise","Venecia",false,'venezia'),
+    array("Padova","Padua","Padoue","Padua",false,'padova'),
     array("Veneto","Veneto","Vénétie","Véneto"),
     array("Firenze","Florence","Florence","Florencia",false,'firenze'),
     array("Toscana","Tuscany","Toscane","Toscana"),
     array("Napoli","Naples","Naples","Nápoles",false,'napoli'),
+    array("Bari","Bari","Bari","Bari",false,'bari'),
+    array("Palermo","Palermo","Palerme","Palermo",false,'palermo'),
+    array("Catania","Catania","Catane","Catania",false,'catania'),
   ),
   'fr' => array(
     array("Parigi","Paris","Paris","París",true,'parigi'),

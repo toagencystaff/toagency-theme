@@ -3064,5 +3064,544 @@ return array(
   ),
 ),
 
+'bari' => array(
+  'slug'  => $L("bari", "bari", "bari", "bari"),
+  'name'  => $L("Bari", "Bari", "Bari", "Bari"),
+  'seo_title' => $L("Staff per eventi a Bari: Fiera del Levante, congressi, concerti | TOAgency", "Event staff in Bari: Fiera del Levante, conferences, concerts | TOAgency", "Personnel événementiel à Bari : Fiera del Levante, congrès, concerts | TOAgency", "Personal para eventos en Bari: Fiera del Levante, congresos, conciertos | TOAgency"),
+  'seo_desc' => $L("Hostess, steward, bar, foto e video, crew e logistica per eventi a Bari: Fiera del Levante, Teatro Petruzzelli, Stadio San Nicola. TOA Events: un referente, un preventivo.", "Hostesses, stewards, bar, photo and video, crew and logistics for events in Bari: Fiera del Levante, Teatro Petruzzelli, San Nicola Stadium. TOA Events: one contact, one quote.", "Hôtesses, stewards, bar, photo et vidéo, équipes et logistique pour événements à Bari : Fiera del Levante, Teatro Petruzzelli, stade San Nicola. TOA Events : un seul interlocuteur.", "Azafatas, stewards, bar, foto y vídeo, equipos y logística para eventos en Bari: Fiera del Levante, Teatro Petruzzelli, estadio San Nicola. TOA Events: un solo presupuesto."),
+  'h1'    => $L("Staff e servizi per eventi a Bari", "Event staff and services in Bari", "Personnel et services pour événements à Bari", "Personal y servicios para eventos en Bari"),
+  'intro' => $L("Fiere, congressi, concerti e lanci di prodotto: a Bari e in tutta la Puglia, con personale sul posto e un unico referente. Dalle hostess alla crew tecnica, un solo preventivo.", "Trade shows, conferences, concerts and product launches: in Bari and across Apulia, with local staff and a single point of contact. From hostesses to technical crew, one quote.", "Salons, congrès, concerts et lancements de produit : à Bari et dans toutes les Pouilles, avec du personnel sur place et un seul interlocuteur. Des hôtesses aux équipes techniques, un seul devis.", "Ferias, congresos, conciertos y lanzamientos: en Bari y en toda Apulia, con personal local y un único interlocutor. De las azafatas al equipo técnico, un único presupuesto."),
+  // 28/11/2026 fase 3d (TEMA SEO AI EVENTI 2): città scelta per hostess/steward già nel database. Tariffa di partenza Italia €129, avviso IVA in tutte le lingue.
+  'price' => $L("Hostess, steward e promoter a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Altri profili su preventivo.", "Hostesses, stewards and promoters from €129 per person per day (VAT is charged only to Italian clients subject to VAT). Other profiles on request.", "Hôtesses, stewards et promoteurs à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Autres profils sur demande.", "Azafatas, stewards y promotores desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Otros perfiles bajo petición."),
+  'v_eyebrow' => $L("Le sedi", "Venues", "Les lieux", "Las sedes"),
+  'v_heading' => $L("Dove lavoriamo a Bari", "Where we work in Bari", "Où nous intervenons à Bari", "Dónde trabajamos en Bari"),
+  'v_sub'     => $L("Alcune sedi ed eventi della città, con le pagine di approfondimento.", "Some of the city's venues and events, with in-depth pages.", "Quelques lieux et événements de la ville, avec les pages détaillées.", "Algunas sedes y eventos de la ciudad, con las páginas de detalle."),
+  'venues' => array(
+    array(
+      'n' => $L("Fiera del Levante", "Fiera del Levante", "Fiera del Levante", "Fiera del Levante"),
+      'd' => $L("Il quartiere fieristico sul lungomare, sede della Campionaria di settembre e di saloni di settore: stand da presidiare, accoglienza dei visitatori, staff multilingue.", "The seafront exhibition grounds, home to the September international fair and sector shows: booths to staff, visitor welcome, multilingual staff.", "Le parc des expositions du front de mer, qui accueille la grande foire de septembre et des salons professionnels : stands à animer, accueil des visiteurs, personnel multilingue.", "El recinto ferial junto al mar, sede de la gran feria de septiembre y de salones sectoriales: stands que atender, recepción de visitantes, personal multilingüe."),
+      'own' => 'fiere',
+      'l'   => $L("Personale per fiere e saloni", "Trade show staff", "Personnel pour salons", "Personal para ferias"),
+    ),
+    array(
+      'n' => $L("Teatro Petruzzelli", "Teatro Petruzzelli", "Teatro Petruzzelli", "Teatro Petruzzelli"),
+      'd' => $L("Serate di gala, eventi istituzionali e aziendali: accoglienza degli ospiti, guardaroba, gestione delle liste.", "Gala evenings, institutional and corporate events: guest welcome, cloakroom, guest list management.", "Soirées de gala, événements institutionnels et d'entreprise : accueil des invités, vestiaire, gestion des listes.", "Veladas de gala, actos institucionales y corporativos: recepción de invitados, guardarropa, gestión de listas."),
+    ),
+    array(
+      'n' => $L("Stadio San Nicola e grandi concerti", "San Nicola Stadium and major concerts", "Stade San Nicola et grands concerts", "Estadio San Nicola y grandes conciertos"),
+      'd' => $L("Concerti ed eventi con grande pubblico: hospitality, attivazioni dei brand, accoglienza di ospiti e sponsor.", "Concerts and large-crowd events: hospitality, brand activations, guest and sponsor reception.", "Concerts et événements à grand public : hospitalité, activations de marque, accueil des invités et des sponsors.", "Conciertos y eventos multitudinarios: hospitality, activaciones de marca, recepción de invitados y patrocinadores."),
+      'link' => 'staff-concerti-festival-tour-musicali-italia',
+      'l'    => $L("Staff per concerti e festival", "Concert and festival staff", "Personnel pour concerts et festivals", "Personal para conciertos y festivales"),
+    ),
+    array(
+      'n' => $L("Congressi e convention", "Conferences and conventions", "Congrès et conventions", "Congresos y convenciones"),
+      'd' => $L("Congressi medici e aziendali negli hotel e nei centri congressi della città: accrediti, assistenza in sala, accoglienza dei relatori.", "Medical and corporate conferences in the city's hotels and conference centres: accreditation, room assistance, speaker welcome.", "Congrès médicaux et d'entreprise dans les hôtels et centres de congrès de la ville : accréditations, assistance en salle, accueil des intervenants.", "Congresos médicos y corporativos en los hoteles y centros de congresos de la ciudad: acreditaciones, asistencia en sala, recepción de ponentes."),
+      'own' => 'staff',
+      'l'   => $L("Staff per eventi e congressi", "Event and conference staff", "Personnel pour événements et congrès", "Personal para eventos y congresos"),
+    ),
+  ),
+  's_eyebrow' => $L("I servizi", "Services", "Les services", "Los servicios"),
+  's_heading' => $L("Tutto quello che serve per un evento a Bari", "Everything you need for an event in Bari", "Tout ce qu'il faut pour un événement à Bari", "Todo lo que necesita un evento en Bari"),
+  'x_eyebrow' => $L("Approfondimenti", "More on Bari", "Pour aller plus loin", "Más información"),
+  'x_hostess' => array(
+    'link' => 'hostess-steward',
+    'n'    => $L("Hostess e steward per eventi", "Hostesses and stewards for events", "Hôtesses et stewards pour événements", "Azafatas y stewards para eventos"),
+    'd'    => $L("La pagina TOAgency dedicata a hostess e steward: servizi, eventi e domande frequenti.", "The TOAgency page dedicated to hostesses and stewards: services, events and FAQ.", "La page TOAgency consacrée aux hôtesses et stewards : services, événements et questions fréquentes.", "La página de TOAgency dedicada a azafatas y stewards: servicios, eventos y preguntas frecuentes."),
+  ),
+  'f_eyebrow' => $L("Domande frequenti", "FAQ", "Questions fréquentes", "Preguntas frecuentes"),
+  'f_heading' => $L("Eventi a Bari: le domande più comuni", "Events in Bari: common questions", "Événements à Bari : les questions courantes", "Eventos en Bari: las preguntas más comunes"),
+  'faq' => array(
+    array(
+      'q' => $L("Per quali eventi a Bari fornite personale?", "Which events in Bari do you provide staff for?", "Pour quels événements à Bari fournissez-vous du personnel ?", "¿Para qué eventos en Bari proporcionáis personal?"),
+      'a' => $L("Per fiere e saloni, congressi e convention, eventi aziendali e presentazioni di prodotto. Dalla scelta delle figure alla gestione sul posto, ti segue un unico referente.", "For trade shows and exhibitions, conferences and conventions, corporate events and product launches. From choosing the roles to running things on site, a single contact looks after you.", "Pour les salons et expositions, congrès et conventions, événements d'entreprise et lancements de produit. Du choix des profils à la gestion sur place, un seul interlocuteur vous suit.", "Para ferias y salones, congresos y convenciones, eventos corporativos y presentaciones de producto. Desde la elección de los perfiles hasta la gestión en el lugar, te acompaña un único interlocutor."),
+    ),
+    array(
+      'q' => $L("Quanto costa il personale per un evento a Bari?", "How much does event staff cost in Bari?", "Combien coûte le personnel pour un événement à Bari ?", "¿Cuánto cuesta el personal para un evento en Bari?"),
+      'a' => $L("Hostess, steward, promoter e supporto fiera: a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Per camerieri, barman e altri profili qualificati dipende da mansioni, durata e livello di autonomia richiesto: indicaci anche il tuo budget e ti proponiamo la soluzione migliore.", "Hostesses, stewards, promoters and trade show support: from €129 per person per day (VAT is charged only to Italian clients subject to VAT). For waiters, bartenders and other qualified profiles it depends on the tasks, the duration and the autonomy required: tell us your budget too and we will suggest the best solution.", "Hôtesses, stewards, promoteurs et renfort sur salon : à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Pour les serveurs, barmans et autres profils qualifiés, cela dépend des missions, de la durée et de l'autonomie demandée : indiquez-nous aussi votre budget et nous vous proposerons la meilleure solution.", "Azafatas, stewards, promotores y apoyo en feria: desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Para camareros, barmans y otros perfiles cualificados depende de las tareas, la duración y la autonomía requerida: indícanos también tu presupuesto y te proponemos la mejor solución."),
+    ),
+    array(
+      'q' => $L("Coprite solo Bari?", "Do you only cover Bari?", "Intervenez-vous seulement à Bari ?", "¿Cubrís solo Bari?"),
+      'a' => $L("No: copriamo Bari e tutta la Puglia, con personale locale e, quando serve, in trasferta dalla nostra rete. Se l'evento è altrove, formiamo la squadra giusta anche fuori Bari.", "No: we cover Bari and the whole of Apulia, with local staff and, when needed, people travelling from our network. If your event is elsewhere, we build the right team outside Bari too.", "Non : nous couvrons Bari et toutes les Pouilles, avec du personnel local et, si besoin, venu de notre réseau. Si l'événement a lieu ailleurs, nous constituons l'équipe qu'il faut hors de Bari aussi.", "No: cubrimos Bari y toda Apulia, con personal local y, cuando hace falta, desplazado desde nuestra red. Si el evento es en otro lugar, formamos el equipo adecuado también fuera de Bari."),
+    ),
+    array(
+      'q' => $L("Oltre a hostess e steward, cosa potete fornire?", "Besides hostesses and stewards, what can you provide?", "Au-delà des hôtesses et stewards, que pouvez-vous fournir ?", "Además de azafatas y stewards, ¿qué podéis proporcionar?"),
+      'a' => $L("Barman e camerieri, foto e video, crew tecnica e logistica. I ruoli tecnici sono affidati solo a personale qualificato e in regola; sicurezza e trasporti li organizziamo con partner autorizzati.", "Bartenders and waiters, photo and video, technical crew and logistics. Technical roles go only to qualified, compliant staff; security and transport are arranged with authorised partners.", "Barmans et serveurs, photo et vidéo, équipes techniques et logistique. Les postes techniques ne sont confiés qu'à du personnel qualifié et en règle ; la sécurité et les transports sont organisés avec des partenaires autorisés.", "Barmans y camareros, foto y vídeo, equipo técnico y logística. Los puestos técnicos se confían solo a personal cualificado y en regla; la seguridad y el transporte los organizamos con socios autorizados."),
+    ),
+    array(
+      'q' => $L("Lo staff parla lingue straniere?", "Does the staff speak foreign languages?", "Le personnel parle-t-il des langues étrangères ?", "¿El personal habla idiomas?"),
+      'a' => $L("Sì, abbiamo staff multilingue per buyer, ospiti e stampa internazionali. Gli interpreti sono disponibili su richiesta, in base a lingua e disponibilità.", "Yes, we have multilingual staff for international buyers, guests and press. Interpreters are available on request, depending on language and availability.", "Oui, nous avons du personnel multilingue pour les acheteurs, invités et la presse internationale. Des interprètes sont disponibles sur demande, selon la langue et la disponibilité.", "Sí, tenemos personal multilingüe para compradores, invitados y prensa internacionales. Los intérpretes están disponibles bajo petición, según el idioma y la disponibilidad."),
+    ),
+    array(
+      'q' => $L("Chi gestisce i contratti del personale?", "Who handles the staff's contracts?", "Qui gère les contrats du personnel ?", "¿Quién gestiona los contratos del personal?"),
+      'a' => $L("Li gestiamo noi: contratti e compensi del personale, con una sola fattura per il cliente.", "We do: staff contracts and fees, with a single invoice for the client.", "C'est nous : contrats et rémunérations du personnel, avec une seule facture pour le client.", "Nos encargamos nosotros: contratos y honorarios del personal, con una sola factura para el cliente."),
+    ),
+    array(
+      'q' => $L("Quanto tempo ci vuole per avere una proposta?", "How long does it take to get a proposal?", "Combien de temps faut-il pour recevoir une proposition ?", "¿Cuánto se tarda en recibir una propuesta?"),
+      'a' => $L("Se è urgente, rispondiamo subito. Più dettagli ci dai (date, sede, numero di persone), più la proposta è precisa.", "If it's urgent, we reply right away. The more detail you give us (dates, venue, number of people), the more precise the proposal.", "Si c'est urgent, nous répondons tout de suite. Plus vous nous donnez de détails (dates, lieu, nombre de personnes), plus la proposition est précise.", "Si es urgente, respondemos enseguida. Cuantos más detalles nos des (fechas, sede, número de personas), más precisa será la propuesta."),
+    ),
+  ),
+),
+
+'venezia' => array(
+  'slug'  => $L("venezia", "venice", "venise", "venecia"),
+  'name'  => $L("Venezia", "Venice", "Venise", "Venecia"),
+  'seo_title' => $L("Staff per eventi a Venezia: Biennale, Mostra del Cinema, gala | TOAgency", "Event staff in Venice: Biennale, Film Festival, galas | TOAgency", "Personnel événementiel à Venise : Biennale, Mostra de Venise, galas | TOAgency", "Personal para eventos en Venecia: Bienal, Mostra de cine, galas | TOAgency"),
+  'seo_desc' => $L("Hostess, steward, bar, foto e video, crew e logistica per eventi a Venezia: Biennale, Mostra del Cinema, palazzi storici. TOA Events: un referente, un preventivo.", "Hostesses, stewards, bar, photo and video, crew and logistics for events in Venice: the Biennale, the Film Festival, historic palazzi. TOA Events: one contact, one quote.", "Hôtesses, stewards, bar, photo et vidéo, équipes et logistique pour événements à Venise : Biennale, Mostra de Venise, palais historiques. TOA Events : un seul interlocuteur.", "Azafatas, stewards, bar, foto y vídeo, equipos y logística para eventos en Venecia: Bienal, Mostra de cine, palacios históricos. TOA Events: un solo presupuesto."),
+  'h1'    => $L("Staff e servizi per eventi a Venezia", "Event staff and services in Venice", "Personnel et services pour événements à Venise", "Personal y servicios para eventos en Venecia"),
+  'intro' => $L("Biennale, Mostra del Cinema, gala e congressi: a Venezia e in tutto il Veneto, con personale sul posto e un unico referente. Dalle hostess alla crew tecnica, un solo preventivo.", "The Biennale, the Film Festival, galas and conferences: in Venice and across the Veneto, with local staff and a single point of contact. From hostesses to technical crew, one quote.", "Biennale, Mostra de Venise, galas et congrès : à Venise et dans toute la Vénétie, avec du personnel sur place et un seul interlocuteur. Des hôtesses aux équipes techniques, un seul devis.", "La Bienal, la Mostra de cine, galas y congresos: en Venecia y en todo el Véneto, con personal local y un único interlocutor. De las azafatas al equipo técnico, un único presupuesto."),
+  // 28/11/2026 fase 3d (TEMA SEO AI EVENTI 2): città scelta per hostess/steward già nel database. Tariffa di partenza Italia €129, avviso IVA in tutte le lingue.
+  'price' => $L("Hostess, steward e promoter a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Altri profili su preventivo.", "Hostesses, stewards and promoters from €129 per person per day (VAT is charged only to Italian clients subject to VAT). Other profiles on request.", "Hôtesses, stewards et promoteurs à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Autres profils sur demande.", "Azafatas, stewards y promotores desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Otros perfiles bajo petición."),
+  'v_eyebrow' => $L("Le sedi", "Venues", "Les lieux", "Las sedes"),
+  'v_heading' => $L("Dove lavoriamo a Venezia", "Where we work in Venice", "Où nous intervenons à Venise", "Dónde trabajamos en Venecia"),
+  'v_sub'     => $L("Alcune sedi ed eventi della città, con le pagine di approfondimento.", "Some of the city's venues and events, with in-depth pages.", "Quelques lieux et événements de la ville, avec les pages détaillées.", "Algunas sedes y eventos de la ciudad, con las páginas de detalle."),
+  'venues' => array(
+    array(
+      'n' => $L("La Biennale: Arsenale e Giardini", "The Biennale: Arsenale and Giardini", "La Biennale : Arsenale et Giardini", "La Bienal: Arsenale y Giardini"),
+      'd' => $L("Arte e architettura ad anni alterni: padiglioni nazionali, eventi collaterali e giorni di anteprima con ospiti e stampa internazionali.", "Art and architecture in alternate years: national pavilions, collateral events and preview days with international guests and press.", "Art et architecture en alternance : pavillons nationaux, événements collatéraux et journées de vernissage avec invités et presse internationale.", "Arte y arquitectura en años alternos: pabellones nacionales, eventos colaterales y días de preestreno con invitados y prensa internacional."),
+    ),
+    array(
+      'n' => $L("Mostra del Cinema al Lido", "The Film Festival at the Lido", "La Mostra de Venise au Lido", "La Mostra de cine en el Lido"),
+      'd' => $L("Tra fine agosto e settembre: hospitality per i brand, accoglienza degli ospiti, presidio di lounge e terrazze.", "From late August into September: brand hospitality, guest welcome, staffing for lounges and terraces.", "Entre fin août et septembre : hospitalité pour les marques, accueil des invités, présence dans les lounges et terrasses.", "Entre finales de agosto y septiembre: hospitality para marcas, recepción de invitados, atención de lounges y terrazas."),
+    ),
+    array(
+      'n' => $L("Palazzi storici e isole", "Historic palazzi and islands", "Palais historiques et îles", "Palacios históricos e islas"),
+      'd' => $L("Cene di gala, presentazioni ed eventi privati: accoglienza in più lingue, guardaroba, gestione degli arrivi in barca.", "Gala dinners, presentations and private events: multilingual welcome, cloakroom, managing arrivals by boat.", "Dîners de gala, présentations et événements privés : accueil multilingue, vestiaire, gestion des arrivées en bateau.", "Cenas de gala, presentaciones y eventos privados: recepción en varios idiomas, guardarropa, gestión de llegadas en barco."),
+      'link' => 'staff-eventi-lusso-moda',
+      'l'    => $L("Staff per eventi di lusso e moda", "Luxury and fashion event staff", "Personnel pour le luxe et la mode", "Personal para eventos de lujo y moda"),
+    ),
+    array(
+      'n' => $L("Congressi e convention", "Conferences and conventions", "Congrès et conventions", "Congresos y convenciones"),
+      'd' => $L("Congressi internazionali e convention aziendali, tra centro storico, Lido e Mestre: accrediti, assistenza in sala, staff multilingue.", "International conferences and corporate conventions, from the historic centre to the Lido and Mestre: accreditation, room assistance, multilingual staff.", "Congrès internationaux et conventions d'entreprise, du centre historique au Lido et à Mestre : accréditations, assistance en salle, personnel multilingue.", "Congresos internacionales y convenciones corporativas, entre el centro histórico, el Lido y Mestre: acreditaciones, asistencia en sala, personal multilingüe."),
+      'own' => 'staff',
+      'l'   => $L("Staff per eventi e congressi", "Event and conference staff", "Personnel pour événements et congrès", "Personal para eventos y congresos"),
+    ),
+  ),
+  's_eyebrow' => $L("I servizi", "Services", "Les services", "Los servicios"),
+  's_heading' => $L("Tutto quello che serve per un evento a Venezia", "Everything you need for an event in Venice", "Tout ce qu'il faut pour un événement à Venise", "Todo lo que necesita un evento en Venecia"),
+  'x_eyebrow' => $L("Approfondimenti", "More on Venice", "Pour aller plus loin", "Más información"),
+  'x_hostess' => array(
+    'link' => 'hostess-steward',
+    'n'    => $L("Hostess e steward per eventi", "Hostesses and stewards for events", "Hôtesses et stewards pour événements", "Azafatas y stewards para eventos"),
+    'd'    => $L("La pagina TOAgency dedicata a hostess e steward: servizi, eventi e domande frequenti.", "The TOAgency page dedicated to hostesses and stewards: services, events and FAQ.", "La page TOAgency consacrée aux hôtesses et stewards : services, événements et questions fréquentes.", "La página de TOAgency dedicada a azafatas y stewards: servicios, eventos y preguntas frecuentes."),
+  ),
+  'f_eyebrow' => $L("Domande frequenti", "FAQ", "Questions fréquentes", "Preguntas frecuentes"),
+  'f_heading' => $L("Eventi a Venezia: le domande più comuni", "Events in Venice: common questions", "Événements à Venise : les questions courantes", "Eventos en Venecia: las preguntas más comunes"),
+  'faq' => array(
+    array(
+      'q' => $L("Per quali eventi a Venezia fornite personale?", "Which events in Venice do you provide staff for?", "Pour quels événements à Venise fournissez-vous du personnel ?", "¿Para qué eventos en Venecia proporcionáis personal?"),
+      'a' => $L("Per fiere e saloni, congressi e convention, eventi aziendali e presentazioni di prodotto. Dalla scelta delle figure alla gestione sul posto, ti segue un unico referente.", "For trade shows and exhibitions, conferences and conventions, corporate events and product launches. From choosing the roles to running things on site, a single contact looks after you.", "Pour les salons et expositions, congrès et conventions, événements d'entreprise et lancements de produit. Du choix des profils à la gestion sur place, un seul interlocuteur vous suit.", "Para ferias y salones, congresos y convenciones, eventos corporativos y presentaciones de producto. Desde la elección de los perfiles hasta la gestión en el lugar, te acompaña un único interlocutor."),
+    ),
+    array(
+      'q' => $L("Quanto costa il personale per un evento a Venezia?", "How much does event staff cost in Venice?", "Combien coûte le personnel pour un événement à Venise ?", "¿Cuánto cuesta el personal para un evento en Venecia?"),
+      'a' => $L("Hostess, steward, promoter e supporto fiera: a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Per camerieri, barman e altri profili qualificati dipende da mansioni, durata e livello di autonomia richiesto: indicaci anche il tuo budget e ti proponiamo la soluzione migliore.", "Hostesses, stewards, promoters and trade show support: from €129 per person per day (VAT is charged only to Italian clients subject to VAT). For waiters, bartenders and other qualified profiles it depends on the tasks, the duration and the autonomy required: tell us your budget too and we will suggest the best solution.", "Hôtesses, stewards, promoteurs et renfort sur salon : à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Pour les serveurs, barmans et autres profils qualifiés, cela dépend des missions, de la durée et de l'autonomie demandée : indiquez-nous aussi votre budget et nous vous proposerons la meilleure solution.", "Azafatas, stewards, promotores y apoyo en feria: desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Para camareros, barmans y otros perfiles cualificados depende de las tareas, la duración y la autonomía requerida: indícanos también tu presupuesto y te proponemos la mejor solución."),
+    ),
+    array(
+      'q' => $L("Coprite solo Venezia?", "Do you only cover Venice?", "Intervenez-vous seulement à Venise ?", "¿Cubrís solo Venecia?"),
+      'a' => $L("No: copriamo Venezia e tutto il Veneto, con personale locale e, quando serve, in trasferta dalla nostra rete. Se l'evento è altrove, formiamo la squadra giusta anche fuori Venezia.", "No: we cover Venice and the whole Veneto region, with local staff and, when needed, people travelling from our network. If your event is elsewhere, we build the right team outside Venice too.", "Non : nous couvrons Venise et toute la Vénétie, avec du personnel local et, si besoin, venu de notre réseau. Si l'événement a lieu ailleurs, nous constituons l'équipe qu'il faut hors de Venise aussi.", "No: cubrimos Venecia y todo el Véneto, con personal local y, cuando hace falta, desplazado desde nuestra red. Si el evento es en otro lugar, formamos el equipo adecuado también fuera de Venecia."),
+    ),
+    array(
+      'q' => $L("Oltre a hostess e steward, cosa potete fornire?", "Besides hostesses and stewards, what can you provide?", "Au-delà des hôtesses et stewards, que pouvez-vous fournir ?", "Además de azafatas y stewards, ¿qué podéis proporcionar?"),
+      'a' => $L("Barman e camerieri, foto e video, crew tecnica e logistica. I ruoli tecnici sono affidati solo a personale qualificato e in regola; sicurezza e trasporti li organizziamo con partner autorizzati.", "Bartenders and waiters, photo and video, technical crew and logistics. Technical roles go only to qualified, compliant staff; security and transport are arranged with authorised partners.", "Barmans et serveurs, photo et vidéo, équipes techniques et logistique. Les postes techniques ne sont confiés qu'à du personnel qualifié et en règle ; la sécurité et les transports sont organisés avec des partenaires autorisés.", "Barmans y camareros, foto y vídeo, equipo técnico y logística. Los puestos técnicos se confían solo a personal cualificado y en regla; la seguridad y el transporte los organizamos con socios autorizados."),
+    ),
+    array(
+      'q' => $L("Lo staff parla lingue straniere?", "Does the staff speak foreign languages?", "Le personnel parle-t-il des langues étrangères ?", "¿El personal habla idiomas?"),
+      'a' => $L("Sì, abbiamo staff multilingue per buyer, ospiti e stampa internazionali. Gli interpreti sono disponibili su richiesta, in base a lingua e disponibilità.", "Yes, we have multilingual staff for international buyers, guests and press. Interpreters are available on request, depending on language and availability.", "Oui, nous avons du personnel multilingue pour les acheteurs, invités et la presse internationale. Des interprètes sont disponibles sur demande, selon la langue et la disponibilité.", "Sí, tenemos personal multilingüe para compradores, invitados y prensa internacionales. Los intérpretes están disponibles bajo petición, según el idioma y la disponibilidad."),
+    ),
+    array(
+      'q' => $L("Chi gestisce i contratti del personale?", "Who handles the staff's contracts?", "Qui gère les contrats du personnel ?", "¿Quién gestiona los contratos del personal?"),
+      'a' => $L("Li gestiamo noi: contratti e compensi del personale, con una sola fattura per il cliente.", "We do: staff contracts and fees, with a single invoice for the client.", "C'est nous : contrats et rémunérations du personnel, avec une seule facture pour le client.", "Nos encargamos nosotros: contratos y honorarios del personal, con una sola factura para el cliente."),
+    ),
+    array(
+      'q' => $L("Quanto tempo ci vuole per avere una proposta?", "How long does it take to get a proposal?", "Combien de temps faut-il pour recevoir une proposition ?", "¿Cuánto se tarda en recibir una propuesta?"),
+      'a' => $L("Se è urgente, rispondiamo subito. Più dettagli ci dai (date, sede, numero di persone), più la proposta è precisa.", "If it's urgent, we reply right away. The more detail you give us (dates, venue, number of people), the more precise the proposal.", "Si c'est urgent, nous répondons tout de suite. Plus vous nous donnez de détails (dates, lieu, nombre de personnes), plus la proposition est précise.", "Si es urgente, respondemos enseguida. Cuantos más detalles nos des (fechas, sede, número de personas), más precisa será la propuesta."),
+    ),
+  ),
+),
+
+'padova' => array(
+  'slug'  => $L("padova", "padua", "padoue", "padua"),
+  'name'  => $L("Padova", "Padua", "Padoue", "Padua"),
+  'seo_title' => $L("Staff per eventi a Padova: Fiera, congressi medici, convention | TOAgency", "Event staff in Padua: trade fair, medical conferences, conventions | TOAgency", "Personnel événementiel à Padoue : foire, congrès médicaux, conventions | TOAgency", "Personal para eventos en Padua: feria, congresos médicos, convenciones | TOAgency"),
+  'seo_desc' => $L("Hostess, steward, bar, foto e video, crew e logistica per eventi a Padova: Fiera di Padova, Padova Congress, congressi medici. TOA Events: un referente, un preventivo.", "Hostesses, stewards, bar, photo and video, crew and logistics for events in Padua: Padua Fair, Padova Congress, medical conferences. TOA Events: one contact, one quote.", "Hôtesses, stewards, bar, photo et vidéo, équipes et logistique pour événements à Padoue : Foire de Padoue, Padova Congress, congrès médicaux. TOA Events : un seul interlocuteur.", "Azafatas, stewards, bar, foto y vídeo, equipos y logística para eventos en Padua: Feria de Padua, Padova Congress, congresos médicos. TOA Events: un solo presupuesto."),
+  'h1'    => $L("Staff e servizi per eventi a Padova", "Event staff and services in Padua", "Personnel et services pour événements à Padoue", "Personal y servicios para eventos en Padua"),
+  'intro' => $L("Fiere, congressi medici e scientifici, convention aziendali: a Padova e in tutto il Veneto, con personale sul posto e un unico referente. Dalle hostess alla crew tecnica, un solo preventivo.", "Trade fairs, medical and scientific conferences, corporate conventions: in Padua and across the Veneto, with local staff and a single point of contact. From hostesses to technical crew, one quote.", "Salons, congrès médicaux et scientifiques, conventions d'entreprise : à Padoue et dans toute la Vénétie, avec du personnel sur place et un seul interlocuteur. Des hôtesses aux équipes techniques, un seul devis.", "Ferias, congresos médicos y científicos, convenciones corporativas: en Padua y en todo el Véneto, con personal local y un único interlocutor. De las azafatas al equipo técnico, un único presupuesto."),
+  // 28/11/2026 fase 3d (TEMA SEO AI EVENTI 2): città scelta per hostess/steward già nel database. Tariffa di partenza Italia €129, avviso IVA in tutte le lingue.
+  'price' => $L("Hostess, steward e promoter a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Altri profili su preventivo.", "Hostesses, stewards and promoters from €129 per person per day (VAT is charged only to Italian clients subject to VAT). Other profiles on request.", "Hôtesses, stewards et promoteurs à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Autres profils sur demande.", "Azafatas, stewards y promotores desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Otros perfiles bajo petición."),
+  'v_eyebrow' => $L("Le sedi", "Venues", "Les lieux", "Las sedes"),
+  'v_heading' => $L("Dove lavoriamo a Padova", "Where we work in Padua", "Où nous intervenons à Padoue", "Dónde trabajamos en Padua"),
+  'v_sub'     => $L("Alcune sedi ed eventi della città, con le pagine di approfondimento.", "Some of the city's venues and events, with in-depth pages.", "Quelques lieux et événements de la ville, avec les pages détaillées.", "Algunas sedes y eventos de la ciudad, con las páginas de detalle."),
+  'venues' => array(
+    array(
+      'n' => $L("Fiera di Padova e Padova Congress", "Padua Fair and Padova Congress", "Foire de Padoue et Padova Congress", "Feria de Padua y Padova Congress"),
+      'd' => $L("Il polo fieristico e congressuale della città: saloni di settore, stand da presidiare, accrediti e assistenza in sala.", "The city's exhibition and conference hub: sector shows, booths to staff, accreditation and room assistance.", "Le pôle de salons et de congrès de la ville : salons professionnels, stands à animer, accréditations et assistance en salle.", "El polo ferial y de congresos de la ciudad: salones sectoriales, stands que atender, acreditaciones y asistencia en sala."),
+      'own' => 'fiere',
+      'l'   => $L("Personale per fiere e saloni", "Trade show staff", "Personnel pour salons", "Personal para ferias"),
+    ),
+    array(
+      'n' => $L("Congressi medici e scientifici", "Medical and scientific conferences", "Congrès médicaux et scientifiques", "Congresos médicos y científicos"),
+      'd' => $L("Città universitaria e ospedaliera: congressi ECM, simposi e workshop, con segreteria, accoglienza dei relatori e assistenza ai delegati.", "A university and hospital city: CME conferences, symposia and workshops, with registration desk, speaker welcome and delegate support.", "Ville universitaire et hospitalière : congrès de formation médicale, symposiums et ateliers, avec secrétariat, accueil des intervenants et assistance aux participants.", "Ciudad universitaria y hospitalaria: congresos de formación médica, simposios y talleres, con secretaría, recepción de ponentes y asistencia a los delegados."),
+      'link' => 'staff-eventi-farmaceutici-congressi-medici-italia',
+      'l'    => $L("Staff per congressi medici", "Medical conference staff", "Personnel pour congrès médicaux", "Personal para congresos médicos"),
+    ),
+    array(
+      'n' => $L("Eventi aziendali nel Nord-Est", "Corporate events in north-east Italy", "Événements d'entreprise dans le Nord-Est italien", "Eventos corporativos en el noreste de Italia"),
+      'd' => $L("Convention, lanci di prodotto e open day per le aziende del distretto: accoglienza, registrazione, hostess e promoter.", "Conventions, product launches and open days for the region's companies: welcome desk, registration, hostesses and promoters.", "Conventions, lancements de produit et journées portes ouvertes pour les entreprises de la région : accueil, enregistrement, hôtesses et promoteurs.", "Convenciones, lanzamientos de producto y jornadas de puertas abiertas para las empresas de la zona: recepción, registro, azafatas y promotores."),
+      'link' => 'staff-eventi-corporate-istituzionali',
+      'l'    => $L("Staff per eventi corporate", "Corporate event staff", "Personnel pour événements d'entreprise", "Personal para eventos corporativos"),
+    ),
+  ),
+  's_eyebrow' => $L("I servizi", "Services", "Les services", "Los servicios"),
+  's_heading' => $L("Tutto quello che serve per un evento a Padova", "Everything you need for an event in Padua", "Tout ce qu'il faut pour un événement à Padoue", "Todo lo que necesita un evento en Padua"),
+  'x_eyebrow' => $L("Approfondimenti", "More on Padua", "Pour aller plus loin", "Más información"),
+  'x_hostess' => array(
+    'link' => 'hostess-steward',
+    'n'    => $L("Hostess e steward per eventi", "Hostesses and stewards for events", "Hôtesses et stewards pour événements", "Azafatas y stewards para eventos"),
+    'd'    => $L("La pagina TOAgency dedicata a hostess e steward: servizi, eventi e domande frequenti.", "The TOAgency page dedicated to hostesses and stewards: services, events and FAQ.", "La page TOAgency consacrée aux hôtesses et stewards : services, événements et questions fréquentes.", "La página de TOAgency dedicada a azafatas y stewards: servicios, eventos y preguntas frecuentes."),
+  ),
+  'f_eyebrow' => $L("Domande frequenti", "FAQ", "Questions fréquentes", "Preguntas frecuentes"),
+  'f_heading' => $L("Eventi a Padova: le domande più comuni", "Events in Padua: common questions", "Événements à Padoue : les questions courantes", "Eventos en Padua: las preguntas más comunes"),
+  'faq' => array(
+    array(
+      'q' => $L("Per quali eventi a Padova fornite personale?", "Which events in Padua do you provide staff for?", "Pour quels événements à Padoue fournissez-vous du personnel ?", "¿Para qué eventos en Padua proporcionáis personal?"),
+      'a' => $L("Per fiere e saloni, congressi e convention, eventi aziendali e presentazioni di prodotto. Dalla scelta delle figure alla gestione sul posto, ti segue un unico referente.", "For trade shows and exhibitions, conferences and conventions, corporate events and product launches. From choosing the roles to running things on site, a single contact looks after you.", "Pour les salons et expositions, congrès et conventions, événements d'entreprise et lancements de produit. Du choix des profils à la gestion sur place, un seul interlocuteur vous suit.", "Para ferias y salones, congresos y convenciones, eventos corporativos y presentaciones de producto. Desde la elección de los perfiles hasta la gestión en el lugar, te acompaña un único interlocutor."),
+    ),
+    array(
+      'q' => $L("Quanto costa il personale per un evento a Padova?", "How much does event staff cost in Padua?", "Combien coûte le personnel pour un événement à Padoue ?", "¿Cuánto cuesta el personal para un evento en Padua?"),
+      'a' => $L("Hostess, steward, promoter e supporto fiera: a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Per camerieri, barman e altri profili qualificati dipende da mansioni, durata e livello di autonomia richiesto: indicaci anche il tuo budget e ti proponiamo la soluzione migliore.", "Hostesses, stewards, promoters and trade show support: from €129 per person per day (VAT is charged only to Italian clients subject to VAT). For waiters, bartenders and other qualified profiles it depends on the tasks, the duration and the autonomy required: tell us your budget too and we will suggest the best solution.", "Hôtesses, stewards, promoteurs et renfort sur salon : à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Pour les serveurs, barmans et autres profils qualifiés, cela dépend des missions, de la durée et de l'autonomie demandée : indiquez-nous aussi votre budget et nous vous proposerons la meilleure solution.", "Azafatas, stewards, promotores y apoyo en feria: desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Para camareros, barmans y otros perfiles cualificados depende de las tareas, la duración y la autonomía requerida: indícanos también tu presupuesto y te proponemos la mejor solución."),
+    ),
+    array(
+      'q' => $L("Coprite solo Padova?", "Do you only cover Padua?", "Intervenez-vous seulement à Padoue ?", "¿Cubrís solo Padua?"),
+      'a' => $L("No: copriamo Padova e tutto il Veneto, con personale locale e, quando serve, in trasferta dalla nostra rete. Se l'evento è altrove, formiamo la squadra giusta anche fuori Padova.", "No: we cover Padua and the whole Veneto region, with local staff and, when needed, people travelling from our network. If your event is elsewhere, we build the right team outside Padua too.", "Non : nous couvrons Padoue et toute la Vénétie, avec du personnel local et, si besoin, venu de notre réseau. Si l'événement a lieu ailleurs, nous constituons l'équipe qu'il faut hors de Padoue aussi.", "No: cubrimos Padua y todo el Véneto, con personal local y, cuando hace falta, desplazado desde nuestra red. Si el evento es en otro lugar, formamos el equipo adecuado también fuera de Padua."),
+    ),
+    array(
+      'q' => $L("Oltre a hostess e steward, cosa potete fornire?", "Besides hostesses and stewards, what can you provide?", "Au-delà des hôtesses et stewards, que pouvez-vous fournir ?", "Además de azafatas y stewards, ¿qué podéis proporcionar?"),
+      'a' => $L("Barman e camerieri, foto e video, crew tecnica e logistica. I ruoli tecnici sono affidati solo a personale qualificato e in regola; sicurezza e trasporti li organizziamo con partner autorizzati.", "Bartenders and waiters, photo and video, technical crew and logistics. Technical roles go only to qualified, compliant staff; security and transport are arranged with authorised partners.", "Barmans et serveurs, photo et vidéo, équipes techniques et logistique. Les postes techniques ne sont confiés qu'à du personnel qualifié et en règle ; la sécurité et les transports sont organisés avec des partenaires autorisés.", "Barmans y camareros, foto y vídeo, equipo técnico y logística. Los puestos técnicos se confían solo a personal cualificado y en regla; la seguridad y el transporte los organizamos con socios autorizados."),
+    ),
+    array(
+      'q' => $L("Lo staff parla lingue straniere?", "Does the staff speak foreign languages?", "Le personnel parle-t-il des langues étrangères ?", "¿El personal habla idiomas?"),
+      'a' => $L("Sì, abbiamo staff multilingue per buyer, ospiti e stampa internazionali. Gli interpreti sono disponibili su richiesta, in base a lingua e disponibilità.", "Yes, we have multilingual staff for international buyers, guests and press. Interpreters are available on request, depending on language and availability.", "Oui, nous avons du personnel multilingue pour les acheteurs, invités et la presse internationale. Des interprètes sont disponibles sur demande, selon la langue et la disponibilité.", "Sí, tenemos personal multilingüe para compradores, invitados y prensa internacionales. Los intérpretes están disponibles bajo petición, según el idioma y la disponibilidad."),
+    ),
+    array(
+      'q' => $L("Chi gestisce i contratti del personale?", "Who handles the staff's contracts?", "Qui gère les contrats du personnel ?", "¿Quién gestiona los contratos del personal?"),
+      'a' => $L("Li gestiamo noi: contratti e compensi del personale, con una sola fattura per il cliente.", "We do: staff contracts and fees, with a single invoice for the client.", "C'est nous : contrats et rémunérations du personnel, avec une seule facture pour le client.", "Nos encargamos nosotros: contratos y honorarios del personal, con una sola factura para el cliente."),
+    ),
+    array(
+      'q' => $L("Quanto tempo ci vuole per avere una proposta?", "How long does it take to get a proposal?", "Combien de temps faut-il pour recevoir une proposition ?", "¿Cuánto se tarda en recibir una propuesta?"),
+      'a' => $L("Se è urgente, rispondiamo subito. Più dettagli ci dai (date, sede, numero di persone), più la proposta è precisa.", "If it's urgent, we reply right away. The more detail you give us (dates, venue, number of people), the more precise the proposal.", "Si c'est urgent, nous répondons tout de suite. Plus vous nous donnez de détails (dates, lieu, nombre de personnes), plus la proposition est précise.", "Si es urgente, respondemos enseguida. Cuantos más detalles nos des (fechas, sede, número de personas), más precisa será la propuesta."),
+    ),
+  ),
+),
+
+'bergamo' => array(
+  'slug'  => $L("bergamo", "bergamo", "bergame", "bergamo"),
+  'name'  => $L("Bergamo", "Bergamo", "Bergame", "Bérgamo"),
+  'seo_title' => $L("Staff per eventi a Bergamo: Fiera, Kilometro Rosso, congressi | TOAgency", "Event staff in Bergamo: trade fair, Kilometro Rosso, conferences | TOAgency", "Personnel événementiel à Bergame : foire, Kilometro Rosso, congrès | TOAgency", "Personal para eventos en Bérgamo: feria, Kilometro Rosso, congresos | TOAgency"),
+  'seo_desc' => $L("Hostess, steward, bar, foto e video, crew e logistica per eventi a Bergamo: Fiera di Bergamo, Kilometro Rosso, Città Alta. TOA Events: un referente, un preventivo.", "Hostesses, stewards, bar, photo and video, crew and logistics for events in Bergamo: Bergamo Fair, Kilometro Rosso, the Città Alta. TOA Events: one contact, one quote.", "Hôtesses, stewards, bar, photo et vidéo, équipes et logistique pour événements à Bergame : Foire de Bergame, Kilometro Rosso, Città Alta. TOA Events : un seul interlocuteur.", "Azafatas, stewards, bar, foto y vídeo, equipos y logística para eventos en Bérgamo: Feria de Bérgamo, Kilometro Rosso, Città Alta. TOA Events: un solo presupuesto."),
+  'h1'    => $L("Staff e servizi per eventi a Bergamo", "Event staff and services in Bergamo", "Personnel et services pour événements à Bergame", "Personal y servicios para eventos en Bérgamo"),
+  'intro' => $L("Fiere, eventi aziendali e tech, gala in Città Alta: a Bergamo e in tutta la Lombardia, con personale sul posto e un unico referente. Dalle hostess alla crew tecnica, un solo preventivo.", "Trade fairs, corporate and tech events, galas in the Città Alta: in Bergamo and across Lombardy, with local staff and a single point of contact. From hostesses to technical crew, one quote.", "Salons, événements d'entreprise et tech, galas dans la Città Alta : à Bergame et dans toute la Lombardie, avec du personnel sur place et un seul interlocuteur. Des hôtesses aux équipes techniques, un seul devis.", "Ferias, eventos corporativos y tecnológicos, galas en la Città Alta: en Bérgamo y en toda Lombardía, con personal local y un único interlocutor. De las azafatas al equipo técnico, un único presupuesto."),
+  // 28/11/2026 fase 3d (TEMA SEO AI EVENTI 2): città scelta per hostess/steward già nel database. Tariffa di partenza Italia €129, avviso IVA in tutte le lingue.
+  'price' => $L("Hostess, steward e promoter a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Altri profili su preventivo.", "Hostesses, stewards and promoters from €129 per person per day (VAT is charged only to Italian clients subject to VAT). Other profiles on request.", "Hôtesses, stewards et promoteurs à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Autres profils sur demande.", "Azafatas, stewards y promotores desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Otros perfiles bajo petición."),
+  'v_eyebrow' => $L("Le sedi", "Venues", "Les lieux", "Las sedes"),
+  'v_heading' => $L("Dove lavoriamo a Bergamo", "Where we work in Bergamo", "Où nous intervenons à Bergame", "Dónde trabajamos en Bérgamo"),
+  'v_sub'     => $L("Alcune sedi ed eventi della città, con le pagine di approfondimento.", "Some of the city's venues and events, with in-depth pages.", "Quelques lieux et événements de la ville, avec les pages détaillées.", "Algunas sedes y eventos de la ciudad, con las páginas de detalle."),
+  'venues' => array(
+    array(
+      'n' => $L("Fiera di Bergamo", "Bergamo Fair", "Foire de Bergame", "Feria de Bérgamo"),
+      'd' => $L("Il polo fieristico della città: saloni di settore e fiere per il pubblico, stand da presidiare e accoglienza dei visitatori.", "The city's exhibition centre: sector and consumer shows, booths to staff and visitor welcome.", "Le parc des expositions de la ville : salons professionnels et grand public, stands à animer et accueil des visiteurs.", "El recinto ferial de la ciudad: salones sectoriales y ferias para el público, stands que atender y recepción de visitantes."),
+      'own' => 'fiere',
+      'l'   => $L("Personale per fiere e saloni", "Trade show staff", "Personnel pour salons", "Personal para ferias"),
+    ),
+    array(
+      'n' => $L("Kilometro Rosso", "Kilometro Rosso", "Kilometro Rosso", "Kilometro Rosso"),
+      'd' => $L("Il distretto dell'innovazione tra Bergamo e Stezzano: convegni tech, presentazioni e open day aziendali.", "The innovation district between Bergamo and Stezzano: tech conferences, presentations and corporate open days.", "Le district de l'innovation entre Bergame et Stezzano : conférences tech, présentations et journées portes ouvertes.", "El distrito de la innovación entre Bérgamo y Stezzano: conferencias tecnológicas, presentaciones y jornadas de puertas abiertas."),
+      'link' => 'staff-eventi-tech-innovazione',
+      'l'    => $L("Staff per eventi tech", "Tech event staff", "Personnel pour événements tech", "Personal para eventos tecnológicos"),
+    ),
+    array(
+      'n' => $L("Città Alta e dimore storiche", "The Città Alta and historic residences", "Città Alta et demeures historiques", "Città Alta y residencias históricas"),
+      'd' => $L("Cene di gala, eventi privati e aziendali tra mura venete e ville: accoglienza degli ospiti, guardaroba, gestione delle liste.", "Gala dinners, private and corporate events within the Venetian walls and in villas: guest welcome, cloakroom, guest lists.", "Dîners de gala, événements privés et d'entreprise entre remparts vénitiens et villas : accueil des invités, vestiaire, gestion des listes.", "Cenas de gala, eventos privados y corporativos entre murallas venecianas y villas: recepción de invitados, guardarropa, gestión de listas."),
+    ),
+    array(
+      'n' => $L("Centro Congressi Papa Giovanni XXIII", "Papa Giovanni XXIII Conference Centre", "Centre de congrès Papa Giovanni XXIII", "Centro de congresos Papa Giovanni XXIII"),
+      'd' => $L("Congressi e convention in centro città: accrediti, assistenza in sala, accoglienza di relatori e delegati.", "Conferences and conventions in the city centre: accreditation, room assistance, speaker and delegate welcome.", "Congrès et conventions en centre-ville : accréditations, assistance en salle, accueil des intervenants et des délégués.", "Congresos y convenciones en el centro: acreditaciones, asistencia en sala, recepción de ponentes y delegados."),
+      'own' => 'staff',
+      'l'   => $L("Staff per eventi e congressi", "Event and conference staff", "Personnel pour événements et congrès", "Personal para eventos y congresos"),
+    ),
+  ),
+  's_eyebrow' => $L("I servizi", "Services", "Les services", "Los servicios"),
+  's_heading' => $L("Tutto quello che serve per un evento a Bergamo", "Everything you need for an event in Bergamo", "Tout ce qu'il faut pour un événement à Bergame", "Todo lo que necesita un evento en Bérgamo"),
+  'x_eyebrow' => $L("Approfondimenti", "More on Bergamo", "Pour aller plus loin", "Más información"),
+  'x_hostess' => array(
+    'link' => 'hostess-steward',
+    'n'    => $L("Hostess e steward per eventi", "Hostesses and stewards for events", "Hôtesses et stewards pour événements", "Azafatas y stewards para eventos"),
+    'd'    => $L("La pagina TOAgency dedicata a hostess e steward: servizi, eventi e domande frequenti.", "The TOAgency page dedicated to hostesses and stewards: services, events and FAQ.", "La page TOAgency consacrée aux hôtesses et stewards : services, événements et questions fréquentes.", "La página de TOAgency dedicada a azafatas y stewards: servicios, eventos y preguntas frecuentes."),
+  ),
+  'f_eyebrow' => $L("Domande frequenti", "FAQ", "Questions fréquentes", "Preguntas frecuentes"),
+  'f_heading' => $L("Eventi a Bergamo: le domande più comuni", "Events in Bergamo: common questions", "Événements à Bergame : les questions courantes", "Eventos en Bérgamo: las preguntas más comunes"),
+  'faq' => array(
+    array(
+      'q' => $L("Per quali eventi a Bergamo fornite personale?", "Which events in Bergamo do you provide staff for?", "Pour quels événements à Bergame fournissez-vous du personnel ?", "¿Para qué eventos en Bérgamo proporcionáis personal?"),
+      'a' => $L("Per fiere e saloni, congressi e convention, eventi aziendali e presentazioni di prodotto. Dalla scelta delle figure alla gestione sul posto, ti segue un unico referente.", "For trade shows and exhibitions, conferences and conventions, corporate events and product launches. From choosing the roles to running things on site, a single contact looks after you.", "Pour les salons et expositions, congrès et conventions, événements d'entreprise et lancements de produit. Du choix des profils à la gestion sur place, un seul interlocuteur vous suit.", "Para ferias y salones, congresos y convenciones, eventos corporativos y presentaciones de producto. Desde la elección de los perfiles hasta la gestión en el lugar, te acompaña un único interlocutor."),
+    ),
+    array(
+      'q' => $L("Quanto costa il personale per un evento a Bergamo?", "How much does event staff cost in Bergamo?", "Combien coûte le personnel pour un événement à Bergame ?", "¿Cuánto cuesta el personal para un evento en Bérgamo?"),
+      'a' => $L("Hostess, steward, promoter e supporto fiera: a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Per camerieri, barman e altri profili qualificati dipende da mansioni, durata e livello di autonomia richiesto: indicaci anche il tuo budget e ti proponiamo la soluzione migliore.", "Hostesses, stewards, promoters and trade show support: from €129 per person per day (VAT is charged only to Italian clients subject to VAT). For waiters, bartenders and other qualified profiles it depends on the tasks, the duration and the autonomy required: tell us your budget too and we will suggest the best solution.", "Hôtesses, stewards, promoteurs et renfort sur salon : à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Pour les serveurs, barmans et autres profils qualifiés, cela dépend des missions, de la durée et de l'autonomie demandée : indiquez-nous aussi votre budget et nous vous proposerons la meilleure solution.", "Azafatas, stewards, promotores y apoyo en feria: desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Para camareros, barmans y otros perfiles cualificados depende de las tareas, la duración y la autonomía requerida: indícanos también tu presupuesto y te proponemos la mejor solución."),
+    ),
+    array(
+      'q' => $L("Coprite solo Bergamo?", "Do you only cover Bergamo?", "Intervenez-vous seulement à Bergame ?", "¿Cubrís solo Bérgamo?"),
+      'a' => $L("No: copriamo Bergamo e tutta la Lombardia, con personale locale e, quando serve, in trasferta dalla nostra rete. Se l'evento è altrove, formiamo la squadra giusta anche fuori Bergamo.", "No: we cover Bergamo and the whole of Lombardy, with local staff and, when needed, people travelling from our network. If your event is elsewhere, we build the right team outside Bergamo too.", "Non : nous couvrons Bergame et toute la Lombardie, avec du personnel local et, si besoin, venu de notre réseau. Si l'événement a lieu ailleurs, nous constituons l'équipe qu'il faut hors de Bergame aussi.", "No: cubrimos Bérgamo y toda Lombardía, con personal local y, cuando hace falta, desplazado desde nuestra red. Si el evento es en otro lugar, formamos el equipo adecuado también fuera de Bérgamo."),
+    ),
+    array(
+      'q' => $L("Oltre a hostess e steward, cosa potete fornire?", "Besides hostesses and stewards, what can you provide?", "Au-delà des hôtesses et stewards, que pouvez-vous fournir ?", "Además de azafatas y stewards, ¿qué podéis proporcionar?"),
+      'a' => $L("Barman e camerieri, foto e video, crew tecnica e logistica. I ruoli tecnici sono affidati solo a personale qualificato e in regola; sicurezza e trasporti li organizziamo con partner autorizzati.", "Bartenders and waiters, photo and video, technical crew and logistics. Technical roles go only to qualified, compliant staff; security and transport are arranged with authorised partners.", "Barmans et serveurs, photo et vidéo, équipes techniques et logistique. Les postes techniques ne sont confiés qu'à du personnel qualifié et en règle ; la sécurité et les transports sont organisés avec des partenaires autorisés.", "Barmans y camareros, foto y vídeo, equipo técnico y logística. Los puestos técnicos se confían solo a personal cualificado y en regla; la seguridad y el transporte los organizamos con socios autorizados."),
+    ),
+    array(
+      'q' => $L("Lo staff parla lingue straniere?", "Does the staff speak foreign languages?", "Le personnel parle-t-il des langues étrangères ?", "¿El personal habla idiomas?"),
+      'a' => $L("Sì, abbiamo staff multilingue per buyer, ospiti e stampa internazionali. Gli interpreti sono disponibili su richiesta, in base a lingua e disponibilità.", "Yes, we have multilingual staff for international buyers, guests and press. Interpreters are available on request, depending on language and availability.", "Oui, nous avons du personnel multilingue pour les acheteurs, invités et la presse internationale. Des interprètes sont disponibles sur demande, selon la langue et la disponibilité.", "Sí, tenemos personal multilingüe para compradores, invitados y prensa internacionales. Los intérpretes están disponibles bajo petición, según el idioma y la disponibilidad."),
+    ),
+    array(
+      'q' => $L("Chi gestisce i contratti del personale?", "Who handles the staff's contracts?", "Qui gère les contrats du personnel ?", "¿Quién gestiona los contratos del personal?"),
+      'a' => $L("Li gestiamo noi: contratti e compensi del personale, con una sola fattura per il cliente.", "We do: staff contracts and fees, with a single invoice for the client.", "C'est nous : contrats et rémunérations du personnel, avec une seule facture pour le client.", "Nos encargamos nosotros: contratos y honorarios del personal, con una sola factura para el cliente."),
+    ),
+    array(
+      'q' => $L("Quanto tempo ci vuole per avere una proposta?", "How long does it take to get a proposal?", "Combien de temps faut-il pour recevoir une proposition ?", "¿Cuánto se tarda en recibir una propuesta?"),
+      'a' => $L("Se è urgente, rispondiamo subito. Più dettagli ci dai (date, sede, numero di persone), più la proposta è precisa.", "If it's urgent, we reply right away. The more detail you give us (dates, venue, number of people), the more precise the proposal.", "Si c'est urgent, nous répondons tout de suite. Plus vous nous donnez de détails (dates, lieu, nombre de personnes), plus la proposition est précise.", "Si es urgente, respondemos enseguida. Cuantos más detalles nos des (fechas, sede, número de personas), más precisa será la propuesta."),
+    ),
+  ),
+),
+
+'brescia' => array(
+  'slug'  => $L("brescia", "brescia", "brescia", "brescia"),
+  'name'  => $L("Brescia", "Brescia", "Brescia", "Brescia"),
+  'seo_title' => $L("Staff per eventi a Brescia: Brixia Forum, 1000 Miglia, Franciacorta | TOAgency", "Event staff in Brescia: Brixia Forum, 1000 Miglia, Franciacorta | TOAgency", "Personnel événementiel à Brescia : Brixia Forum, 1000 Miglia, Franciacorta | TOAgency", "Personal para eventos en Brescia: Brixia Forum, 1000 Miglia, Franciacorta | TOAgency"),
+  'seo_desc' => $L("Hostess, steward, bar, foto e video, crew e logistica per eventi a Brescia: Brixia Forum, 1000 Miglia, Franciacorta. TOA Events: un referente, un preventivo.", "Hostesses, stewards, bar, photo and video, crew and logistics for events in Brescia: Brixia Forum, the 1000 Miglia, Franciacorta. TOA Events: one contact, one quote.", "Hôtesses, stewards, bar, photo et vidéo, équipes et logistique pour événements à Brescia : Brixia Forum, les 1000 Miglia, Franciacorta. TOA Events : un seul interlocuteur.", "Azafatas, stewards, bar, foto y vídeo, equipos y logística para eventos en Brescia: Brixia Forum, la 1000 Miglia, Franciacorta. TOA Events: un solo presupuesto."),
+  'h1'    => $L("Staff e servizi per eventi a Brescia", "Event staff and services in Brescia", "Personnel et services pour événements à Brescia", "Personal y servicios para eventos en Brescia"),
+  'intro' => $L("Fiere, automotive, cantine e convention: a Brescia, sul Garda e in Franciacorta, con personale sul posto e un unico referente. Dalle hostess alla crew tecnica, un solo preventivo.", "Trade fairs, automotive, wineries and conventions: in Brescia, on Lake Garda and in Franciacorta, with local staff and a single point of contact. From hostesses to technical crew, one quote.", "Salons, automobile, domaines viticoles et conventions : à Brescia, au bord du lac de Garde et en Franciacorta, avec du personnel sur place et un seul interlocuteur. Des hôtesses aux équipes techniques, un seul devis.", "Ferias, automoción, bodegas y convenciones: en Brescia, en el lago de Garda y en la Franciacorta, con personal local y un único interlocutor. De las azafatas al equipo técnico, un único presupuesto."),
+  // 28/11/2026 fase 3d (TEMA SEO AI EVENTI 2): città scelta per hostess/steward già nel database. Tariffa di partenza Italia €129, avviso IVA in tutte le lingue.
+  'price' => $L("Hostess, steward e promoter a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Altri profili su preventivo.", "Hostesses, stewards and promoters from €129 per person per day (VAT is charged only to Italian clients subject to VAT). Other profiles on request.", "Hôtesses, stewards et promoteurs à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Autres profils sur demande.", "Azafatas, stewards y promotores desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Otros perfiles bajo petición."),
+  'v_eyebrow' => $L("Le sedi", "Venues", "Les lieux", "Las sedes"),
+  'v_heading' => $L("Dove lavoriamo a Brescia", "Where we work in Brescia", "Où nous intervenons à Brescia", "Dónde trabajamos en Brescia"),
+  'v_sub'     => $L("Alcune sedi ed eventi della città, con le pagine di approfondimento.", "Some of the city's venues and events, with in-depth pages.", "Quelques lieux et événements de la ville, avec les pages détaillées.", "Algunas sedes y eventos de la ciudad, con las páginas de detalle."),
+  'venues' => array(
+    array(
+      'n' => $L("Brixia Forum", "Brixia Forum", "Brixia Forum", "Brixia Forum"),
+      'd' => $L("Il polo fieristico ed eventi della città: saloni di settore, stand da presidiare, accoglienza dei visitatori.", "The city's exhibition and events venue: sector shows, booths to staff, visitor welcome.", "Le lieu de salons et d'événements de la ville : salons professionnels, stands à animer, accueil des visiteurs.", "El recinto ferial y de eventos de la ciudad: salones sectoriales, stands que atender, recepción de visitantes."),
+      'own' => 'fiere',
+      'l'   => $L("Personale per fiere e saloni", "Trade show staff", "Personnel pour salons", "Personal para ferias"),
+    ),
+    array(
+      'n' => $L("1000 Miglia", "1000 Miglia", "1000 Miglia", "1000 Miglia"),
+      'd' => $L("La corsa storica parte e arriva a Brescia: hospitality per gli sponsor, presentazione delle vetture, accoglienza di ospiti e media.", "The historic race starts and finishes in Brescia: sponsor hospitality, car presentations, guest and media welcome.", "La course historique part et arrive à Brescia : hospitalité des sponsors, présentation des voitures, accueil des invités et des médias.", "La carrera histórica sale y llega a Brescia: hospitality para patrocinadores, presentación de coches, recepción de invitados y medios."),
+      'link' => 'staff-eventi-automotive-outdoor-raduni-test-drive-experience-italia',
+      'l'    => $L("Staff per eventi automotive", "Automotive event staff", "Personnel pour événements automobiles", "Personal para eventos de automoción"),
+    ),
+    array(
+      'n' => $L("Franciacorta e cantine", "Franciacorta and wineries", "Franciacorta et domaines viticoles", "Franciacorta y bodegas"),
+      'd' => $L("Degustazioni, presentazioni e festival tra le cantine: accoglienza, servizio e staff multilingue per gli ospiti stranieri.", "Tastings, presentations and festivals among the wineries: welcome, service and multilingual staff for international guests.", "Dégustations, présentations et festivals dans les domaines : accueil, service et personnel multilingue pour les invités étrangers.", "Catas, presentaciones y festivales entre bodegas: recepción, servicio y personal multilingüe para los invitados extranjeros."),
+      'link' => 'staff-eventi-enoturismo-wine-tourism-cantine-degustazioni-italia',
+      'l'    => $L("Staff per cantine e degustazioni", "Winery and tasting staff", "Personnel pour domaines et dégustations", "Personal para bodegas y catas"),
+    ),
+    array(
+      'n' => $L("Congressi ed eventi aziendali", "Conferences and corporate events", "Congrès et événements d'entreprise", "Congresos y eventos corporativos"),
+      'd' => $L("Convention, assemblee e lanci di prodotto per le aziende del territorio: accrediti, assistenza in sala, hostess e promoter.", "Conventions, shareholder meetings and product launches for the region's companies: accreditation, room assistance, hostesses and promoters.", "Conventions, assemblées et lancements de produit pour les entreprises de la région : accréditations, assistance en salle, hôtesses et promoteurs.", "Convenciones, juntas y lanzamientos de producto para las empresas de la zona: acreditaciones, asistencia en sala, azafatas y promotores."),
+      'own' => 'staff',
+      'l'   => $L("Staff per eventi e congressi", "Event and conference staff", "Personnel pour événements et congrès", "Personal para eventos y congresos"),
+    ),
+  ),
+  's_eyebrow' => $L("I servizi", "Services", "Les services", "Los servicios"),
+  's_heading' => $L("Tutto quello che serve per un evento a Brescia", "Everything you need for an event in Brescia", "Tout ce qu'il faut pour un événement à Brescia", "Todo lo que necesita un evento en Brescia"),
+  'x_eyebrow' => $L("Approfondimenti", "More on Brescia", "Pour aller plus loin", "Más información"),
+  'x_hostess' => array(
+    'link' => 'hostess-steward',
+    'n'    => $L("Hostess e steward per eventi", "Hostesses and stewards for events", "Hôtesses et stewards pour événements", "Azafatas y stewards para eventos"),
+    'd'    => $L("La pagina TOAgency dedicata a hostess e steward: servizi, eventi e domande frequenti.", "The TOAgency page dedicated to hostesses and stewards: services, events and FAQ.", "La page TOAgency consacrée aux hôtesses et stewards : services, événements et questions fréquentes.", "La página de TOAgency dedicada a azafatas y stewards: servicios, eventos y preguntas frecuentes."),
+  ),
+  'f_eyebrow' => $L("Domande frequenti", "FAQ", "Questions fréquentes", "Preguntas frecuentes"),
+  'f_heading' => $L("Eventi a Brescia: le domande più comuni", "Events in Brescia: common questions", "Événements à Brescia : les questions courantes", "Eventos en Brescia: las preguntas más comunes"),
+  'faq' => array(
+    array(
+      'q' => $L("Per quali eventi a Brescia fornite personale?", "Which events in Brescia do you provide staff for?", "Pour quels événements à Brescia fournissez-vous du personnel ?", "¿Para qué eventos en Brescia proporcionáis personal?"),
+      'a' => $L("Per fiere e saloni, congressi e convention, eventi aziendali e presentazioni di prodotto. Dalla scelta delle figure alla gestione sul posto, ti segue un unico referente.", "For trade shows and exhibitions, conferences and conventions, corporate events and product launches. From choosing the roles to running things on site, a single contact looks after you.", "Pour les salons et expositions, congrès et conventions, événements d'entreprise et lancements de produit. Du choix des profils à la gestion sur place, un seul interlocuteur vous suit.", "Para ferias y salones, congresos y convenciones, eventos corporativos y presentaciones de producto. Desde la elección de los perfiles hasta la gestión en el lugar, te acompaña un único interlocutor."),
+    ),
+    array(
+      'q' => $L("Quanto costa il personale per un evento a Brescia?", "How much does event staff cost in Brescia?", "Combien coûte le personnel pour un événement à Brescia ?", "¿Cuánto cuesta el personal para un evento en Brescia?"),
+      'a' => $L("Hostess, steward, promoter e supporto fiera: a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Per camerieri, barman e altri profili qualificati dipende da mansioni, durata e livello di autonomia richiesto: indicaci anche il tuo budget e ti proponiamo la soluzione migliore.", "Hostesses, stewards, promoters and trade show support: from €129 per person per day (VAT is charged only to Italian clients subject to VAT). For waiters, bartenders and other qualified profiles it depends on the tasks, the duration and the autonomy required: tell us your budget too and we will suggest the best solution.", "Hôtesses, stewards, promoteurs et renfort sur salon : à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Pour les serveurs, barmans et autres profils qualifiés, cela dépend des missions, de la durée et de l'autonomie demandée : indiquez-nous aussi votre budget et nous vous proposerons la meilleure solution.", "Azafatas, stewards, promotores y apoyo en feria: desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Para camareros, barmans y otros perfiles cualificados depende de las tareas, la duración y la autonomía requerida: indícanos también tu presupuesto y te proponemos la mejor solución."),
+    ),
+    array(
+      'q' => $L("Coprite solo Brescia?", "Do you only cover Brescia?", "Intervenez-vous seulement à Brescia ?", "¿Cubrís solo Brescia?"),
+      'a' => $L("No: copriamo Brescia e tutta la Lombardia orientale, tra il Garda e la Franciacorta, con personale locale e, quando serve, in trasferta dalla nostra rete. Se l'evento è altrove, formiamo la squadra giusta anche fuori Brescia.", "No: we cover Brescia and eastern Lombardy, from Lake Garda to Franciacorta, with local staff and, when needed, people travelling from our network. If your event is elsewhere, we build the right team outside Brescia too.", "Non : nous couvrons Brescia et toute la Lombardie orientale, du lac de Garde à la Franciacorta, avec du personnel local et, si besoin, venu de notre réseau. Si l'événement a lieu ailleurs, nous constituons l'équipe qu'il faut hors de Brescia aussi.", "No: cubrimos Brescia y toda la Lombardía oriental, del lago de Garda a la Franciacorta, con personal local y, cuando hace falta, desplazado desde nuestra red. Si el evento es en otro lugar, formamos el equipo adecuado también fuera de Brescia."),
+    ),
+    array(
+      'q' => $L("Oltre a hostess e steward, cosa potete fornire?", "Besides hostesses and stewards, what can you provide?", "Au-delà des hôtesses et stewards, que pouvez-vous fournir ?", "Además de azafatas y stewards, ¿qué podéis proporcionar?"),
+      'a' => $L("Barman e camerieri, foto e video, crew tecnica e logistica. I ruoli tecnici sono affidati solo a personale qualificato e in regola; sicurezza e trasporti li organizziamo con partner autorizzati.", "Bartenders and waiters, photo and video, technical crew and logistics. Technical roles go only to qualified, compliant staff; security and transport are arranged with authorised partners.", "Barmans et serveurs, photo et vidéo, équipes techniques et logistique. Les postes techniques ne sont confiés qu'à du personnel qualifié et en règle ; la sécurité et les transports sont organisés avec des partenaires autorisés.", "Barmans y camareros, foto y vídeo, equipo técnico y logística. Los puestos técnicos se confían solo a personal cualificado y en regla; la seguridad y el transporte los organizamos con socios autorizados."),
+    ),
+    array(
+      'q' => $L("Lo staff parla lingue straniere?", "Does the staff speak foreign languages?", "Le personnel parle-t-il des langues étrangères ?", "¿El personal habla idiomas?"),
+      'a' => $L("Sì, abbiamo staff multilingue per buyer, ospiti e stampa internazionali. Gli interpreti sono disponibili su richiesta, in base a lingua e disponibilità.", "Yes, we have multilingual staff for international buyers, guests and press. Interpreters are available on request, depending on language and availability.", "Oui, nous avons du personnel multilingue pour les acheteurs, invités et la presse internationale. Des interprètes sont disponibles sur demande, selon la langue et la disponibilité.", "Sí, tenemos personal multilingüe para compradores, invitados y prensa internacionales. Los intérpretes están disponibles bajo petición, según el idioma y la disponibilidad."),
+    ),
+    array(
+      'q' => $L("Chi gestisce i contratti del personale?", "Who handles the staff's contracts?", "Qui gère les contrats du personnel ?", "¿Quién gestiona los contratos del personal?"),
+      'a' => $L("Li gestiamo noi: contratti e compensi del personale, con una sola fattura per il cliente.", "We do: staff contracts and fees, with a single invoice for the client.", "C'est nous : contrats et rémunérations du personnel, avec une seule facture pour le client.", "Nos encargamos nosotros: contratos y honorarios del personal, con una sola factura para el cliente."),
+    ),
+    array(
+      'q' => $L("Quanto tempo ci vuole per avere una proposta?", "How long does it take to get a proposal?", "Combien de temps faut-il pour recevoir une proposition ?", "¿Cuánto se tarda en recibir una propuesta?"),
+      'a' => $L("Se è urgente, rispondiamo subito. Più dettagli ci dai (date, sede, numero di persone), più la proposta è precisa.", "If it's urgent, we reply right away. The more detail you give us (dates, venue, number of people), the more precise the proposal.", "Si c'est urgent, nous répondons tout de suite. Plus vous nous donnez de détails (dates, lieu, nombre de personnes), plus la proposition est précise.", "Si es urgente, respondemos enseguida. Cuantos más detalles nos des (fechas, sede, número de personas), más precisa será la propuesta."),
+    ),
+  ),
+),
+
+'palermo' => array(
+  'slug'  => $L("palermo", "palermo", "palerme", "palermo"),
+  'name'  => $L("Palermo", "Palermo", "Palerme", "Palermo"),
+  'seo_title' => $L("Staff per eventi a Palermo: fiere, congressi, gala | TOAgency", "Event staff in Palermo: trade shows, conferences, galas | TOAgency", "Personnel événementiel à Palerme : salons, congrès, galas | TOAgency", "Personal para eventos en Palermo: ferias, congresos, galas | TOAgency"),
+  'seo_desc' => $L("Hostess, steward, bar, foto e video, crew e logistica per eventi a Palermo: Fiera del Mediterraneo, Teatro Massimo, congressi. TOA Events: un referente, un preventivo.", "Hostesses, stewards, bar, photo and video, crew and logistics for events in Palermo: Fiera del Mediterraneo, Teatro Massimo, conferences. TOA Events: one contact, one quote.", "Hôtesses, stewards, bar, photo et vidéo, équipes et logistique pour événements à Palerme : Fiera del Mediterraneo, Teatro Massimo, congrès. TOA Events : un seul interlocuteur.", "Azafatas, stewards, bar, foto y vídeo, equipos y logística para eventos en Palermo: Fiera del Mediterraneo, Teatro Massimo, congresos. TOA Events: un solo presupuesto."),
+  'h1'    => $L("Staff e servizi per eventi a Palermo", "Event staff and services in Palermo", "Personnel et services pour événements à Palerme", "Personal y servicios para eventos en Palermo"),
+  'intro' => $L("Fiere, congressi, serate di gala ed eventi aziendali: a Palermo e in tutta la Sicilia, con personale sul posto e un unico referente. Dalle hostess alla crew tecnica, un solo preventivo.", "Trade shows, conferences, gala evenings and corporate events: in Palermo and across Sicily, with local staff and a single point of contact. From hostesses to technical crew, one quote.", "Salons, congrès, soirées de gala et événements d'entreprise : à Palerme et dans toute la Sicile, avec du personnel sur place et un seul interlocuteur. Des hôtesses aux équipes techniques, un seul devis.", "Ferias, congresos, veladas de gala y eventos corporativos: en Palermo y en toda Sicilia, con personal local y un único interlocutor. De las azafatas al equipo técnico, un único presupuesto."),
+  // 28/11/2026 fase 3d (TEMA SEO AI EVENTI 2): città scelta per hostess/steward già nel database. Tariffa di partenza Italia €129, avviso IVA in tutte le lingue.
+  'price' => $L("Hostess, steward e promoter a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Altri profili su preventivo.", "Hostesses, stewards and promoters from €129 per person per day (VAT is charged only to Italian clients subject to VAT). Other profiles on request.", "Hôtesses, stewards et promoteurs à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Autres profils sur demande.", "Azafatas, stewards y promotores desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Otros perfiles bajo petición."),
+  'v_eyebrow' => $L("Le sedi", "Venues", "Les lieux", "Las sedes"),
+  'v_heading' => $L("Dove lavoriamo a Palermo", "Where we work in Palermo", "Où nous intervenons à Palerme", "Dónde trabajamos en Palermo"),
+  'v_sub'     => $L("Alcune sedi ed eventi della città, con le pagine di approfondimento.", "Some of the city's venues and events, with in-depth pages.", "Quelques lieux et événements de la ville, avec les pages détaillées.", "Algunas sedes y eventos de la ciudad, con las páginas de detalle."),
+  'venues' => array(
+    array(
+      'n' => $L("Fiera del Mediterraneo", "Fiera del Mediterraneo", "Fiera del Mediterraneo", "Fiera del Mediterraneo"),
+      'd' => $L("Il quartiere fieristico della città: saloni e fiere per il pubblico, stand da presidiare e accoglienza dei visitatori.", "The city's exhibition grounds: shows and consumer fairs, booths to staff and visitor welcome.", "Le parc des expositions de la ville : salons et foires grand public, stands à animer et accueil des visiteurs.", "El recinto ferial de la ciudad: salones y ferias para el público, stands que atender y recepción de visitantes."),
+      'own' => 'fiere',
+      'l'   => $L("Personale per fiere e saloni", "Trade show staff", "Personnel pour salons", "Personal para ferias"),
+    ),
+    array(
+      'n' => $L("Teatro Massimo e Politeama", "Teatro Massimo and Politeama", "Teatro Massimo et Politeama", "Teatro Massimo y Politeama"),
+      'd' => $L("Serate di gala ed eventi istituzionali nei grandi teatri cittadini: accoglienza degli ospiti, guardaroba, gestione delle liste.", "Gala evenings and institutional events in the city's great theatres: guest welcome, cloakroom, guest lists.", "Soirées de gala et événements institutionnels dans les grands théâtres de la ville : accueil des invités, vestiaire, gestion des listes.", "Veladas de gala y actos institucionales en los grandes teatros de la ciudad: recepción de invitados, guardarropa, gestión de listas."),
+    ),
+    array(
+      'n' => $L("Ville, palazzi e location sul mare", "Villas, palazzi and seaside venues", "Villas, palais et lieux en bord de mer", "Villas, palacios y espacios junto al mar"),
+      'd' => $L("Cene aziendali, presentazioni ed eventi privati: accoglienza in più lingue, hostess, bar e servizio.", "Corporate dinners, presentations and private events: multilingual welcome, hostesses, bar and service.", "Dîners d'entreprise, présentations et événements privés : accueil multilingue, hôtesses, bar et service.", "Cenas corporativas, presentaciones y eventos privados: recepción en varios idiomas, azafatas, bar y servicio."),
+    ),
+    array(
+      'n' => $L("Congressi e convention", "Conferences and conventions", "Congrès et conventions", "Congresos y convenciones"),
+      'd' => $L("Congressi medici e aziendali negli hotel e nei centri congressi: accrediti, assistenza in sala, accoglienza dei relatori.", "Medical and corporate conferences in hotels and conference centres: accreditation, room assistance, speaker welcome.", "Congrès médicaux et d'entreprise dans les hôtels et centres de congrès : accréditations, assistance en salle, accueil des intervenants.", "Congresos médicos y corporativos en hoteles y centros de congresos: acreditaciones, asistencia en sala, recepción de ponentes."),
+      'own' => 'staff',
+      'l'   => $L("Staff per eventi e congressi", "Event and conference staff", "Personnel pour événements et congrès", "Personal para eventos y congresos"),
+    ),
+  ),
+  's_eyebrow' => $L("I servizi", "Services", "Les services", "Los servicios"),
+  's_heading' => $L("Tutto quello che serve per un evento a Palermo", "Everything you need for an event in Palermo", "Tout ce qu'il faut pour un événement à Palerme", "Todo lo que necesita un evento en Palermo"),
+  'x_eyebrow' => $L("Approfondimenti", "More on Palermo", "Pour aller plus loin", "Más información"),
+  'x_hostess' => array(
+    'link' => 'hostess-steward',
+    'n'    => $L("Hostess e steward per eventi", "Hostesses and stewards for events", "Hôtesses et stewards pour événements", "Azafatas y stewards para eventos"),
+    'd'    => $L("La pagina TOAgency dedicata a hostess e steward: servizi, eventi e domande frequenti.", "The TOAgency page dedicated to hostesses and stewards: services, events and FAQ.", "La page TOAgency consacrée aux hôtesses et stewards : services, événements et questions fréquentes.", "La página de TOAgency dedicada a azafatas y stewards: servicios, eventos y preguntas frecuentes."),
+  ),
+  'f_eyebrow' => $L("Domande frequenti", "FAQ", "Questions fréquentes", "Preguntas frecuentes"),
+  'f_heading' => $L("Eventi a Palermo: le domande più comuni", "Events in Palermo: common questions", "Événements à Palerme : les questions courantes", "Eventos en Palermo: las preguntas más comunes"),
+  'faq' => array(
+    array(
+      'q' => $L("Per quali eventi a Palermo fornite personale?", "Which events in Palermo do you provide staff for?", "Pour quels événements à Palerme fournissez-vous du personnel ?", "¿Para qué eventos en Palermo proporcionáis personal?"),
+      'a' => $L("Per fiere e saloni, congressi e convention, eventi aziendali e presentazioni di prodotto. Dalla scelta delle figure alla gestione sul posto, ti segue un unico referente.", "For trade shows and exhibitions, conferences and conventions, corporate events and product launches. From choosing the roles to running things on site, a single contact looks after you.", "Pour les salons et expositions, congrès et conventions, événements d'entreprise et lancements de produit. Du choix des profils à la gestion sur place, un seul interlocuteur vous suit.", "Para ferias y salones, congresos y convenciones, eventos corporativos y presentaciones de producto. Desde la elección de los perfiles hasta la gestión en el lugar, te acompaña un único interlocutor."),
+    ),
+    array(
+      'q' => $L("Quanto costa il personale per un evento a Palermo?", "How much does event staff cost in Palermo?", "Combien coûte le personnel pour un événement à Palerme ?", "¿Cuánto cuesta el personal para un evento en Palermo?"),
+      'a' => $L("Hostess, steward, promoter e supporto fiera: a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Per camerieri, barman e altri profili qualificati dipende da mansioni, durata e livello di autonomia richiesto: indicaci anche il tuo budget e ti proponiamo la soluzione migliore.", "Hostesses, stewards, promoters and trade show support: from €129 per person per day (VAT is charged only to Italian clients subject to VAT). For waiters, bartenders and other qualified profiles it depends on the tasks, the duration and the autonomy required: tell us your budget too and we will suggest the best solution.", "Hôtesses, stewards, promoteurs et renfort sur salon : à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Pour les serveurs, barmans et autres profils qualifiés, cela dépend des missions, de la durée et de l'autonomie demandée : indiquez-nous aussi votre budget et nous vous proposerons la meilleure solution.", "Azafatas, stewards, promotores y apoyo en feria: desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Para camareros, barmans y otros perfiles cualificados depende de las tareas, la duración y la autonomía requerida: indícanos también tu presupuesto y te proponemos la mejor solución."),
+    ),
+    array(
+      'q' => $L("Coprite solo Palermo?", "Do you only cover Palermo?", "Intervenez-vous seulement à Palerme ?", "¿Cubrís solo Palermo?"),
+      'a' => $L("No: copriamo Palermo e tutta la Sicilia, con personale locale e, quando serve, in trasferta dalla nostra rete. Se l'evento è altrove, formiamo la squadra giusta anche fuori Palermo.", "No: we cover Palermo and the whole of Sicily, with local staff and, when needed, people travelling from our network. If your event is elsewhere, we build the right team outside Palermo too.", "Non : nous couvrons Palerme et toute la Sicile, avec du personnel local et, si besoin, venu de notre réseau. Si l'événement a lieu ailleurs, nous constituons l'équipe qu'il faut hors de Palerme aussi.", "No: cubrimos Palermo y toda Sicilia, con personal local y, cuando hace falta, desplazado desde nuestra red. Si el evento es en otro lugar, formamos el equipo adecuado también fuera de Palermo."),
+    ),
+    array(
+      'q' => $L("Oltre a hostess e steward, cosa potete fornire?", "Besides hostesses and stewards, what can you provide?", "Au-delà des hôtesses et stewards, que pouvez-vous fournir ?", "Además de azafatas y stewards, ¿qué podéis proporcionar?"),
+      'a' => $L("Barman e camerieri, foto e video, crew tecnica e logistica. I ruoli tecnici sono affidati solo a personale qualificato e in regola; sicurezza e trasporti li organizziamo con partner autorizzati.", "Bartenders and waiters, photo and video, technical crew and logistics. Technical roles go only to qualified, compliant staff; security and transport are arranged with authorised partners.", "Barmans et serveurs, photo et vidéo, équipes techniques et logistique. Les postes techniques ne sont confiés qu'à du personnel qualifié et en règle ; la sécurité et les transports sont organisés avec des partenaires autorisés.", "Barmans y camareros, foto y vídeo, equipo técnico y logística. Los puestos técnicos se confían solo a personal cualificado y en regla; la seguridad y el transporte los organizamos con socios autorizados."),
+    ),
+    array(
+      'q' => $L("Lo staff parla lingue straniere?", "Does the staff speak foreign languages?", "Le personnel parle-t-il des langues étrangères ?", "¿El personal habla idiomas?"),
+      'a' => $L("Sì, abbiamo staff multilingue per buyer, ospiti e stampa internazionali. Gli interpreti sono disponibili su richiesta, in base a lingua e disponibilità.", "Yes, we have multilingual staff for international buyers, guests and press. Interpreters are available on request, depending on language and availability.", "Oui, nous avons du personnel multilingue pour les acheteurs, invités et la presse internationale. Des interprètes sont disponibles sur demande, selon la langue et la disponibilité.", "Sí, tenemos personal multilingüe para compradores, invitados y prensa internacionales. Los intérpretes están disponibles bajo petición, según el idioma y la disponibilidad."),
+    ),
+    array(
+      'q' => $L("Chi gestisce i contratti del personale?", "Who handles the staff's contracts?", "Qui gère les contrats du personnel ?", "¿Quién gestiona los contratos del personal?"),
+      'a' => $L("Li gestiamo noi: contratti e compensi del personale, con una sola fattura per il cliente.", "We do: staff contracts and fees, with a single invoice for the client.", "C'est nous : contrats et rémunérations du personnel, avec une seule facture pour le client.", "Nos encargamos nosotros: contratos y honorarios del personal, con una sola factura para el cliente."),
+    ),
+    array(
+      'q' => $L("Quanto tempo ci vuole per avere una proposta?", "How long does it take to get a proposal?", "Combien de temps faut-il pour recevoir une proposition ?", "¿Cuánto se tarda en recibir una propuesta?"),
+      'a' => $L("Se è urgente, rispondiamo subito. Più dettagli ci dai (date, sede, numero di persone), più la proposta è precisa.", "If it's urgent, we reply right away. The more detail you give us (dates, venue, number of people), the more precise the proposal.", "Si c'est urgent, nous répondons tout de suite. Plus vous nous donnez de détails (dates, lieu, nombre de personnes), plus la proposition est précise.", "Si es urgente, respondemos enseguida. Cuantos más detalles nos des (fechas, sede, número de personas), más precisa será la propuesta."),
+    ),
+  ),
+),
+
+'catania' => array(
+  'slug'  => $L("catania", "catania", "catane", "catania"),
+  'name'  => $L("Catania", "Catania", "Catane", "Catania"),
+  'seo_title' => $L("Staff per eventi a Catania: Le Ciminiere, Etna, congressi | TOAgency", "Event staff in Catania: Le Ciminiere, Etna, conferences | TOAgency", "Personnel événementiel à Catane : Le Ciminiere, Etna, congrès | TOAgency", "Personal para eventos en Catania: Le Ciminiere, Etna, congresos | TOAgency"),
+  'seo_desc' => $L("Hostess, steward, bar, foto e video, crew e logistica per eventi a Catania: Le Ciminiere, cantine dell'Etna, Teatro Massimo Bellini. TOA Events: un referente, un preventivo.", "Hostesses, stewards, bar, photo and video, crew and logistics for events in Catania: Le Ciminiere, Etna wineries, Teatro Massimo Bellini. TOA Events: one contact, one quote.", "Hôtesses, stewards, bar, photo et vidéo, équipes et logistique pour événements à Catane : Le Ciminiere, domaines de l'Etna, Teatro Massimo Bellini. TOA Events : un seul interlocuteur.", "Azafatas, stewards, bar, foto y vídeo, equipos y logística para eventos en Catania: Le Ciminiere, bodegas del Etna, Teatro Massimo Bellini. TOA Events: un solo presupuesto."),
+  'h1'    => $L("Staff e servizi per eventi a Catania", "Event staff and services in Catania", "Personnel et services pour événements à Catane", "Personal y servicios para eventos en Catania"),
+  'intro' => $L("Fiere, congressi, cantine e serate di gala: a Catania e in tutta la Sicilia orientale, con personale sul posto e un unico referente. Dalle hostess alla crew tecnica, un solo preventivo.", "Trade shows, conferences, wineries and gala evenings: in Catania and across eastern Sicily, with local staff and a single point of contact. From hostesses to technical crew, one quote.", "Salons, congrès, domaines viticoles et soirées de gala : à Catane et dans toute la Sicile orientale, avec du personnel sur place et un seul interlocuteur. Des hôtesses aux équipes techniques, un seul devis.", "Ferias, congresos, bodegas y veladas de gala: en Catania y en toda la Sicilia oriental, con personal local y un único interlocutor. De las azafatas al equipo técnico, un único presupuesto."),
+  // 28/11/2026 fase 3d (TEMA SEO AI EVENTI 2): città scelta per hostess/steward già nel database. Tariffa di partenza Italia €129, avviso IVA in tutte le lingue.
+  'price' => $L("Hostess, steward e promoter a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Altri profili su preventivo.", "Hostesses, stewards and promoters from €129 per person per day (VAT is charged only to Italian clients subject to VAT). Other profiles on request.", "Hôtesses, stewards et promoteurs à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Autres profils sur demande.", "Azafatas, stewards y promotores desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Otros perfiles bajo petición."),
+  'v_eyebrow' => $L("Le sedi", "Venues", "Les lieux", "Las sedes"),
+  'v_heading' => $L("Dove lavoriamo a Catania", "Where we work in Catania", "Où nous intervenons à Catane", "Dónde trabajamos en Catania"),
+  'v_sub'     => $L("Alcune sedi ed eventi della città, con le pagine di approfondimento.", "Some of the city's venues and events, with in-depth pages.", "Quelques lieux et événements de la ville, avec les pages détaillées.", "Algunas sedes y eventos de la ciudad, con las páginas de detalle."),
+  'venues' => array(
+    array(
+      'n' => $L("Le Ciminiere", "Le Ciminiere", "Le Ciminiere", "Le Ciminiere"),
+      'd' => $L("Il centro fieristico e congressuale della città: saloni, mostre e convegni, con stand da presidiare e assistenza in sala.", "The city's exhibition and conference centre: shows, exhibitions and conferences, with booths to staff and room assistance.", "Le centre d'expositions et de congrès de la ville : salons, expositions et colloques, avec stands à animer et assistance en salle.", "El centro ferial y de congresos de la ciudad: salones, exposiciones y congresos, con stands que atender y asistencia en sala."),
+      'own' => 'fiere',
+      'l'   => $L("Personale per fiere e saloni", "Trade show staff", "Personnel pour salons", "Personal para ferias"),
+    ),
+    array(
+      'n' => $L("Etna e cantine", "Etna and its wineries", "L'Etna et ses domaines", "El Etna y sus bodegas"),
+      'd' => $L("Degustazioni, presentazioni ed eventi tra le cantine del vulcano: accoglienza, servizio e staff multilingue per gli ospiti stranieri.", "Tastings, presentations and events at the volcano's wineries: welcome, service and multilingual staff for international guests.", "Dégustations, présentations et événements dans les domaines du volcan : accueil, service et personnel multilingue pour les invités étrangers.", "Catas, presentaciones y eventos en las bodegas del volcán: recepción, servicio y personal multilingüe para los invitados extranjeros."),
+      'link' => 'staff-eventi-enoturismo-wine-tourism-cantine-degustazioni-italia',
+      'l'    => $L("Staff per cantine e degustazioni", "Winery and tasting staff", "Personnel pour domaines et dégustations", "Personal para bodegas y catas"),
+    ),
+    array(
+      'n' => $L("Teatro Massimo Bellini", "Teatro Massimo Bellini", "Teatro Massimo Bellini", "Teatro Massimo Bellini"),
+      'd' => $L("Serate di gala ed eventi istituzionali: accoglienza degli ospiti, guardaroba, gestione delle liste.", "Gala evenings and institutional events: guest welcome, cloakroom, guest lists.", "Soirées de gala et événements institutionnels : accueil des invités, vestiaire, gestion des listes.", "Veladas de gala y actos institucionales: recepción de invitados, guardarropa, gestión de listas."),
+    ),
+    array(
+      'n' => $L("Congressi e convention", "Conferences and conventions", "Congrès et conventions", "Congresos y convenciones"),
+      'd' => $L("Congressi medici e aziendali tra città e costa ionica: accrediti, assistenza in sala, accoglienza dei relatori.", "Medical and corporate conferences in the city and along the Ionian coast: accreditation, room assistance, speaker welcome.", "Congrès médicaux et d'entreprise en ville et sur la côte ionienne : accréditations, assistance en salle, accueil des intervenants.", "Congresos médicos y corporativos en la ciudad y en la costa jónica: acreditaciones, asistencia en sala, recepción de ponentes."),
+      'own' => 'staff',
+      'l'   => $L("Staff per eventi e congressi", "Event and conference staff", "Personnel pour événements et congrès", "Personal para eventos y congresos"),
+    ),
+  ),
+  's_eyebrow' => $L("I servizi", "Services", "Les services", "Los servicios"),
+  's_heading' => $L("Tutto quello che serve per un evento a Catania", "Everything you need for an event in Catania", "Tout ce qu'il faut pour un événement à Catane", "Todo lo que necesita un evento en Catania"),
+  'x_eyebrow' => $L("Approfondimenti", "More on Catania", "Pour aller plus loin", "Más información"),
+  'x_hostess' => array(
+    'link' => 'hostess-steward',
+    'n'    => $L("Hostess e steward per eventi", "Hostesses and stewards for events", "Hôtesses et stewards pour événements", "Azafatas y stewards para eventos"),
+    'd'    => $L("La pagina TOAgency dedicata a hostess e steward: servizi, eventi e domande frequenti.", "The TOAgency page dedicated to hostesses and stewards: services, events and FAQ.", "La page TOAgency consacrée aux hôtesses et stewards : services, événements et questions fréquentes.", "La página de TOAgency dedicada a azafatas y stewards: servicios, eventos y preguntas frecuentes."),
+  ),
+  'f_eyebrow' => $L("Domande frequenti", "FAQ", "Questions fréquentes", "Preguntas frecuentes"),
+  'f_heading' => $L("Eventi a Catania: le domande più comuni", "Events in Catania: common questions", "Événements à Catane : les questions courantes", "Eventos en Catania: las preguntas más comunes"),
+  'faq' => array(
+    array(
+      'q' => $L("Per quali eventi a Catania fornite personale?", "Which events in Catania do you provide staff for?", "Pour quels événements à Catane fournissez-vous du personnel ?", "¿Para qué eventos en Catania proporcionáis personal?"),
+      'a' => $L("Per fiere e saloni, congressi e convention, eventi aziendali e presentazioni di prodotto. Dalla scelta delle figure alla gestione sul posto, ti segue un unico referente.", "For trade shows and exhibitions, conferences and conventions, corporate events and product launches. From choosing the roles to running things on site, a single contact looks after you.", "Pour les salons et expositions, congrès et conventions, événements d'entreprise et lancements de produit. Du choix des profils à la gestion sur place, un seul interlocuteur vous suit.", "Para ferias y salones, congresos y convenciones, eventos corporativos y presentaciones de producto. Desde la elección de los perfiles hasta la gestión en el lugar, te acompaña un único interlocutor."),
+    ),
+    array(
+      'q' => $L("Quanto costa il personale per un evento a Catania?", "How much does event staff cost in Catania?", "Combien coûte le personnel pour un événement à Catane ?", "¿Cuánto cuesta el personal para un evento en Catania?"),
+      'a' => $L("Hostess, steward, promoter e supporto fiera: a partire da €129 a persona al giorno (+ IVA per i clienti italiani soggetti a IVA). Per camerieri, barman e altri profili qualificati dipende da mansioni, durata e livello di autonomia richiesto: indicaci anche il tuo budget e ti proponiamo la soluzione migliore.", "Hostesses, stewards, promoters and trade show support: from €129 per person per day (VAT is charged only to Italian clients subject to VAT). For waiters, bartenders and other qualified profiles it depends on the tasks, the duration and the autonomy required: tell us your budget too and we will suggest the best solution.", "Hôtesses, stewards, promoteurs et renfort sur salon : à partir de 129 € par personne et par jour (TVA facturée uniquement aux clients italiens assujettis). Pour les serveurs, barmans et autres profils qualifiés, cela dépend des missions, de la durée et de l'autonomie demandée : indiquez-nous aussi votre budget et nous vous proposerons la meilleure solution.", "Azafatas, stewards, promotores y apoyo en feria: desde 129 € por persona y día (IVA solo para clientes italianos sujetos a IVA). Para camareros, barmans y otros perfiles cualificados depende de las tareas, la duración y la autonomía requerida: indícanos también tu presupuesto y te proponemos la mejor solución."),
+    ),
+    array(
+      'q' => $L("Coprite solo Catania?", "Do you only cover Catania?", "Intervenez-vous seulement à Catane ?", "¿Cubrís solo Catania?"),
+      'a' => $L("No: copriamo Catania e tutta la Sicilia orientale, con personale locale e, quando serve, in trasferta dalla nostra rete. Se l'evento è altrove, formiamo la squadra giusta anche fuori Catania.", "No: we cover Catania and the whole of eastern Sicily, with local staff and, when needed, people travelling from our network. If your event is elsewhere, we build the right team outside Catania too.", "Non : nous couvrons Catane et toute la Sicile orientale, avec du personnel local et, si besoin, venu de notre réseau. Si l'événement a lieu ailleurs, nous constituons l'équipe qu'il faut hors de Catane aussi.", "No: cubrimos Catania y toda la Sicilia oriental, con personal local y, cuando hace falta, desplazado desde nuestra red. Si el evento es en otro lugar, formamos el equipo adecuado también fuera de Catania."),
+    ),
+    array(
+      'q' => $L("Oltre a hostess e steward, cosa potete fornire?", "Besides hostesses and stewards, what can you provide?", "Au-delà des hôtesses et stewards, que pouvez-vous fournir ?", "Además de azafatas y stewards, ¿qué podéis proporcionar?"),
+      'a' => $L("Barman e camerieri, foto e video, crew tecnica e logistica. I ruoli tecnici sono affidati solo a personale qualificato e in regola; sicurezza e trasporti li organizziamo con partner autorizzati.", "Bartenders and waiters, photo and video, technical crew and logistics. Technical roles go only to qualified, compliant staff; security and transport are arranged with authorised partners.", "Barmans et serveurs, photo et vidéo, équipes techniques et logistique. Les postes techniques ne sont confiés qu'à du personnel qualifié et en règle ; la sécurité et les transports sont organisés avec des partenaires autorisés.", "Barmans y camareros, foto y vídeo, equipo técnico y logística. Los puestos técnicos se confían solo a personal cualificado y en regla; la seguridad y el transporte los organizamos con socios autorizados."),
+    ),
+    array(
+      'q' => $L("Lo staff parla lingue straniere?", "Does the staff speak foreign languages?", "Le personnel parle-t-il des langues étrangères ?", "¿El personal habla idiomas?"),
+      'a' => $L("Sì, abbiamo staff multilingue per buyer, ospiti e stampa internazionali. Gli interpreti sono disponibili su richiesta, in base a lingua e disponibilità.", "Yes, we have multilingual staff for international buyers, guests and press. Interpreters are available on request, depending on language and availability.", "Oui, nous avons du personnel multilingue pour les acheteurs, invités et la presse internationale. Des interprètes sont disponibles sur demande, selon la langue et la disponibilité.", "Sí, tenemos personal multilingüe para compradores, invitados y prensa internacionales. Los intérpretes están disponibles bajo petición, según el idioma y la disponibilidad."),
+    ),
+    array(
+      'q' => $L("Chi gestisce i contratti del personale?", "Who handles the staff's contracts?", "Qui gère les contrats du personnel ?", "¿Quién gestiona los contratos del personal?"),
+      'a' => $L("Li gestiamo noi: contratti e compensi del personale, con una sola fattura per il cliente.", "We do: staff contracts and fees, with a single invoice for the client.", "C'est nous : contrats et rémunérations du personnel, avec une seule facture pour le client.", "Nos encargamos nosotros: contratos y honorarios del personal, con una sola factura para el cliente."),
+    ),
+    array(
+      'q' => $L("Quanto tempo ci vuole per avere una proposta?", "How long does it take to get a proposal?", "Combien de temps faut-il pour recevoir une proposition ?", "¿Cuánto se tarda en recibir una propuesta?"),
+      'a' => $L("Se è urgente, rispondiamo subito. Più dettagli ci dai (date, sede, numero di persone), più la proposta è precisa.", "If it's urgent, we reply right away. The more detail you give us (dates, venue, number of people), the more precise the proposal.", "Si c'est urgent, nous répondons tout de suite. Plus vous nous donnez de détails (dates, lieu, nombre de personnes), plus la proposition est précise.", "Si es urgente, respondemos enseguida. Cuantos más detalles nos des (fechas, sede, número de personas), más precisa será la propuesta."),
+    ),
+  ),
+),
 
 );

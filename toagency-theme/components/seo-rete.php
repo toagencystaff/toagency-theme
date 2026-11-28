@@ -90,7 +90,8 @@ if (!function_exists('toa_rete_data')) {
             'cannes' => 'costa-azzurra', 'saint-tropez' => 'costa-azzurra', 'madrid' => 'madrid', 'barcellona' => 'barcellona',
             'valencia' => 'valencia', 'siviglia' => 'siviglia', 'bilbao' => 'bilbao', 'malaga' => 'malaga',
             'londra' => 'londra', 'monaco-di-baviera' => 'monaco-di-baviera', 'francoforte' => 'francoforte', 'dusseldorf' => 'dusseldorf',
-            'colonia' => 'colonia', 'berlino' => 'berlino');
+            'colonia' => 'colonia', 'berlino' => 'berlino',
+            'bari' => 'bari', 'venezia' => 'venezia', 'padova' => 'padova', 'bergamo' => 'bergamo', 'brescia' => 'brescia', 'palermo' => 'palermo', 'catania' => 'catania');
     }
     // URL nella lingua di una pagina/articolo esistente dato lo slug IT ('' se non pubblicata o non tradotta)
     function toa_rete_url_slug($slug, $lang) {
