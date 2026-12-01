@@ -72,6 +72,8 @@ add_filter( 'wpseo_schema_organization', function ( $data ) {
     $data['sameAs'] = [
         'https://www.facebook.com/toagency/',
         'https://www.instagram.com/toagency/',
+        // 01/12/2026 TEMA ChatGpt — scheda Google verificata (Via Cavour 21, 4,7 stelle): collega sito e Maps come stessa azienda
+        'https://www.google.com/maps?cid=14372543237259412849',
     ];
     return $data;
 } );
