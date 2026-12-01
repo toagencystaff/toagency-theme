@@ -28,6 +28,8 @@ function _toa_schema_tpl() {
 // === 1) ORGANIZATION — arricchisce il nodo Yoast ===
 add_filter( 'wpseo_schema_organization', function ( $data ) {
     $data['@type']      = [ 'Organization', 'ProfessionalService' ];
+    // 01/12/2026 TEMA ChatGpt — stesso nome del marchio e dei nodi #localbusiness negli articoli città (Yoast stampava «TOAGENCY»)
+    $data['name']       = 'TOAgency';
     // 2026-10-15 (TEMA LP-FRANCIA) — sulla landing Ads FR niente numero di telefono (richiesta Marco): solo email france@
     $__toa_nophone = ( _toa_schema_tpl() === 'page-landing-ads.php' && function_exists('toa_current_lang') && toa_current_lang() === 'fr' );
     if ( ! $__toa_nophone ) { $data['telephone'] = '+39 351 789 9225'; }
