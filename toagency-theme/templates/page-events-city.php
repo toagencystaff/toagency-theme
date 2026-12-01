@@ -40,6 +40,34 @@ $t = array(
     'how_tag'  => array('it'=>"Un solo referente • Un solo preventivo • Risposta rapida",'en'=>"One point of contact • One quote • Fast reply",'fr'=>"Un seul interlocuteur • Un seul devis • Réponse rapide",'es'=>"Un único interlocutor • Un único presupuesto • Respuesta rápida"),
 );
 
+// FAQ GEO comuni a tutte le città (01/12/2026 TEMA ChatGpt): le domande che un organizzatore fa a ChatGPT/Gemini.
+// Una città con domande proprie sugli stessi temi mette 'faq_geo_own' => true in events-cities.php (es. Bologna).
+if (empty($c['faq_geo_own'])) {
+    $c['faq'] = array_merge($c['faq'], array(
+        array(
+            'q' => array('it'=>"Con quanto anticipo va prenotato lo staff?", 'en'=>"How far ahead should I book the staff?", 'fr'=>"Combien de temps à l'avance faut-il réserver le personnel ?", 'es'=>"¿Con cuánta antelación hay que reservar el personal?"),
+            'a' => array('it'=>"Prima è meglio, soprattutto nelle settimane delle grandi fiere e dei congressi: lo staff migliore si prenota presto. Lavoriamo anche con pochi giorni di preavviso, in base alla disponibilità.",
+                         'en'=>"The earlier the better, especially in the weeks of major trade shows and conferences: the best staff get booked early. We also work at a few days' notice, depending on availability.",
+                         'fr'=>"Le plus tôt possible, surtout pendant les semaines des grands salons et congrès : le meilleur personnel est vite réservé. Nous intervenons aussi avec quelques jours de préavis, selon les disponibilités.",
+                         'es'=>"Cuanto antes, mejor, sobre todo en las semanas de grandes ferias y congresos: el mejor personal se reserva pronto. También trabajamos con pocos días de antelación, según disponibilidad."),
+        ),
+        array(
+            'q' => array('it'=>"Come si veste lo staff?", 'en'=>"What does the staff wear?", 'fr'=>"Quelle tenue porte le personnel ?", 'es'=>"¿Cómo va vestido el personal?"),
+            'a' => array('it'=>"Secondo il tuo dress code: abito scuro elegante come base, oppure le divise o i capi con il tuo marchio che ci fai avere. Indicalo nella richiesta.",
+                         'en'=>"Whatever your dress code says: a smart dark outfit as standard, or the uniforms or branded garments you send us. Just mention it in your request.",
+                         'fr'=>"Selon votre dress code : tenue sombre et élégante par défaut, ou les uniformes et vêtements à votre marque que vous nous faites parvenir. Précisez-le dans votre demande.",
+                         'es'=>"Según tu dress code: ropa oscura y elegante por defecto, o los uniformes o prendas con tu marca que nos hagas llegar. Indícalo en la solicitud."),
+        ),
+        array(
+            'q' => array('it'=>"Come richiedo un preventivo?", 'en'=>"How do I request a quote?", 'fr'=>"Comment demander un devis ?", 'es'=>"¿Cómo pido un presupuesto?"),
+            'a' => array('it'=>"Dal modulo di questa pagina, con date, sede, numero di persone, orari e lingue. Ti risponde una persona del team, con un solo preventivo.",
+                         'en'=>"Through the form on this page, with dates, venue, number of people, hours and languages. A member of our team replies with a single quote.",
+                         'fr'=>"Via le formulaire de cette page, en indiquant dates, lieu, nombre de personnes, horaires et langues. Une personne de l'équipe vous répond avec un seul devis.",
+                         'es'=>"Desde el formulario de esta página, con fechas, sede, número de personas, horarios e idiomas. Te responde una persona del equipo con un único presupuesto."),
+        ),
+    ));
+}
+
 // Dati strutturati FAQ (stesse domande e risposte della pagina)
 $faq_ld = array('@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array());
 foreach ($c['faq'] as $f) {
@@ -53,9 +81,11 @@ $svc_ld = array('@context' => 'https://schema.org', '@type' => 'Service', '@id' 
     'provider' => array('@id' => 'https://toagency.it/#organization'),
     'areaServed' => array('@type' => 'City', 'name' => $_t($c['name'])));
 if (!empty($c['seo_desc'])) { $svc_ld['description'] = $_t($c['seo_desc']); }
-if (!empty($c['price_from'])) {
+// Prezzo minimo letto dal testo 'price' della città («da €129»): sempre uguale a quello che si vede; «su preventivo» = niente prezzo
+$svc_min = (!empty($c['price']['it']) && preg_match('/€\s?(\d+)/u', $c['price']['it'], $svc_m)) ? (int) $svc_m[1] : 0;
+if ($svc_min > 0) {
     $svc_ld['offers'] = array('@type' => 'Offer', 'priceCurrency' => 'EUR',
-        'priceSpecification' => array('@type' => 'PriceSpecification', 'minPrice' => (int) $c['price_from'], 'priceCurrency' => 'EUR', 'valueAddedTaxIncluded' => false),
+        'priceSpecification' => array('@type' => 'PriceSpecification', 'minPrice' => $svc_min, 'priceCurrency' => 'EUR', 'valueAddedTaxIncluded' => false),
         'description' => !empty($c['price']) ? $_t($c['price']) : '');
 }
 

@@ -960,8 +960,8 @@ return array(
                 "Desde el formulario de esta página o en business@toagency.it, con fechas, pabellón y stand, número de personas, horarios e idiomas. Te responde una persona del equipo con un único presupuesto."),
     ),
   ),
-  // Prezzo minimo per lo schema Service (stesso valore del testo 'price'), 01/12/2026 TEMA ChatGpt
-  'price_from' => 129,
+  // Bologna ha le sue 3 FAQ GEO con i nomi delle fiere: il template non aggiunge quelle generiche (01/12/2026 TEMA ChatGpt)
+  'faq_geo_own' => true,
 ),
 
 'verona' => array(
