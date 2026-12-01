@@ -937,7 +937,31 @@ return array(
                 "Si c'est urgent, nous répondons tout de suite. Plus vous nous donnez de détails (dates, lieu, nombre de personnes), plus la proposition est précise.",
                 "Si es urgente, respondemos enseguida. Cuantos más detalles nos des (fechas, sede, número de personas), más precisa será la propuesta."),
     ),
+    // 01/12/2026 TEMA ChatGpt — FAQ GEO per le AI: preavviso, abbigliamento, preventivo
+    array(
+      'q' => $L("Con quanto anticipo prenoto lo staff per una fiera a Bologna?", "How far ahead should I book staff for a trade show in Bologna?", "Combien de temps à l'avance réserver du personnel pour un salon à Bologne ?", "¿Con cuánta antelación reservo personal para una feria en Bolonia?"),
+      'a' => $L("Prima è meglio: durante Cosmoprof, EIMA o Cersaie lo staff migliore in città si prenota presto. Lavoriamo anche con pochi giorni di preavviso, in base alla disponibilità.",
+                "The earlier the better: during Cosmoprof, EIMA or Cersaie the best staff in town get booked early. We also work at a few days' notice, depending on availability.",
+                "Le plus tôt possible : pendant Cosmoprof, EIMA ou Cersaie, le meilleur personnel de la ville est vite réservé. Nous intervenons aussi avec quelques jours de préavis, selon les disponibilités.",
+                "Cuanto antes, mejor: durante Cosmoprof, EIMA o Cersaie el mejor personal de la ciudad se reserva pronto. También trabajamos con pocos días de antelación, según disponibilidad."),
+    ),
+    array(
+      'q' => $L("Come si veste lo staff?", "What does the staff wear?", "Quelle tenue porte le personnel ?", "¿Cómo va vestido el personal?"),
+      'a' => $L("Secondo il tuo dress code: abito scuro elegante come base, oppure le divise o i capi con il tuo marchio che ci fai avere. Indicalo nella richiesta.",
+                "Whatever your dress code says: a smart dark outfit as standard, or the uniforms or branded garments you send us. Just mention it in your request.",
+                "Selon votre dress code : tenue sombre et élégante par défaut, ou les uniformes et vêtements à votre marque que vous nous faites parvenir. Précisez-le dans votre demande.",
+                "Según tu dress code: ropa oscura y elegante por defecto, o los uniformes o prendas con tu marca que nos hagas llegar. Indícalo en la solicitud."),
+    ),
+    array(
+      'q' => $L("Come richiedo un preventivo?", "How do I request a quote?", "Comment demander un devis ?", "¿Cómo pido un presupuesto?"),
+      'a' => $L("Dal modulo di questa pagina o a business@toagency.it, con date, padiglione e stand, numero di persone, orari e lingue. Ti risponde una persona del team, con un solo preventivo.",
+                "Through the form on this page or at business@toagency.it, with dates, hall and stand, number of people, hours and languages. A member of our team replies with a single quote.",
+                "Via le formulaire de cette page ou à business@toagency.it, en indiquant dates, hall et stand, nombre de personnes, horaires et langues. Une personne de l'équipe vous répond avec un seul devis.",
+                "Desde el formulario de esta página o en business@toagency.it, con fechas, pabellón y stand, número de personas, horarios e idiomas. Te responde una persona del equipo con un único presupuesto."),
+    ),
   ),
+  // Prezzo minimo per lo schema Service (stesso valore del testo 'price'), 01/12/2026 TEMA ChatGpt
+  'price_from' => 129,
 ),
 
 'verona' => array(

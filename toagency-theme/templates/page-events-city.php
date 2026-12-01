@@ -46,6 +46,19 @@ foreach ($c['faq'] as $f) {
     $faq_ld['mainEntity'][] = array('@type' => 'Question', 'name' => $_t($f['q']), 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $_t($f['a'])));
 }
 
+// Dati strutturati Service (01/12/2026 TEMA ChatGpt): servizio eventi in questa città, collegato all'Organization del grafo Yoast
+$svc_url = get_permalink();
+$svc_ld = array('@context' => 'https://schema.org', '@type' => 'Service', '@id' => $svc_url . '#service',
+    'name' => $_t($c['h1']), 'serviceType' => 'Event Staffing', 'url' => $svc_url,
+    'provider' => array('@id' => 'https://toagency.it/#organization'),
+    'areaServed' => array('@type' => 'City', 'name' => $_t($c['name'])));
+if (!empty($c['seo_desc'])) { $svc_ld['description'] = $_t($c['seo_desc']); }
+if (!empty($c['price_from'])) {
+    $svc_ld['offers'] = array('@type' => 'Offer', 'priceCurrency' => 'EUR',
+        'priceSpecification' => array('@type' => 'PriceSpecification', 'minPrice' => (int) $c['price_from'], 'priceCurrency' => 'EUR', 'valueAddedTaxIncluded' => false),
+        'description' => !empty($c['price']) ? $_t($c['price']) : '');
+}
+
 toa_component('header');
 ?>
 
@@ -181,6 +194,7 @@ toa_component('header');
     </div>
 </section>
 <script type="application/ld+json"><?php echo wp_json_encode($faq_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
+<script type="application/ld+json"><?php echo wp_json_encode($svc_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
 
 <?php // 26/11/2026 TEMA SEO AI EVENTI: le fiere di questa città (senza ripetere quelle già nelle sedi)
 $__skip = array(); foreach ((array) ($c['venues'] ?? array()) as $__v) { if (!empty($__v['link'])) $__skip[] = $__v['link']; }
