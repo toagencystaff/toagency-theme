@@ -6,6 +6,9 @@
  */
 $lang = function_exists('toa_current_lang') ? toa_current_lang() : 'it';
 $_t = function($a) use ($lang) { return isset($a[$lang]) ? $a[$lang] : $a['it']; };
+// 04/12/2026 ticket #1185 — i Free Test (Student Program) stanno solo in /free-test/, mai qui
+require_once get_theme_file_path('inc/free-test.php');
+$toa_ft_excl = toa_ft_post_ids_all();
 
 $t = array(
     'hero_title' => array('it' => 'Casting in Corso', 'en' => 'Active Castings', 'fr' => 'Castings en Cours', 'es' => 'Castings Activos'),
@@ -50,6 +53,8 @@ $t = array(
     'prev' => array('it' => 'Precedente', 'en' => 'Previous', 'fr' => 'Pr&eacute;c&eacute;dent', 'es' => 'Anterior'),
     'next' => array('it' => 'Successivo', 'en' => 'Next', 'fr' => 'Suivant', 'es' => 'Siguiente'),
     // PATCH 2026-10-21 marco — ticket #706: link "Le mie candidature"
+    // 04/12/2026 ticket #1185 — link alla sezione Free Test (Student Program)
+    'free_test_link' => array('it' => 'Free Test Studenti (Senza Compenso)', 'en' => 'Student Free Tests (Unpaid)', 'fr' => 'Free Tests Étudiants (Non Rémunérés)', 'es' => 'Free Tests de Estudiantes (Sin Remuneración)'),
     'my_apps' => array('it' => 'Hai già inviato candidature? Controllale o ritirale', 'en' => 'Already applied? Check or withdraw your applications', 'fr' => 'Vous avez déjà postulé ? Consultez ou retirez vos candidatures', 'es' => '¿Ya te has presentado? Consulta o retira tus candidaturas'),
     // PATCH 2026-05-22 marco — filtro lingua
     'filter_lingua_label' => array('it' => 'Lingua', 'en' => 'Language', 'fr' => 'Langue', 'es' => 'Idioma'),
@@ -497,6 +502,14 @@ toa_component('header');
     </div>
 
     <p class="casting-my-apps"><a href="https://toagency.it/crm_toagency/le-mie-candidature-richiedi.php?lang=<?php echo esc_attr($lang); ?>" rel="noopener"><?php echo $_t($t['my_apps']); ?> &rarr;</a></p>
+    <?php // 04/12/2026 ticket #1185 — link alla sezione Free Test (solo se la pagina /free-test/ e' pubblicata)
+    $toa_ft_page = get_page_by_path('free-test');
+    if ($toa_ft_page && $toa_ft_page->post_status === 'publish') :
+        $toa_ft_tid = (int) apply_filters('wpml_object_id', $toa_ft_page->ID, 'page', false, $lang);
+        $toa_ft_href = ($toa_ft_tid && get_post_status($toa_ft_tid) === 'publish') ? get_permalink($toa_ft_tid)
+            : ($lang === 'it' ? get_permalink($toa_ft_page->ID) : add_query_arg('lang', $lang, get_permalink($toa_ft_page->ID))); ?>
+    <p class="casting-my-apps"><a href="<?php echo esc_url($toa_ft_href); ?>"><?php echo $_t($t['free_test_link']); ?> &rarr;</a></p>
+    <?php endif; ?>
 
     <!-- SOCIAL -->
     <div class="social-box">
@@ -816,6 +829,8 @@ toa_component('header');
                 }
             }
             $ids = array_values(array_unique($ids));
+            // 04/12/2026 ticket #1185 — niente Free Test (stanno solo in /free-test/)
+            if (function_exists('toa_ft_post_ids_all')) $ids = array_values(array_diff($ids, toa_ft_post_ids_all()));
             return $ids;
         }
     }
@@ -993,6 +1008,7 @@ toa_component('header');
     }
 
     if (!$manual_mode) {
+        if (!empty($toa_ft_excl)) $args['post__not_in'] = $toa_ft_excl; // 04/12/2026 ticket #1185
         $casting_query = new WP_Query($args);
     }
 

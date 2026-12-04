@@ -388,6 +388,7 @@ function toa_mg_dati() {
         'cols' => array(
             array('t' => $T('Casting aperti', 'Open castings', 'Castings ouverts', 'Castings abiertos'), 'links' => array(
                 $L('/casting/', $T('Tutti i casting', 'All castings', 'Tous les castings', 'Todos los castings')),
+                $L('/free-test/', $T('Free Test studenti', 'Student Free Tests', 'Free Tests étudiants', 'Free Tests de estudiantes'), '', null, true), // 04/12/2026 ticket #1185
                 $L('/casting-torino/', $T('Torino', 'Turin', 'Turin', 'Turín')),
                 $L('/casting-milano/', $T('Milano', 'Milan', 'Milan', 'Milán')),
                 $L('/casting-roma/', $T('Roma', 'Rome', 'Rome', 'Roma')),
@@ -646,6 +647,7 @@ function toa_mg_footer_cols() {
         )),
         array('t' => $T('Lavora con noi', 'Work with us', 'Travailler avec nous', 'Trabaja con nosotros'), 'links' => array(
             $L('/casting/', $T('Casting aperti', 'Open castings', 'Castings ouverts', 'Castings abiertos')),
+            $L('/free-test/', $T('Free Test studenti', 'Student Free Tests', 'Free Tests étudiants', 'Free Tests de estudiantes'), '', true), // 04/12/2026 ticket #1185
             $L('/casting-torino/', $T('Casting Torino', 'Castings in Turin', 'Castings à Turin', 'Castings en Turín')),
             $L('/casting-milano/', $T('Casting Milano', 'Castings in Milan', 'Castings à Milan', 'Castings en Milán')),
             $L('/casting-roma/', $T('Casting Roma', 'Castings in Rome', 'Castings à Rome', 'Castings en Roma')),

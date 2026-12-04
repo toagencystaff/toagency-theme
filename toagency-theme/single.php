@@ -363,6 +363,7 @@ toa_component('header');
 
 <div class="toa-sl-page">
 
+<?php require_once get_theme_file_path( 'inc/free-test.php' ); // 04/12/2026 ticket #1185 ?>
 <?php while ( have_posts() ) : the_post(); ?>
 
     <?php
@@ -423,6 +424,8 @@ toa_component('header');
                 },
                 $toa_content
             );
+            // 04/12/2026 ticket #1185 — Free Test (Student Program): frase fissa sullo scopo non commerciale in cima (scheda CRM #427)
+            if (function_exists('toa_ft_is') && toa_ft_is(get_the_ID())) { echo toa_ft_banner($toa_lang); }
             echo $toa_content;
             ?>
         </div>
@@ -549,6 +552,10 @@ toa_component('header');
     );
     if ( $sl_cat ) {
         $sl_rel_args['category__in'] = array( $sl_cat->term_id );
+    }
+    // 04/12/2026 ticket #1185 — i Free Test non escono nei correlati dei casting retribuiti (e viceversa)
+    if ( function_exists( 'toa_ft_post_ids_all' ) && ! toa_ft_is( get_the_ID() ) ) {
+        $sl_rel_args['post__not_in'] = array_merge( $sl_rel_args['post__not_in'], toa_ft_post_ids_all() );
     }
     $sl_related = new WP_Query( $sl_rel_args );
     ?>

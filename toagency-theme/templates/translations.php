@@ -2352,8 +2352,40 @@ if (!function_exists('toa_get_translations')) {
                 // Budget
                 'label_budget_yn'    => array('it' => 'Hai un budget disponibile?', 'en' => 'Do you have a budget?', 'fr' => 'Avez-vous un budget disponible&nbsp;?', 'es' => '&iquest;Tienes presupuesto disponible?'),
                 'budget_yes'         => array('it' => 'S&igrave;', 'en' => 'Yes', 'fr' => 'Oui', 'es' => 'S&iacute;'),
-                'budget_no'          => array('it' => 'No / Da valutare', 'en' => 'No / To be evaluated', 'fr' => 'Non / &Agrave; &eacute;valuer', 'es' => 'No / A evaluar'),
+                'budget_no'          => array('it' => 'No', 'en' => 'No', 'fr' => 'Non', 'es' => 'No'), // 04/12/2026 ticket #1185: Si/No obbligatorio
                 'label_budget_range' => array('it' => 'Range di budget', 'en' => 'Budget range', 'fr' => 'Fourchette de budget', 'es' => 'Rango de presupuesto'),
+
+                // 04/12/2026 ticket #1185 — form migliorato (TEMA Ticket #1185)
+                'label_budget_amount' => array('it' => 'Importo (&euro;)', 'en' => 'Amount (&euro;)', 'fr' => 'Montant (&euro;)', 'es' => 'Importe (&euro;)'),
+                'ph_budget_amount'    => array('it' => 'Es. 100', 'en' => 'E.g. 100', 'fr' => 'Ex. 100', 'es' => 'Ej. 100'),
+                'section_usage'       => array('it' => 'Uso delle Immagini', 'en' => 'Image Use', 'fr' => 'Utilisation des Images', 'es' => 'Uso de las Im&aacute;genes'),
+                'usage_label'         => array('it' => 'Dove userai foto e video?', 'en' => 'Where will you use the photos and videos?', 'fr' => 'O&ugrave; utiliseras-tu les photos et vid&eacute;os&nbsp;?', 'es' => '&iquest;D&oacute;nde usar&aacute;s las fotos y los v&iacute;deos?'),
+                'usage_thesis'        => array('it' => 'Tesi / Esame', 'en' => 'Thesis / Exam', 'fr' => 'M&eacute;moire / Examen', 'es' => 'Tesis / Examen'),
+                'usage_portfolio'     => array('it' => 'Portfolio', 'en' => 'Portfolio', 'fr' => 'Portfolio', 'es' => 'Portfolio'),
+                'usage_social'        => array('it' => 'Social Personali', 'en' => 'Personal Social Media', 'fr' => 'R&eacute;seaux Personnels', 'es' => 'Redes Personales'),
+                'usage_other'         => array('it' => 'Altro', 'en' => 'Other', 'fr' => 'Autre', 'es' => 'Otro'),
+                'ph_usage_other'      => array('it' => 'Specifica', 'en' => 'Please specify', 'fr' => 'Pr&eacute;cise', 'es' => 'Especifica'),
+                'noncomm_label'       => array('it' => 'Dichiaro che il progetto non ha scopo commerciale.', 'en' => 'I declare that the project has no commercial purpose.', 'fr' => 'Je d&eacute;clare que le projet n&rsquo;a aucun but commercial.', 'es' => 'Declaro que el proyecto no tiene fines comerciales.'),
+                'section_profiles'    => array('it' => 'Talent Cercati', 'en' => 'Talent Needed', 'fr' => 'Talents Recherch&eacute;s', 'es' => 'Talents Buscados'),
+                'profiles_hint'       => array('it' => 'Quante persone e con che caratteristiche. I profili li propone lo staff TOAgency tra chi &egrave; disponibile: non si scelgono talent specifici.', 'en' => 'How many people and what look. TOAgency staff proposes profiles among those available: specific talent can&rsquo;t be picked.', 'fr' => 'Combien de personnes et quel profil. L&rsquo;&eacute;quipe TOAgency propose les profils parmi les talents disponibles : on ne choisit pas de talents pr&eacute;cis.', 'es' => 'Cu&aacute;ntas personas y con qu&eacute; perfil. El equipo de TOAgency propone los perfiles entre quienes est&aacute;n disponibles: no se eligen talents concretos.'),
+                'prof_type'           => array('it' => 'Tipo', 'en' => 'Type', 'fr' => 'Type', 'es' => 'Tipo'),
+                'type_model'          => array('it' => 'Modelli', 'en' => 'Models', 'fr' => 'Mannequins', 'es' => 'Modelos'),
+                'type_actor'          => array('it' => 'Attori', 'en' => 'Actors', 'fr' => 'Acteurs', 'es' => 'Actores'),
+                'type_extra'          => array('it' => 'Comparse', 'en' => 'Extras', 'fr' => 'Figurants', 'es' => 'Figurantes'),
+                'prof_qty'            => array('it' => 'Quanti', 'en' => 'How many', 'fr' => 'Combien', 'es' => 'Cu&aacute;ntos'),
+                'prof_gender'         => array('it' => 'Sesso', 'en' => 'Gender', 'fr' => 'Sexe', 'es' => 'Sexo'),
+                'g_female'            => array('it' => 'Donna', 'en' => 'Female', 'fr' => 'Femme', 'es' => 'Mujer'),
+                'g_male'              => array('it' => 'Uomo', 'en' => 'Male', 'fr' => 'Homme', 'es' => 'Hombre'),
+                'g_any'               => array('it' => 'Indifferente', 'en' => 'Any', 'fr' => 'Indiff&eacute;rent', 'es' => 'Indiferente'),
+                'prof_age'            => array('it' => 'Et&agrave;', 'en' => 'Age', 'fr' => '&Acirc;ge', 'es' => 'Edad'),
+                'ph_prof_age'         => array('it' => 'Es. 20-30', 'en' => 'E.g. 20-30', 'fr' => 'Ex. 20-30', 'es' => 'Ej. 20-30'),
+                'prof_look'           => array('it' => 'Look / Note', 'en' => 'Look / Notes', 'fr' => 'Look / Notes', 'es' => 'Look / Notas'),
+                'ph_prof_look'        => array('it' => 'Es. capelli lunghi, 1,70 m+', 'en' => 'E.g. long hair, 1.70 m+', 'fr' => 'Ex. cheveux longs, 1,70 m+', 'es' => 'Ej. pelo largo, 1,70 m+'),
+                'prof_add'            => array('it' => '+ Aggiungi Profilo', 'en' => '+ Add Profile', 'fr' => '+ Ajouter un Profil', 'es' => '+ A&ntilde;adir Perfil'),
+                'prof_remove'         => array('it' => 'Rimuovi', 'en' => 'Remove', 'fr' => 'Retirer', 'es' => 'Quitar'),
+                'err_title'           => array('it' => 'Completa questi campi:', 'en' => 'Please complete:', 'fr' => 'Compl&egrave;te ces champs :', 'es' => 'Completa estos campos:'),
+                'err_profiles'        => array('it' => 'Talent cercati: numero di persone', 'en' => 'Talent needed: number of people', 'fr' => 'Talents recherch&eacute;s : nombre de personnes', 'es' => 'Talents buscados: n&uacute;mero de personas'),
+                'err_email'           => array('it' => 'Email non valida', 'en' => 'Invalid email', 'fr' => 'Email non valide', 'es' => 'Email no v&aacute;lido'),
 
                 // Moodboard
                 'moodboard_label' => array(
