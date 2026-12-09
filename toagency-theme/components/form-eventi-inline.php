@@ -206,6 +206,7 @@ $fe_js = array(
     };
     Object.assign(payload, toaAttrCache);
     payload.consenso_ads = (document.getElementById('fe_ads') && document.getElementById('fe_ads').checked) ? '1' : '0'; payload.lang = '<?php echo esc_js(toa_ads_consent_lang()); ?>'; // #1104
+    if (window.toaIntent === 'azienda') { payload.intento = 'cliente'; } // #1159: scelta esplicita del gate -> il CRM non deve indovinare
 
     var result = await sendToCRM(payload, 3);
     if (result.success) {

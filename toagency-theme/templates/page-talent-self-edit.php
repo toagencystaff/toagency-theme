@@ -1001,6 +1001,59 @@ $token_get = $_GET['t']    ?? '';
         <!-- 2026-08-08 TEMA — Video di presentazione spostato qui (prima era in fondo, dentro tse-foto-section
              che parte display:none finché non caricano i media: risultato invisibile finché non arrivavano le foto).
              Facoltativo per tutti, ma prioritario per attori/self-tape → più rilievo e più in alto. -->
+        <!-- TEMA ticket #1174 (09/12/2026) — «Ci candidiamo insieme»: collegamento a partner o familiare già iscritto. Logica: assets/talent-collegati.js (endpoint CRM talent-self-edit-collegati.php). Resta nascosto finché il CRM non risponde. -->
+        <?php
+        $tc_strings = [
+            'tipi' => [
+                'coppia'      => $_t(['it'=>'In coppia con','en'=>'Together with','fr'=>'En couple avec','es'=>'En pareja con']),
+                'genitore_di' => $_t(['it'=>'Genitore di','en'=>'Parent of','fr'=>'Parent de','es'=>'Padre o madre de']),
+                'figlio_di'   => $_t(['it'=>'Figlio/a di','en'=>'Child of','fr'=>'Enfant de','es'=>'Hijo/a de']),
+                'fratelli'    => $_t(['it'=>'Fratello/sorella di','en'=>'Sibling of','fr'=>'Frère/sœur de','es'=>'Hermano/a de']),
+                'parente'     => $_t(['it'=>'Famiglia:','en'=>'Family:','fr'=>'Famille :','es'=>'Familia:']),
+            ],
+            'tipo_altro' => $_t(['it'=>'Collegato con','en'=>'Linked with','fr'=>'Lié à','es'=>'Vinculado con']),
+            'attesa_uno' => $_t(['it'=>'1 richiesta in attesa del nostro controllo','en'=>'1 request waiting for our check','fr'=>'1 demande en attente de vérification','es'=>'1 solicitud pendiente de revisión']),
+            'attesa_n'   => $_t(['it'=>'{n} richieste in attesa del nostro controllo','en'=>'{n} requests waiting for our check','fr'=>'{n} demandes en attente de vérification','es'=>'{n} solicitudes pendientes de revisión']),
+            'vuoto'      => $_t(['it'=>'Scrivi l’email o il codice profilo dell’altra persona.','en'=>'Enter the other person’s email or profile code.','fr'=>'Indique l’e-mail ou le code profil de l’autre personne.','es'=>'Escribe el e-mail o el código de perfil de la otra persona.']),
+            'errore'     => $_t(['it'=>'Non siamo riusciti a inviare la richiesta. Riprova tra poco.','en'=>'We couldn’t send your request. Please try again shortly.','fr'=>'Impossible d’envoyer la demande. Réessaie dans un instant.','es'=>'No hemos podido enviar la solicitud. Inténtalo de nuevo en un momento.']),
+        ];
+        ?>
+        <style>
+        .tse-coll-list { list-style:none; margin:0 0 12px; padding:0; }
+        .tse-coll-list li { padding:8px 0; border-bottom:1px solid #2a2a2e; font-size:14px; color:#e5e7eb; }
+        .tse-coll-pending { font-size:13px; color:#c8ff00; margin:0 0 12px; }
+        .tse-coll-help { font-size:12px; color:#cbd5e1; line-height:1.6; margin:0 0 14px; }
+        .tse-coll-msg { margin-top:12px; font-size:13px; line-height:1.5; }
+        .tse-coll-msg.is-ok { color:#c8ff00; } .tse-coll-msg.is-err { color:#ff8a8a; }
+        </style>
+        <div id="tse-collegati" class="tse-section" style="margin-top:20px; display:none;" data-strings="<?= esc_attr(wp_json_encode($tc_strings)) ?>">
+            <div class="tse-section-title">👥 <?= esc_html($_t(['it'=>'Ci candidiamo insieme','en'=>'Applying together','fr'=>'Nous postulons ensemble','es'=>'Nos presentamos juntos'])) ?></div>
+            <p class="tse-coll-help"><?= esc_html($_t([
+                'it'=>'Collega la tua scheda a quella del partner o di un familiare già iscritto: potrete candidarvi insieme. L’altra persona deve avere il suo profilo su toagency.it (se non ce l’ha, si iscrive prima). Il nostro staff controlla ogni richiesta. Non mandarci per email le foto dell’altra persona.',
+                'en'=>'Link your profile to your partner’s or a family member’s, if they’re already registered: you can apply together. The other person needs their own profile on toagency.it (if they don’t have one, they sign up first). Our staff checks every request. Please don’t email us the other person’s photos.',
+                'fr'=>'Relie ta fiche à celle de ton ou ta partenaire ou d’un proche déjà inscrit : vous pourrez postuler ensemble. L’autre personne doit avoir son propre profil sur toagency.it (sinon, elle s’inscrit d’abord). Notre équipe vérifie chaque demande. Ne nous envoie pas par e-mail les photos de l’autre personne.',
+                'es'=>'Vincula tu ficha con la de tu pareja o un familiar que ya esté registrado: podréis presentaros juntos. La otra persona debe tener su propio perfil en toagency.it (si no lo tiene, se registra primero). Nuestro equipo revisa cada solicitud. No nos mandes por e-mail las fotos de la otra persona.',
+            ])) ?></p>
+            <ul id="tse-coll-list" class="tse-coll-list" style="display:none;"></ul>
+            <p id="tse-coll-pending" class="tse-coll-pending" style="display:none;"></p>
+            <div class="tse-field">
+                <label class="tse-label" for="tse-coll-tipo"><?= esc_html($_t(['it'=>'Legame','en'=>'Relationship','fr'=>'Lien','es'=>'Vínculo'])) ?></label>
+                <select id="tse-coll-tipo" class="tse-select">
+                    <option value="coppia"><?= esc_html($_t(['it'=>'In coppia','en'=>'We’re a couple','fr'=>'En couple','es'=>'En pareja'])) ?></option>
+                    <option value="genitore_di"><?= esc_html($_t(['it'=>'Sono il genitore di','en'=>'I’m the parent of','fr'=>'Je suis le parent de','es'=>'Soy el padre o la madre de'])) ?></option>
+                    <option value="figlio_di"><?= esc_html($_t(['it'=>'Sono figlio/a di','en'=>'I’m the child of','fr'=>'Je suis l’enfant de','es'=>'Soy hijo/a de'])) ?></option>
+                    <option value="fratelli"><?= esc_html($_t(['it'=>'Fratello o sorella','en'=>'Brother or sister','fr'=>'Frère ou sœur','es'=>'Hermano o hermana'])) ?></option>
+                    <option value="parente"><?= esc_html($_t(['it'=>'Altro parente','en'=>'Other relative','fr'=>'Autre proche','es'=>'Otro familiar'])) ?></option>
+                </select>
+            </div>
+            <div class="tse-field">
+                <label class="tse-label" for="tse-coll-altro"><?= esc_html($_t(['it'=>'Email o codice profilo dell’altra persona','en'=>'Other person’s email or profile code','fr'=>'E-mail ou code profil de l’autre personne','es'=>'E-mail o código de perfil de la otra persona'])) ?></label>
+                <input type="text" id="tse-coll-altro" class="tse-input" maxlength="150" autocomplete="off" autocapitalize="off" inputmode="email">
+            </div>
+            <button type="button" id="tse-coll-btn" class="tse-btn-save"><?= esc_html($_t(['it'=>'Invia richiesta','en'=>'Send request','fr'=>'Envoyer la demande','es'=>'Enviar solicitud'])) ?></button>
+            <div id="tse-coll-msg" class="tse-coll-msg" style="display:none;" role="status"></div>
+        </div>
+
         <!-- ticket #836 (05/11/2026): elenco dei video già caricati (dati: video_elenco di talent-self-edit-load.php, riempito da talent-self-edit.js) -->
         <div id="tse-video-elenco" class="tse-section" style="margin-top:20px; display:none;">
             <div class="tse-section-title">🎞️ <?= esc_html($_t(['it'=>'I tuoi video','en'=>'Your videos','fr'=>'Tes vidéos','es'=>'Tus vídeos'])) ?></div>
@@ -1252,6 +1305,8 @@ $tse_js_ver  = file_exists($tse_js_path) ? filemtime($tse_js_path) : '2.1';
 <script src="<?= esc_url($theme_uri . '/assets/contatti-conferma.js') ?>?v=<?= $tcc_ver ?>" defer></script>
 <script src="<?= esc_url($theme_uri . '/assets/talent-self-edit.js') ?>?v=<?= $tse_js_ver ?>" defer></script>
 <?php $tpr_js = get_stylesheet_directory() . '/assets/talent-profilo-ruolo.js'; $tpr_ver = file_exists($tpr_js) ? filemtime($tpr_js) : '1'; /* FIX 2026-09-23 marco: versione = data del file, niente bump a mano */ ?>
-<script src="<?= esc_url($theme_uri . '/assets/talent-profilo-ruolo.js') ?>?v=<?= $tpr_ver ?>" defer></script><!-- FEATURE 2026-09-23 marco (RUOLI MULTI-SCHEDA) -->
+<script src="<?= esc_url($theme_uri . '/assets/talent-profilo-ruolo.js') ?>?v=<?= $tpr_ver ?>" defer></script>
+<?php $tcg_js = get_stylesheet_directory() . '/assets/talent-collegati.js'; $tcg_ver = file_exists($tcg_js) ? filemtime($tcg_js) : '1'; ?>
+<script src="<?= esc_url($theme_uri . '/assets/talent-collegati.js') ?>?v=<?= $tcg_ver ?>" defer></script><!-- TEMA ticket #1174 --><!-- FEATURE 2026-09-23 marco (RUOLI MULTI-SCHEDA) -->
 
 <?php toa_component('footer'); ?>

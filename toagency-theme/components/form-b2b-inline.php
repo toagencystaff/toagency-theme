@@ -178,6 +178,7 @@ $hq_js = array(
     };
     Object.assign(payload, toaAttrCache); // FIX 2026-07-11 — gclid/UTM al CRM (fonte Ads)
     payload.consenso_ads = (document.getElementById('hq_ads') && document.getElementById('hq_ads').checked) ? '1' : '0'; payload.lang = '<?php echo esc_js(toa_ads_consent_lang()); ?>'; // #1104
+    if (window.toaIntent === 'azienda') { payload.intento = 'cliente'; } // #1159: scelta esplicita del gate -> il CRM non deve indovinare
 
     var result = await sendToCRM(payload, 3);
     if (result.success) {

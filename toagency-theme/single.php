@@ -414,13 +414,27 @@ toa_component('header');
             // a candidatura.php / candidatura-crew.php che non ce l'ha gia' (vale per tutti i casting, anche gia' pubblicati).
             $toa_content = apply_filters('the_content', get_the_content());
             $toa_lang = toa_current_lang();
+            // FIX 2026-12-09 ticket #1167 — i casting sono pubblicati dal CRM nella lingua WPML di default (it) anche se scritti in en/fr/es:
+            // toa_current_lang() dava sempre it e il bottone «Apply now» apriva il modulo in italiano. La lingua vera del casting la dice
+            // il testo del bottone scritto dal CRM (Apply now / Candidater / Inscríbete…): se lo riconosciamo vince, altrimenti lingua pagina.
+            $toa_label_lang = array(
+                'it' => '#candidat[ia]\s+ora|candidati|invia la tua candidatura#iu',
+                'en' => '#apply|submit your application#iu',
+                'fr' => '#candidater|postuler|candidature#iu',
+                'es' => '#inscr[ií]bete|apl[ií]ca|postula|inscribirse#iu',
+            );
             $toa_content = preg_replace_callback(
-                '#href=(["\'])([^"\']*candidatura(?:-crew)?\.php[^"\']*)\1#i',
-                function ($m) use ($toa_lang) {
-                    $url = $m[2];
+                '#<a\b([^>]*?)href=(["\'])([^"\']*candidatura(?:-crew)?\.php[^"\']*)\2([^>]*)>(.*?)</a>#is',
+                function ($m) use ($toa_lang, $toa_label_lang) {
+                    $url = $m[3];
                     if (preg_match('#[?&](?:amp;)?lang=#i', $url)) { return $m[0]; }
+                    $lang_link = $toa_lang;
+                    $label = html_entity_decode(wp_strip_all_tags($m[5]), ENT_QUOTES, 'UTF-8');
+                    foreach ($toa_label_lang as $l => $rx) {
+                        if (preg_match($rx, $label)) { $lang_link = $l; break; }
+                    }
                     $sep = (strpos($url, '?') === false) ? '?' : '&amp;';
-                    return 'href=' . $m[1] . $url . $sep . 'lang=' . $toa_lang . $m[1];
+                    return '<a' . $m[1] . 'href=' . $m[2] . $url . $sep . 'lang=' . $lang_link . $m[2] . $m[4] . '>' . $m[5] . '</a>';
                 },
                 $toa_content
             );

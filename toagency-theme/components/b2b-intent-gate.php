@@ -75,7 +75,15 @@ $ig_id = 'toaGate_' . preg_replace('/[^a-z0-9_]/i', '', $ig_form);
       try { localStorage.removeItem('toa_form_b2b'); } catch(e) {}
     }
   }
-  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function(){ pick(this.getAttribute('data-intent')); });
+  // #1159 (09/12/2026): si contano i clic veri sui due bottoni (evento contact_click: gate_azienda / gate_lavoro, posizione form-gate), non la riapertura da bozza
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function(){
+    var it = this.getAttribute('data-intent');
+    try {
+      if (window.toaTrackContact) { window.toaTrackContact('gate_' + it, 'form-gate'); }
+      else { window.dataLayer = window.dataLayer || []; window.dataLayer.push({event: 'contact_click', contact_channel: 'gate_' + it, contact_location: 'form-gate'}); } // stessa forma dell'helper, per le pagine che non lo caricano
+    } catch(e) {}
+    pick(it);
+  });
   // chi stava già compilando (bozza < 24h) torna direttamente al form
   try {
     var s = JSON.parse(localStorage.getItem('toa_form_b2b') || '{}');

@@ -191,6 +191,7 @@ $fc_packs = array(
     };
     Object.assign(payload, attr);
     payload.consenso_ads = (document.getElementById('fc_ads') && document.getElementById('fc_ads').checked) ? '1' : '0'; payload.lang = '<?php echo esc_js(toa_ads_consent_lang()); ?>'; // #1104
+    if (window.toaIntent === 'azienda') { payload.intento = 'cliente'; } // #1159: scelta esplicita del gate -> il CRM non deve indovinare
     if (await sendToCRM(payload)) { window.location.href = THANKYOU; return; }
     alert(STR.error);
     btn.disabled = false; sp.style.display = 'none'; txt.textContent = STR.submit;

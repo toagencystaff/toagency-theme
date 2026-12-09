@@ -298,6 +298,7 @@ function autoSave() {
     if (f.id) data[f.id] = f.value;
   });
   Object.assign(data, toaAttrCache);
+  if (window.toaIntent === 'azienda') { data.intento = 'cliente'; } // #1159: anche il beacon di recupero porta la scelta
   data._savedAt = new Date().toISOString();
   try { localStorage.setItem('toa_form_b2b', JSON.stringify(data)); } catch(e) {}
 }
@@ -379,6 +380,7 @@ document.getElementById('leadForm').addEventListener('submit', async function(e)
     details: (document.getElementById('details') || {}).value || ''
   };
   payload.consenso_ads = (document.getElementById('consent_ads') && document.getElementById('consent_ads').checked) ? '1' : '0'; payload.lang = '<?php echo esc_js(toa_ads_consent_lang()); ?>'; // #1104
+    if (window.toaIntent === 'azienda') { payload.intento = 'cliente'; } // #1159: scelta esplicita del gate -> il CRM non deve indovinare
   Object.assign(payload, toaAttrCache); // FIX 2026-07-07 marco — fonte lead (gclid/UTM/first-touch), cache v2 10/07
 
   try { sessionStorage.setItem('toa_lead', JSON.stringify({ company: payload.company, contact: payload.contact })); } catch(e) {}
