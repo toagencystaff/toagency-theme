@@ -91,7 +91,7 @@ toa_component('header');
             <h3 class="feature-title">Email</h3>
             <p class="feature-text" style="margin-bottom:6px"><strong><?php echo $_t($t['g_b2b']); ?></strong></p>
             <p class="feature-text" style="margin-bottom:12px">
-                <a class="btn-hero" style="<?php echo $btn_style; ?>" href="<?php echo home_url('/form-b2b/'); ?>"><?php echo $_t($t['richiedi_prev']); ?></a>
+                <a class="btn-hero btn-hero-primary" style="<?php echo $btn_style; ?>" href="<?php echo home_url('/form-b2b/'); ?>"><?php echo $_t($t['richiedi_prev']); ?></a>
             </p>
             <div class="feature-text" style="margin-bottom:22px">
                 <?php echo $mail_row('business@toagency.it', 'b2b', $_t($t['c_it'])); ?>
@@ -175,9 +175,8 @@ toa_component('header');
 .toa-mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px}
 .toa-mail-l{min-width:64px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
 .toa-mail-a{color:var(--accent);word-break:break-all}
-.toa-mail-c,.toa-mail-g{font:inherit;font-size:.7rem;font-weight:600;line-height:1;padding:7px 11px;border:1px solid rgba(255,255,255,.28);border-radius:100px;background:transparent;color:inherit;text-decoration:none;cursor:pointer}
-.toa-mail-c:hover,.toa-mail-g:hover{border-color:var(--accent);color:var(--accent)}
-.toa-mail-c.is-ok{border-color:var(--accent);color:var(--accent)}
+.toa-mail-row .toa-mail-c,.toa-mail-row .toa-mail-g{display:inline-block!important;width:auto!important;min-width:0!important;height:auto!important;margin:0!important;font:inherit!important;font-size:.7rem!important;font-weight:600!important;line-height:1!important;letter-spacing:0!important;text-transform:none!important;padding:7px 11px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:100px!important;background:transparent!important;color:inherit!important;text-decoration:none!important;cursor:pointer}
+.toa-mail-row .toa-mail-c:hover,.toa-mail-row .toa-mail-g:hover,.toa-mail-row .toa-mail-c.is-ok{border-color:var(--accent)!important;color:var(--accent)!important}
 </style>
 <script>
 (function(){
