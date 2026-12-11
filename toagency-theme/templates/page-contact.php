@@ -49,6 +49,10 @@ $t = array(
     'b_work' => array('it' => "Nome e cognome:\nCittà:\nTalent o crew (ruolo):\nInstagram o portfolio:\n", 'en' => "Full name:\nCity:\nTalent or crew (role):\nInstagram or portfolio:\n", 'fr' => "Nom et prénom :\nVille :\nTalent ou crew (rôle) :\nInstagram ou portfolio :\n", 'es' => "Nombre y apellidos:\nCiudad:\nTalento o crew (rol):\nInstagram o portfolio:\n"),
     's_admin' => array('it' => 'Fatture e pagamenti', 'en' => 'Invoices and payments', 'fr' => 'Factures et paiements', 'es' => 'Facturas y pagos'),
     'b_admin' => array('it' => "Azienda:\nCodice lavoro:\nRichiesta:\n", 'en' => "Company:\nJob code:\nRequest:\n", 'fr' => "Entreprise :\nCode du job :\nDemande :\n", 'es' => "Empresa:\nCódigo del trabajo:\nSolicitud:\n"),
+    'copia' => array('it' => 'Copia', 'en' => 'Copy', 'fr' => 'Copier', 'es' => 'Copiar'),
+    'gmail' => array('it' => 'Apri in Gmail', 'en' => 'Open in Gmail', 'fr' => 'Ouvrir dans Gmail', 'es' => 'Abrir en Gmail'),
+    'copia_js' => array('it' => 'Copia', 'en' => 'Copy', 'fr' => 'Copier', 'es' => 'Copiar'),
+    'copiato_js' => array('it' => 'Copiato', 'en' => 'Copied', 'fr' => 'Copié', 'es' => 'Copiado'),
     'copertura' => array('it' => 'Copertura', 'en' => 'Coverage', 'fr' => 'Couverture', 'es' => 'Cobertura'),
 );
 
@@ -56,6 +60,20 @@ $mt = function($to, $k) use ($_t, $t) {
     return 'mailto:' . $to . '?subject=' . rawurlencode($_t($t['s_' . $k])) . '&amp;body=' . rawurlencode($_t($t['b_' . $k]));
 };
 $btn_style = 'padding:10px 16px;font-size:.7rem;margin:0 8px 8px 0';
+
+// 11/12/2026 ticket #1223: un clic su mailto: non fa nulla senza programma di posta (es. Mac con solo Chrome).
+// Ogni indirizzo mostra quindi: indirizzo (mailto), Copia e Apri in Gmail (compose precompilato).
+$gm = function($to, $k) use ($_t, $t) {
+    return 'https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=' . rawurlencode($to) . '&amp;su=' . rawurlencode($_t($t['s_' . $k])) . '&amp;body=' . rawurlencode($_t($t['b_' . $k]));
+};
+$mail_row = function($to, $k, $label = '') use ($_t, $t, $mt, $gm) {
+    $h = '<span class="toa-mail-row">';
+    if ($label !== '') $h .= '<span class="toa-mail-l">' . $label . '</span>';
+    $h .= '<a class="toa-mail-a" href="' . $mt($to, $k) . '">' . $to . '</a>';
+    $h .= '<button type="button" class="toa-mail-c" data-copy="' . $to . '">' . $_t($t['copia']) . '</button>';
+    $h .= '<a class="toa-mail-g" href="' . $gm($to, $k) . '" target="_blank" rel="noopener">' . $_t($t['gmail']) . '</a>';
+    return $h . '</span>';
+};
 
 toa_component('header');
 ?>
@@ -72,21 +90,24 @@ toa_component('header');
         <div class="feature-card">
             <h3 class="feature-title">Email</h3>
             <p class="feature-text" style="margin-bottom:6px"><strong><?php echo $_t($t['g_b2b']); ?></strong></p>
-            <p class="feature-text" style="margin-bottom:22px">
-                <a class="btn-hero btn-hero-secondary" style="<?php echo $btn_style; ?>" href="<?php echo $mt('business@toagency.it', 'b2b'); ?>" title="business@toagency.it"><?php echo $_t($t['c_it']); ?></a>
-                <a class="btn-hero btn-hero-secondary" style="<?php echo $btn_style; ?>" href="<?php echo $mt('france@toagency.it', 'b2b'); ?>" title="france@toagency.it"><?php echo $_t($t['c_fr']); ?></a>
-                <a class="btn-hero btn-hero-secondary" style="<?php echo $btn_style; ?>" href="<?php echo $mt('espana@toagency.it', 'b2b'); ?>" title="espana@toagency.it"><?php echo $_t($t['c_es']); ?></a>
-                <a class="btn-hero btn-hero-secondary" style="<?php echo $btn_style; ?>" href="<?php echo $mt('uk@toagency.it', 'b2b'); ?>" title="uk@toagency.it">UK</a>
+            <p class="feature-text" style="margin-bottom:12px">
+                <a class="btn-hero" style="<?php echo $btn_style; ?>" href="<?php echo home_url('/form-b2b/'); ?>"><?php echo $_t($t['richiedi_prev']); ?></a>
             </p>
+            <div class="feature-text" style="margin-bottom:22px">
+                <?php echo $mail_row('business@toagency.it', 'b2b', $_t($t['c_it'])); ?>
+                <?php echo $mail_row('france@toagency.it', 'b2b', $_t($t['c_fr'])); ?>
+                <?php echo $mail_row('espana@toagency.it', 'b2b', $_t($t['c_es'])); ?>
+                <?php echo $mail_row('uk@toagency.it', 'b2b', 'UK'); ?>
+            </div>
             <p class="feature-text" style="margin-bottom:6px"><strong><?php echo $_t($t['g_work']); ?></strong></p>
-            <p class="feature-text" style="margin-bottom:22px">
-                <a class="btn-hero btn-hero-secondary" style="<?php echo $btn_style; ?>" href="<?php echo $mt('casting@toagency.it', 'work'); ?>"><?php echo $_t($t['scrivi']); ?></a>
+            <div class="feature-text" style="margin-bottom:22px">
+                <?php echo $mail_row('casting@toagency.it', 'work'); ?>
                 <a href="<?php echo home_url('/collabora/'); ?>" style="color:var(--accent)"><?php echo $_t($t['prima_reg']); ?></a>
-            </p>
+            </div>
             <p class="feature-text" style="margin-bottom:6px"><strong><?php echo $_t($t['g_admin']); ?></strong></p>
-            <p class="feature-text">
-                <a class="btn-hero btn-hero-secondary" style="<?php echo $btn_style; ?>" href="<?php echo $mt('accountant@toagency.it', 'admin'); ?>"><?php echo $_t($t['scrivi']); ?></a>
-            </p>
+            <div class="feature-text">
+                <?php echo $mail_row('accountant@toagency.it', 'admin'); ?>
+            </div>
         </div>
         <div class="feature-card">
             <h3 class="feature-title"><?php echo $_t($t['telefono']); ?></h3>
@@ -149,5 +170,37 @@ toa_component('header');
         </div>
     </div>
 </section>
+
+<style>
+.toa-mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px}
+.toa-mail-l{min-width:64px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.toa-mail-a{color:var(--accent);word-break:break-all}
+.toa-mail-c,.toa-mail-g{font:inherit;font-size:.7rem;font-weight:600;line-height:1;padding:7px 11px;border:1px solid rgba(255,255,255,.28);border-radius:100px;background:transparent;color:inherit;text-decoration:none;cursor:pointer}
+.toa-mail-c:hover,.toa-mail-g:hover{border-color:var(--accent);color:var(--accent)}
+.toa-mail-c.is-ok{border-color:var(--accent);color:var(--accent)}
+</style>
+<script>
+(function(){
+  var L = <?php echo wp_json_encode(array('c' => $_t($t['copia_js']), 'ok' => $_t($t['copiato_js']))); ?>;
+  function copia(txt, done){
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(done, fallback); return; }
+    fallback();
+    function fallback(){
+      var a = document.createElement('textarea'); a.value = txt; a.setAttribute('readonly','');
+      a.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      document.body.removeChild(a);
+    }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.toa-mail-c') : null;
+    if (!b) return;
+    copia(b.getAttribute('data-copy'), function(){
+      b.textContent = L.ok; b.classList.add('is-ok');
+      setTimeout(function(){ b.textContent = L.c; b.classList.remove('is-ok'); }, 2000);
+    });
+  });
+})();
+</script>
 
 <?php toa_component('footer'); ?>

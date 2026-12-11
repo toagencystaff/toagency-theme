@@ -504,6 +504,12 @@ function toa_mg_voce_casting() {
     if (!$u) return '';
     return '<a class="tmg-voce tmg-voce--lav" href="' . esc_url($u) . '">Casting</a>';
 }
+// 11/12/2026 ticket #1223: «Contatti» visibile nella barra in alto (desktop); sotto 1024px resta nel menu a panino
+function toa_mg_voce_contatti() {
+    $u = toa_mg_url('/contact-us/');
+    if (!$u) return '';
+    return '<a class="tmg-voce tmg-voce--lav" href="' . esc_url($u) . '">' . esc_html(toa_mg_t(array('it' => 'Contatti', 'en' => 'Contact', 'fr' => 'Contact', 'es' => 'Contacto'))) . '</a>';
+}
 function toa_mg_voce_lavora() {
     $d = toa_mg_dati(); $u = toa_mg_url('/collabora/');
     return '<a class="tmg-voce tmg-voce--lav" href="' . esc_url($u ? $u : '#') . '" data-tmg-open="lavora" aria-haspopup="true" aria-expanded="false" aria-controls="tmgLavora">' . esc_html(toa_mg_t($d['lavora']['n'])) . '</a>';
@@ -603,7 +609,7 @@ function toa_mg_header_bar($cur = '', $cta = '', $in = false) {
     echo '<header class="tmg-head' . ($in ? ' tmg-head--in' : '') . '" id="tmgHead"><div class="tmg-head__in">'
        . '<a class="tmg-logo tmg-brand" href="' . esc_url(toa_mg_home_url()) . '" aria-label="TOAgency"><span class="tmg-mark" aria-hidden="true"></span><span class="tmg-brand__t">TOAGENCY</span></a>'
        . '<nav class="tmg-nav" aria-label="TOAgency">' . toa_mg_voci_html($cur) . '</nav>'
-       . '<div class="tmg-head__r">' . toa_mg_voce_casting() . toa_mg_voce_lavora()
+       . '<div class="tmg-head__r">' . toa_mg_voce_casting() . toa_mg_voce_contatti() . toa_mg_voce_lavora()
        . toa_mg_lingue_html() . ((function_exists('toa_is_talent_page') && toa_is_talent_page())
           ? '<a class="tmg-azienda" href="' . esc_url(toa_mg_home_url()) . '">' . esc_html(toa_mg_t(array('it' => 'Sei un’azienda?', 'en' => 'Are you a company?', 'fr' => 'Vous êtes une entreprise ?', 'es' => '¿Eres una empresa?'))) . '</a>'
           : '<a class="tmg-btn tmg-btn--lime tmg-head__cta" href="' . esc_url($cta) . '">' . esc_html(toa_mg_t($ui['cta'])) . '</a>')
