@@ -1,7 +1,7 @@
-STATO=OPEN
-CHAT=TEMA PRIVACY ADS
+STATO=CLOSED
+CHAT=TEMA Ticket #1240
 FILE=toagency-theme/templates/page-landing-ads.php
-INIZIO=2026-11-28 09:02:37
-UPDATE=2026-11-28 09:03:07
-SHA1_ATTESO=bfd38f6a91766dbe911f0b738ecebda1e99bd927
-NOTA=ticket 1124: mailto con codice TOA su /lp/ pronto, in attesa deploy preview
+INIZIO=2026-12-14 21:12:44
+UPDATE=2026-12-14 21:14:37
+SHA1_ATTESO=bc70624e7144a0a409554a9570f3b4ab942947c0
+NOTA=ticket 1240 prezzi Francia 159 -> 369, pronto per DEPLOY_1240.sh

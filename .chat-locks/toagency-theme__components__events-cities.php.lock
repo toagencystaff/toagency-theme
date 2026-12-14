@@ -1,0 +1,7 @@
+STATO=CLOSED
+CHAT=TEMA Ticket #1240
+FILE=toagency-theme/components/events-cities.php
+INIZIO=2026-12-14 21:12:44
+UPDATE=2026-12-14 21:14:37
+SHA1_ATTESO=2e5da0519880c55662ad22690d59e561434cee10
+NOTA=ticket 1240 prezzi Francia 159 -> 369, pronto per DEPLOY_1240.sh

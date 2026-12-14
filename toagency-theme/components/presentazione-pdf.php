@@ -83,7 +83,7 @@ $lbl = function($t) use ($e) { return '<p class="lb">' . $e($t) . '</p>'; };
       <div class="bx__h"><h3 class="pd"><?php echo $e($T['pp_h_t']); ?></h3><span class="tg"><?php echo $e($T['pp_h_tag']); ?></span></div>
       <table class="tb">
         <tr><td></td><td class="th"><?php echo $e($T['pp_h_c1']); ?></td><td class="th"><?php echo $e($T['pp_h_c2']); ?></td></tr>
-        <?php $rows = array(array(109,149), array(119,159), array(129,179), array(139,189));
+        <?php $rows = array(array(109,319), array(119,369), array(129,419), array(139,469));
         foreach ($rows as $n => $r): ?>
         <tr><td><?php echo $e($T['pp_h_r'][$n]); ?></td><td class="pv"><?php echo $eur($r[0]); ?></td><td class="pv"><?php echo $eur($r[1]); ?></td></tr>
         <?php endforeach; ?>
