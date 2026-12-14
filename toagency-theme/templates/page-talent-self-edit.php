@@ -565,6 +565,13 @@ $token_get = $_GET['t']    ?? '';
 .tse-album-thumb .tse-thumb-star { background:#2a2410; color:#ffd08a; border-color:#4a3d14; }
 .tse-album-tab .tse-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#c8ff00; margin-right:6px; vertical-align:middle; }
 .tse-album-tab.active .tse-dot { background:#0a0a0a; }
+/* ticket #1237 (14/12/2026) — riquadro guida self-tape attori (dati: selftape_attori di talent-self-edit-load.php) */
+.tse-selftape-slot { display:none; }
+.tse-selftape { margin:0 0 14px; padding:10px 12px; background:#1a0f0f; border:2px solid #ef4444; border-radius:8px; color:#e5e7eb; font-size:13px; line-height:1.5; min-width:0; }
+.tse-selftape-t { font-weight:700; color:#fff; font-size:14px; margin:0 0 6px; }
+.tse-selftape-r { font-weight:700; color:#fca5a5; margin:0 0 8px; }
+.tse-selftape ol { margin:0 0 10px; padding-left:20px; color:#cbd5e1; }
+.tse-selftape-btn { display:block; text-align:center; padding:10px 12px; border-radius:8px; background:#c8ff00; color:#0a0a0a !important; font-weight:700; font-size:13px; text-decoration:none; }
 .tse-add-photo-btn { width:100%; background:#c8ff00; color:#0a0a0a; border:none; padding:12px; border-radius:8px; font-size:14px; font-weight:800; cursor:pointer; margin:0 0 12px; }
 .tse-upload-close { background:none; border:1px solid #3a3a42; color:#9ca3af; border-radius:6px; padding:6px 12px; font-size:12px; cursor:pointer; float:right; }
 .tse-btn-foto { background:#c8ff00 !important; color:#0a0a0a !important; }
@@ -1073,6 +1080,8 @@ $token_get = $_GET['t']    ?? '';
                 <li><?= esc_html($_t(['it'=>'Premi «Carica video» e aspetta la spunta verde ✓.','en'=>'Press «Upload video» and wait for the green ✓.','fr'=>'Appuie sur «Charger la vidéo» et attends la coche verte ✓.','es'=>'Pulsa «Subir vídeo» y espera la marca verde ✓.'])) ?></li>
             </ol>
             <p style="font-size:12px; color:#9ca3af; margin:0 0 12px; line-height:1.45;"><?= esc_html($_t(['it'=>'Se qualcosa non va, scrivi ad Amelia nella chat.','en'=>'If anything goes wrong, write to Amelia in the chat.','fr'=>'Si quelque chose ne va pas, écris à Amelia dans le chat.','es'=>'Si algo no va bien, escribe a Amelia en el chat.'])) ?></p>
+            <!-- ticket #1237: guida self-tape attori (compare solo se il CRM manda selftape_attori) -->
+            <div class="tse-selftape-slot" id="tse-selftape-video"></div>
             <div class="tse-upload-box">
                 <label class="tse-legal-checkbox">
                     <input type="checkbox" id="tse-video-legal">
@@ -1248,6 +1257,15 @@ window.talentEditConfig = {
             pieno:      <?= json_encode($_t(['it'=>'Posti finiti','en'=>'No slots left','fr'=>'Plus de place','es'=>'Sin plazas'])) ?>,
             creator:    <?= json_encode($_t(['it'=>'Sezione Creator: qui puoi caricare fino a {max} video. Le altre sezioni ne accettano meno.','en'=>'Creator section: upload up to {max} videos here. Other sections accept fewer.','fr'=>'Section Creator : tu peux charger jusqu’à {max} vidéos ici. Les autres sections en acceptent moins.','es'=>'Sección Creator: aquí puedes subir hasta {max} vídeos. Las demás secciones admiten menos.'])) ?>,
             capCreator: <?= json_encode($_t(['it'=>' Per i video dei contenuti usa la sezione Creator («Video di presentazione»): lì fino a {max}.','en'=>' For content videos use the Creator section (“Intro video”): up to {max} there.','fr'=>' Pour les vidéos de contenu, utilise la section Creator (« Vidéo de présentation ») : jusqu’à {max} là-bas.','es'=>' Para los vídeos de contenido usa la sección Creator («Vídeo de presentación»): allí hasta {max}.'])) ?>,
+        },
+        // ticket #1237 (14/12/2026): riquadro guida self-tape attori, 4 lingue (riscritti, non letterali)
+        selftape: {
+            titolo:  <?= json_encode($_t(['it'=>'Self-tape da attore','en'=>'Actor self-tape','fr'=>'Self-tape de comédien','es'=>'Self-tape de actor'])) ?>,
+            regola:  <?= json_encode($_t(['it'=>'Solo il tuo nome, mai il cognome né nomi di film, registi, teatri, scuole o agenzie','en'=>'First name only: never your surname or names of films, directors, theatres, schools or agencies','fr'=>'Ton prénom seulement : jamais ton nom de famille ni de noms de films, réalisateurs, théâtres, écoles ou agences','es'=>'Solo tu nombre: nunca tus apellidos ni nombres de películas, directores, teatros, escuelas o agencias'])) ?>,
+            r1:      <?= json_encode($_t(['it'=>'Presentazione (max 1 min)','en'=>'Introduction (max 1 min)','fr'=>'Présentation (1 min max)','es'=>'Presentación (máx. 1 min)'])) ?>,
+            r2:      <?= json_encode($_t(['it'=>'Una scena da uno dei due copioni (max 45 s)','en'=>'One scene from either script (max 45 sec)','fr'=>'Une scène de l’un des deux textes (45 s max)','es'=>'Una escena de uno de los dos guiones (máx. 45 s)'])) ?>,
+            r3:      <?= json_encode($_t(['it'=>'La stessa scena in inglese, se lo parli','en'=>'The same scene in English, if you speak it','fr'=>'La même scène en anglais, si tu le parles','es'=>'La misma escena en inglés, si lo hablas'])) ?>,
+            bottone: <?= json_encode($_t(['it'=>'Guida e copioni','en'=>'Guide and scripts','fr'=>'Guide et textes','es'=>'Guía y guiones'])) ?>
         },
         // ticket #836 (05/11/2026): testi dell'elenco video, 4 lingue (riscritti, non letterali)
         videoElenco: {

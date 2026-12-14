@@ -39,6 +39,7 @@
         var dati = (j.dati && j.dati[s.ruolo]) || {};
         var sec = el('div', 'tse-section tse-rp-section'); sec.id = 'tse-rp-' + s.ruolo;
         sec.appendChild(el('div', 'tse-section-title', (s.icona || '') + ' ' + s.titolo));
+        if (s.ruolo === 'actor') sec.appendChild(el('div', 'tse-selftape-slot')); // ticket #1237: guida self-tape (la riempie talent-self-edit.js)
         s.campi.forEach(function (c) {
           var f = el('div', 'tse-field'); f.appendChild(el('label', 'tse-label', c.label));
           if (c.tipo === 'multi') {
@@ -84,6 +85,7 @@
       var tutti = function () { salvataggi.forEach(function (f) { f(); }); };
       if (main) main.addEventListener('click', tutti);
       else { var b = el('button', 'tse-btn-save', TXT.salva); b.type = 'button'; b.onclick = tutti; box.appendChild(b); }
+      if (window.tseSelftapeRender) window.tseSelftapeRender(); // ticket #1237: i dati del CRM possono essere arrivati prima di questa sezione
       if (window.tseNavRefresh) window.tseNavRefresh(); // le sezioni nuove entrano nel menu in alto
     })
     .catch(function () { /* sezione facoltativa: se il CRM non risponde il resto della pagina funziona uguale */ });

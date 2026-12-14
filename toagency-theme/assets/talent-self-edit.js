@@ -587,6 +587,7 @@
             renderVideoElenco(d.video_elenco); // ticket #836: elenco dei video già caricati
             renderVideoLimiti(d.video_sezioni); // ticket #864: contatori «X su Y» (limiti dal CRM)
             renderPaginaPubblica(d.pagina_pubblica); // 2026-11-17: link fisso pagina pubblica
+            renderSelftape(d.selftape_attori); // ticket #1237: guida self-tape attori (null = non si mostra)
         })
         .catch(function (err) {
             console.error('[tse] load:', err);
@@ -1385,6 +1386,29 @@
         vlBox('tse-video-lim', videoSez && videoSez.generale, !!(videoSez && videoSez.generale && videoSez.generale.creator));
         vlBox('tse-videodet-lim', videoSez && videoSez.dettaglio, false);
     }
+    // ─── ticket #1237 (14/12/2026) — guida self-tape attori ───
+    // Dati: selftape_attori di talent-self-edit-load.php {url, album, testo_breve, titolo}; null = il talent non e' attore: non si mostra niente.
+    // Il riquadro si disegna in tutti i punti segnati con .tse-selftape-slot (sezione video + scheda ruolo Attore, quest'ultima creata da talent-profilo-ruolo.js,
+    // che richiama window.tseSelftapeRender quando la sezione arriva). Testi: STR.selftape (mappa lingue del template).
+    var _selftape = null;
+    function paintSelftape() {
+        var S = STR.selftape || {};
+        var ok = !!(_selftape && /^(https?:\/\/|\/)/i.test(String(_selftape.url || '')) && S.regola);
+        var slots = document.querySelectorAll('.tse-selftape-slot');
+        for (var i = 0; i < slots.length; i++) {
+            var box = slots[i];
+            if (!ok) { box.innerHTML = ''; box.style.display = 'none'; continue; }
+            box.innerHTML = '<div class="tse-selftape">'
+                + '<div class="tse-selftape-t">🎬 ' + escapeHtml(_selftape.titolo || S.titolo || '') + '</div>'
+                + '<div class="tse-selftape-r">' + escapeHtml(S.regola) + '</div>'
+                + '<ol><li>' + escapeHtml(S.r1 || '') + '</li><li>' + escapeHtml(S.r2 || '') + '</li><li>' + escapeHtml(S.r3 || '') + '</li></ol>'
+                + '<a class="tse-selftape-btn" href="' + escapeHtml(_selftape.url) + '" target="_blank" rel="noopener">' + escapeHtml(S.bottone || '') + '</a>'
+                + '</div>';
+            box.style.display = 'block';
+        }
+    }
+    function renderSelftape(sel) { _selftape = (sel && typeof sel === 'object') ? sel : null; paintSelftape(); }
+    window.tseSelftapeRender = paintSelftape;
     // ─── ticket #836 (05/11/2026) — elenco dei video già caricati ───
     // Dati: video_elenco di talent-self-edit-load.php {totale, online, rev, no, voci:[{id, album_nome, url, stato, doppio, data, mb}]}.
     // L'url è firmato e vale 1 ora: l'elenco si ricarica ad ogni apertura e dopo ogni upload.
