@@ -1527,6 +1527,24 @@ add_action('wp_footer', function() { ?>
   };
   try { window.toaAttr(); } catch(e) {}
 
+  // FIX 2026-12-15 (#1244) — nuovo clic su un annuncio: il click id va anche nel cookie toa_ft. Prima il cookie si scriveva solo
+  // alla prima visita: chi conosceva già il sito e cambiava pagina dopo l'annuncio perdeva il gclid (fonte «SEO» o «Diretto»).
+  // landing_page, referrer e first_touch_at restano quelli della prima visita. Un clic nuovo sostituisce quello vecchio.
+  try {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('gclid') || qs.get('gbraid') || qs.get('wbraid')) {
+      var ft = window.toaAttr(), exp = new Date();
+      ['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){
+        var val = qs.get(k);
+        if (val) { ft[k] = val.slice(0,255); } else { delete ft[k]; }
+      });
+      exp.setDate(exp.getDate() + 90);
+      var cv = encodeURIComponent(JSON.stringify(ft));
+      if (cv.length > 3800) { ft.landing_page = (ft.landing_page || '').split('?')[0]; ft.referrer = (ft.referrer || '').split('?')[0]; cv = encodeURIComponent(JSON.stringify(ft)); }
+      document.cookie = 'toa_ft=' + cv + '; expires=' + exp.toUTCString() + '; path=/; SameSite=Lax';
+    }
+  } catch(e) {}
+
   function newRif() {
     var b = [], i, s = 'TOA-';
     try { var u = new Uint8Array(5); (window.crypto || window.msCrypto).getRandomValues(u); for (i = 0; i < 5; i++) b.push(u[i]); }

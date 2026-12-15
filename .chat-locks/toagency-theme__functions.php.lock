@@ -1,7 +1,7 @@
 STATO=OPEN
-CHAT=TEMA PRIVACY ADS
+CHAT=ADS Controllo Dicembre 2026 (ticket 1244)
 FILE=toagency-theme/functions.php
-INIZIO=2026-11-28 09:02:37
-UPDATE=2026-11-28 09:03:07
-SHA1_ATTESO=a79d7a8e4d8f31ba13ee83920faa89057b916047
-NOTA=ticket 1124: mailto con codice TOA su /lp/ pronto, in attesa deploy preview
+INIZIO=2026-12-15 09:51:36
+UPDATE=2026-12-15 09:51:36
+SHA1_ATTESO=b60242e856fba3f7b059605627469b6a5a397c20
+NOTA=#1244 citta' nel browser, modulo visibile su /lp/, click id nel cookie, testo WhatsApp; in attesa di DEPLOY_1244.sh

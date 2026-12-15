@@ -1,7 +1,7 @@
-STATO=CLOSED
-CHAT=TEMA Ticket #1104
+STATO=OPEN
+CHAT=ADS Controllo Dicembre 2026 (ticket 1244)
 FILE=toagency-theme/components/form-b2b-inline.php
-INIZIO=2026-11-26 15:12:25
-UPDATE=2026-11-26 15:12:25
-SHA1_ATTESO=009c4137c000cbd8be64a2c18bafef2b0bc80977
-NOTA=#1104 casella consenso Google Ads pronta per deploy (preview poi prod)
+INIZIO=2026-12-15 09:51:36
+UPDATE=2026-12-15 09:51:36
+SHA1_ATTESO=cd21e3536c7c9a3f5f42ba7d07bc5cc748a3f87e
+NOTA=#1244 citta' nel browser, modulo visibile su /lp/, click id nel cookie, testo WhatsApp; in attesa di DEPLOY_1244.sh

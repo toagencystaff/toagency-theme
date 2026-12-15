@@ -173,7 +173,7 @@ $wa_label = [
   'hostess' => ['it'=>'Hostess per eventi','en'=>'Hostess for events','fr'=>'Hôtesses pour événements','es'=>'Azafatas para eventos'],
   'attori'  => ['it'=>'Attori e comparse','en'=>'Actors and extras','fr'=>'Acteurs et figurants','es'=>'Actores y figurantes'],
 ];
-$wa_tmpl  = ['it'=>'Ciao TOAgency, scrivo dalla pagina %s. Ho un progetto e sono interessato a ...','en'=>'Hi TOAgency, I\'m writing from the %s page. I have a project and I\'m interested in ...','fr'=>'Bonjour TOAgency, je vous écris depuis la page %s. J\'ai un projet et je suis intéressé par ...','es'=>'Hola TOAgency, escribo desde la página %s. Tengo un proyecto y estoy interesado en ...'];
+$wa_tmpl  = ['it'=>"Buongiorno, siamo un'azienda e cerchiamo personale (%s). Città e data:",'en'=>'Hello, we are a company looking for staff (%s). City and date:','fr'=>'Bonjour, nous sommes une entreprise et nous cherchons du personnel (%s). Ville et date :','es'=>'Hola, somos una empresa y buscamos personal (%s). Ciudad y fecha:']; // FIX 2026-12-15 (#1244) — si capisce subito che scrive un'azienda: un cliente Ads aveva ricevuto la risposta per i talent
 $wa_text  = sprintf($wa_tmpl[$lang] ?? $wa_tmpl['it'], $wa_label[$wa_type][$lang] ?? $wa_label[$wa_type]['it']);
 $WA_HREF  = $WA . '?text=' . rawurlencode($wa_text);
 // FIX 2026-10-14 (TEMA LP-FRANCIA) — su /fr/ niente WhatsApp (richiesta Marco): nascosti card + bottone e fallback errore form
@@ -207,7 +207,7 @@ if ($__fiera) {
 }
 
 // FIX 2026-11-24 (TEMA Ticket #1083) — testo con la CITTÀ CERCATA, solo su hostess-eventi.
-// Legge in ordine ?citta=, utm_term, kw; riconosce la città da una lista chiusa (nomi nelle 4 lingue,
+// Legge (nel browser, dal 15/12 #1244) in ordine ?citta=, utm_term, kw; riconosce la città da una lista chiusa (nomi nelle 4 lingue,
 // senza accenti). Il valore grezzo NON viene mai stampato: in pagina esce solo il nome preso dalla lista.
 // Se non trova nulla resta il testo di prima. Lista estendibile: aggiungere una riga in $__cities.
 if ($key === 'hostess-eventi') {
@@ -226,33 +226,24 @@ if ($key === 'hostess-eventi') {
         'venezia' => ['it'=>'Venezia','en'=>'Venice','fr'=>'Venise','es'=>'Venecia',         'a'=>['venezia','venice','venise','venecia']],
         'parma'   => ['it'=>'Parma','en'=>'Parma','fr'=>'Parme','es'=>'Parma',               'a'=>['parma','parme']],
     ];
-    $__city_found = '';
-    foreach (['citta', 'utm_term', 'kw'] as $__p) {
-        if (empty($_GET[$__p]) || !is_string($_GET[$__p])) continue;
-        $__norm = strtolower(remove_accents(substr(wp_unslash($_GET[$__p]), 0, 200)));
-        foreach ($__cities as $__ck => $__cv) {
-            foreach ($__cv['a'] as $__al) {
-                if (preg_match('/(^|[^a-z])' . preg_quote($__al, '/') . '([^a-z]|$)/', $__norm)) { $__city_found = $__ck; break 3; }
-            }
-        }
-    }
-    if ($__city_found !== '') {
-        $__cn = $__cities[$__city_found][$lang] ?? $__cities[$__city_found]['it'];
-        $__h1_city = [
-            'it' => 'Agenzia hostess e steward per fiere ed eventi a ' . $__cn,
-            'en' => 'Hostess and steward agency for trade fairs and events in ' . $__cn,
-            'fr' => "Agence d'hôtesses et stewards pour salons et événements à " . $__cn,
-            'es' => 'Agencia de azafatas y stewards para ferias y eventos en ' . $__cn,
-        ];
-        $__sub_city = [
-            'it' => 'Personale selezionato a ' . $__cn . ' e in tutta Italia, per fiere, congressi ed eventi aziendali. Team su misura per il tuo evento. Se è urgente, rispondiamo subito.',
-            'en' => 'Selected staff in ' . $__cn . ' and across Italy for trade fairs, congresses and corporate events. Teams tailored to your event. Urgent? We reply right away.',
-            'fr' => 'Personnel sélectionné à ' . $__cn . " et dans toute l'Italie pour salons, congrès et événements d'entreprise. Équipes sur mesure pour votre événement. Urgent ? Nous répondons tout de suite.",
-            'es' => 'Personal seleccionado en ' . $__cn . ' y en toda Italia para ferias, congresos y eventos corporativos. Equipos a medida para tu evento. ¿Urgente? Respondemos enseguida.',
-        ];
-        $h1  = $__h1_city[$lang] ?? $__h1_city['it'];
-        $sub = $__sub_city[$lang] ?? $__sub_city['it'];
-    }
+    // FIX 2026-12-15 (#1244) — la città la scrive il BROWSER, mai il server: la cache SiteGround ignora gclid/utm_*,
+    // quindi il titolo con la città del primo visitatore finiva a tutti («a Bologna» anche per chi cercava Milano).
+    // Da PHP esce sempre il testo generico; lo script sta subito sotto il sottotitolo.
+    $__city_js = [
+        'h1' => [
+            'it' => 'Agenzia hostess e steward per fiere ed eventi a {C}',
+            'en' => 'Hostess and steward agency for trade fairs and events in {C}',
+            'fr' => "Agence d'hôtesses et stewards pour salons et événements à {C}",
+            'es' => 'Agencia de azafatas y stewards para ferias y eventos en {C}',
+        ][$lang],
+        'sub' => [
+            'it' => 'Personale selezionato a {C} e in tutta Italia, per fiere, congressi ed eventi aziendali. Team su misura per il tuo evento. Se è urgente, rispondiamo subito.',
+            'en' => 'Selected staff in {C} and across Italy for trade fairs, congresses and corporate events. Teams tailored to your event. Urgent? We reply right away.',
+            'fr' => "Personnel sélectionné à {C} et dans toute l'Italie pour salons, congrès et événements d'entreprise. Équipes sur mesure pour votre événement. Urgent ? Nous répondons tout de suite.",
+            'es' => 'Personal seleccionado en {C} y en toda Italia para ferias, congresos y eventos corporativos. Equipos a medida para tu evento. ¿Urgente? Respondemos enseguida.',
+        ][$lang],
+        'c' => array_map(function ($__cv) use ($lang) { return ['n' => $__cv[$lang] ?? $__cv['it'], 'a' => $__cv['a']]; }, array_values($__cities)),
+    ];
 }
 
 // FIX 2026-11-24 (TEMA Ticket #1083) — meta description (mancava: SEO 58 su PageSpeed). Titolo + sottotitolo, tagliati a ~158 caratteri.
@@ -391,9 +382,30 @@ body.toa-ads-lp .toa-ads-faq-item p{font-size:13.5px;line-height:1.55;color:#a9a
     <!-- COLONNA SINISTRA: messaggio + contatti -->
     <div class="toa-ads-msgcol">
       <p class="toa-ads-eyebrow"><?php echo esc_html($eyebrow); ?></p>
-      <h1 class="toa-ads-h1"><?php echo esc_html($h1); ?></h1>
+      <h1 class="toa-ads-h1" id="toaLpH1"><?php echo esc_html($h1); ?></h1>
       <div class="toa-ads-trust"><span class="stars">★★★★★</span> <?php echo _ht($trust_l); ?></div>
-      <p class="toa-ads-sub"><?php echo esc_html($sub); ?></p>
+      <p class="toa-ads-sub" id="toaLpSub"><?php echo esc_html($sub); ?></p>
+      <?php if (!empty($__city_js)): /* #1244 — città cercata, scritta nel browser (pagina in cache uguale per tutti) */ ?>
+      <script>
+      (function(){
+        try {
+          var D = <?php echo wp_json_encode($__city_js, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE); ?>;
+          var qs = new URLSearchParams(location.search), ks = ['citta','utm_term','kw'], i, j, k, v, name = '';
+          for (i = 0; i < ks.length && !name; i++) {
+            v = (qs.get(ks[i]) || '').slice(0,200).toLowerCase();
+            if (v.normalize) v = v.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            if (!v) continue;
+            for (j = 0; j < D.c.length && !name; j++)
+              for (k = 0; k < D.c[j].a.length; k++)
+                if (new RegExp('(^|[^a-z])' + D.c[j].a[k] + '([^a-z]|$)').test(v)) { name = D.c[j].n; break; }
+          }
+          if (!name) return;
+          document.getElementById('toaLpH1').textContent = D.h1.replace('{C}', name);
+          document.getElementById('toaLpSub').textContent = D.sub.replace('{C}', name);
+        } catch(e) {}
+      })();
+      </script>
+      <?php endif; ?>
       <ul class="toa-ads-bullets">
         <?php foreach ($bullets as $b): ?>
           <li><?php echo esc_html($b); ?></li>
@@ -431,7 +443,7 @@ body.toa-ads-lp .toa-ads-faq-item p{font-size:13.5px;line-height:1.55;color:#a9a
         <b><?php echo _ht($b2bonly_l); ?></b>
         <a href="<?php echo esc_url($REG_TALENT); ?>"><?php echo _ht($talentexit_l); ?> &rarr;</a>
       </div>
-      <?php toa_component('form-b2b-inline'); ?>
+      <?php $GLOBALS['toa_no_gate'] = true; /* #1244 — landing Ads: modulo subito visibile; chi cerca lavoro ha già il link qui sopra */ toa_component('form-b2b-inline'); ?>
     </div>
   </div>
 
