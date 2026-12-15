@@ -1,7 +1,7 @@
-STATO=OPEN
-CHAT=ADS Controllo Dicembre 2026 (ticket 1244)
+STATO=CLOSED
+CHAT=TEMA 1247
 FILE=toagency-theme/functions.php
-INIZIO=2026-12-15 09:51:36
-UPDATE=2026-12-15 09:51:36
-SHA1_ATTESO=b60242e856fba3f7b059605627469b6a5a397c20
-NOTA=#1244 citta' nel browser, modulo visibile su /lp/, click id nel cookie, testo WhatsApp; in attesa di DEPLOY_1244.sh
+INIZIO=2026-12-15 11:20:00
+UPDATE=2026-12-15 11:17:23
+SHA1_ATTESO=d40a79f6c3f664f4cf2ea717b6a2fe718b9ca8d8
+NOTA=#1247 aggiunto require_once inc/meta-click-counter.php; in attesa deploy prod da blocco terminale

@@ -854,6 +854,8 @@ require_once get_template_directory() . '/inc/menu-globale.php';
 require_once get_template_directory() . '/inc/seo-struttura.php';
 // 2026-12-04 ticket #1185 (TEMA Ticket #1185) — Free Test Student Program: riconoscimento, pagina /free-test/ e categoria creati da soli
 require_once get_template_directory() . '/inc/free-test.php';
+// 2026-12-15 ticket #1247 (TEMA 1247) — contatore clic Meta senza cookie (solo numeri aggregati), lettura in Strumenti > Clic Meta
+require_once get_template_directory() . '/inc/meta-click-counter.php';
 
 // === FIX 2026-05-30 marco — google-reviews CSS ===
 add_action('wp_enqueue_scripts', function() {

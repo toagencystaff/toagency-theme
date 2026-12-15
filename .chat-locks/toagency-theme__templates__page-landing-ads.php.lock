@@ -1,7 +1,7 @@
-STATO=OPEN
+STATO=CLOSED
 CHAT=ADS Controllo Dicembre 2026 (ticket 1244)
 FILE=toagency-theme/templates/page-landing-ads.php
 INIZIO=2026-12-15 09:51:36
-UPDATE=2026-12-15 09:51:36
+UPDATE=2026-12-15 09:55:32
 SHA1_ATTESO=c9e91b3f12ac3106fc00d47b72cb54016d48600c
-NOTA=#1244 citta' nel browser, modulo visibile su /lp/, click id nel cookie, testo WhatsApp; in attesa di DEPLOY_1244.sh
+NOTA=#1244 LIVE prod 899de0ff0
