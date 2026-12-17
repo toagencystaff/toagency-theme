@@ -17,7 +17,7 @@ $fe_heading = array('it'=>'Richiedi un preventivo gratuito','en'=>'Request a fre
 $fe_sub     = array('it'=>'Raccontaci il tuo evento — ti ricontattiamo subito, prezzi trasparenti.','en'=>'Tell us about your event — we get back to you right away, transparent prices.','fr'=>'Parlez-nous de votre événement — on vous recontacte tout de suite, prix transparents.','es'=>'Cuéntanos tu evento — te contactamos enseguida, precios transparentes.');
 
 // 2026-12-17 (TEMA SEO AI MODELLI EVENTI, pagine ruolo SEO): argomenti facoltativi 'services' (elenco tipi alternativo),
-// 'service_sel' (valore preselezionato) e 'type_label' (etichetta del campo). Senza questi argomenti il modulo resta identico.
+// 'service_sel' (valore preselezionato), 'type_label' (etichetta del campo) e 'msg_ph' (segnaposto del messaggio). Senza questi argomenti il modulo resta identico.
 $fe_services = array(
   'fiera-salone'          => array('it'=>'Fiera / Salone','en'=>'Trade fair','fr'=>'Salon','es'=>'Feria'),
   'evento'                => array('it'=>'Evento aziendale','en'=>'Corporate event','fr'=>'Événement d\'entreprise','es'=>'Evento de empresa'),
@@ -30,6 +30,7 @@ $fe_services = array(
 if (isset($services) && is_array($services) && $services) { $fe_services = $services; }
 $fe_sel = (isset($service_sel) && is_string($service_sel) && isset($fe_services[$service_sel])) ? $service_sel : '';
 $fe_type_label = (isset($type_label) && is_array($type_label)) ? $type_label : array('it'=>'Tipo di evento','en'=>'Event type','fr'=>'Type d\'événement','es'=>'Tipo de evento');
+$fe_msg_ph = (isset($msg_ph) && is_array($msg_ph)) ? $msg_ph : array('it'=>'Che figure ti servono e per quale evento? (es. 4 hostess + 2 bartender per fiera a Milano)','en'=>'Which staff do you need and for which event?','fr'=>'De quel personnel avez-vous besoin et pour quel événement ?','es'=>'¿Qué personal necesitas y para qué evento?');
 
 $fe_js = array(
   'sending'  => array('it'=>'Invio...','en'=>'Sending...','fr'=>'Envoi...','es'=>'Enviando...'),
@@ -107,7 +108,7 @@ $fe_js = array(
         <?php endif; ?>
         <div class="iq-field">
           <label class="iq-label" for="fe_message"><?php echo _ht(array('it'=>'Messaggio','en'=>'Message','fr'=>'Message','es'=>'Mensaje')); ?></label>
-          <textarea id="fe_message" name="message" class="iq-input" placeholder="<?php echo esc_attr(_ht(array('it'=>'Che figure ti servono e per quale evento? (es. 4 hostess + 2 bartender per fiera a Milano)','en'=>'Which staff do you need and for which event?','fr'=>'De quel personnel avez-vous besoin et pour quel événement ?','es'=>'¿Qué personal necesitas y para qué evento?'))); ?>"></textarea>
+          <textarea id="fe_message" name="message" class="iq-input" placeholder="<?php echo esc_attr(_ht($fe_msg_ph)); ?>"></textarea>
         </div>
 
         <label class="inline-quote-consent" for="fe_consent">

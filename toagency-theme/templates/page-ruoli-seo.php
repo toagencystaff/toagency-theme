@@ -291,7 +291,8 @@ a.trs-card:hover{border-color:#08080A;transform:translateY(-2px)}
 <?php if ($faqs): ?><script type="application/ld+json"><?php echo wp_json_encode($faq_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script><?php endif; ?>
 
 <?php toa_component('form-eventi-inline', array('lang' => $lang, 'leadsrc' => $F['lead'] . ' - ' . $lead_name, 'extra' => true,
-    'services' => $form_services, 'service_sel' => $form_sel, 'type_label' => $form_type_label)); ?>
+    'services' => $form_services, 'service_sel' => $form_sel, 'type_label' => $form_type_label,
+    'msg_ph' => !empty($P['msg_ph']) ? $P['msg_ph'] : null)); ?>
 
 <div class="tev-bar tev-bar--cta" id="trsBar"><a class="tev-btn tev-btn--lime" href="#preventivo"><?php echo esc_html($_t($t['cta'])); ?></a></div>
 <script>

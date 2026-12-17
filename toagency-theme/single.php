@@ -515,6 +515,53 @@ toa_component('header');
         if ( $__g && in_category( $__g ) ) { toa_component( 'seo-rete' ); }
     } ?>
 
+    <!-- BEGIN 2026-12-17 TEMA SEO AI MODELLI EVENTI — box «Per aziende»: dai casting e dalle guide alla pagina di servizio giusta.
+         Test di ChatGPT 17/12: le AI trovano i casting (misure, ruoli concreti) ma non le pagine per aziende; il box le collega.
+         Parole del titolo/slug → pagina (opzioni toa_ruoli_seo / toa_events_site, nella lingua dell'articolo). Nessuna parola = nessun box. -->
+    <?php
+    $toa_b2b = null;
+    $toa_b2b_txt = strtolower( remove_accents( get_the_title() . ' ' . get_post_field( 'post_name', get_the_ID() ) ) );
+    $toa_b2b_lang = in_array( toa_current_lang(), array( 'it', 'en', 'fr', 'es' ), true ) ? toa_current_lang() : 'it';
+    $toa_b2b_map = array(
+        // [regex, famiglia, codice ('' = indice), nome del servizio per lingua]
+        array( '/fitting|campionario|showroom|mannequin|cabine/', 'modelli', 'fitting', array( 'it' => 'Modelli per fitting', 'en' => 'Fitting models', 'fr' => 'Mannequins cabine', 'es' => 'Modelos de fitting' ) ),
+        array( '/intelligenza artificiale|artificial intelligence|digital[ -]twin|gemello digitale|avatar|pubblicita ai|campagna ai|campagna ia|integrazione ai|con l.ai\b|ai[ -]generat|ai campaign|ai model/', 'modelli', 'volto_ai', array( 'it' => 'Volto per AI e digital twin', 'en' => 'AI likeness and digital twins', 'fr' => 'Visage pour l’IA', 'es' => 'Rostro para IA' ) ),
+        array( '/volantin|flyer|tractage/', 'promoter', 'volantinaggio', array( 'it' => 'Volantinaggio', 'en' => 'Flyering', 'fr' => 'Tractage', 'es' => 'Reparto de flyers' ) ),
+        array( '/degustaz|sampling|tasting|degustac/', 'promoter', 'degustazioni', array( 'it' => 'Degustazioni e sampling', 'en' => 'Tastings and sampling', 'fr' => 'Dégustation et sampling', 'es' => 'Degustaciones y sampling' ) ),
+        array( '/supermercat|\bgdo\b|ipermercat|in-store|grande distribuzione/', 'promoter', 'promoter_gdo', array( 'it' => 'Promoter GDO e supermercati', 'en' => 'In-store promoters', 'fr' => 'Animation commerciale en GMS', 'es' => 'Promotores en supermercados' ) ),
+        array( '/street marketing|guerrilla|roadshow|tour promozional/', 'promoter', 'street_marketing', array( 'it' => 'Street marketing', 'en' => 'Street marketing', 'fr' => 'Street marketing', 'es' => 'Street marketing' ) ),
+        array( '/promoter|promotor|promoteur/', 'promoter', '', array( 'it' => 'Promoter', 'en' => 'Promoters', 'fr' => 'Promoteurs', 'es' => 'Promotores' ) ),
+        array( '/camerier|waiter|serveur|camarer/', 'sala-bar', 'camerieri', array( 'it' => 'Camerieri per eventi', 'en' => 'Event waiters', 'fr' => 'Serveurs événementiels', 'es' => 'Camareros para eventos' ) ),
+        array( '/bartender|barman|barist/', 'sala-bar', 'bartender', array( 'it' => 'Bartender e barman', 'en' => 'Bartenders', 'fr' => 'Barmans', 'es' => 'Bartenders' ) ),
+        array( '/ballerin|dancer|danseu|bailarin|bassa statura|short[ -]stature|short performer|performer|mangiafuoco|trampolier|giocolier|acrobat|statua vivente|statue viventi/', 'performer', '', array( 'it' => 'Artisti e performer', 'en' => 'Artists and performers', 'fr' => 'Artistes et performeurs', 'es' => 'Artistas y performers' ) ),
+    );
+    foreach ( $toa_b2b_map as $__m ) {
+        if ( ! preg_match( $__m[0], $toa_b2b_txt ) ) continue;
+        $__id = 0;
+        if ( $__m[1] === 'performer' ) {
+            $__s = get_option( 'toa_events_site', array() );
+            $__id = isset( $__s['performer'][ $toa_b2b_lang ] ) ? (int) $__s['performer'][ $toa_b2b_lang ] : 0;
+        } else {
+            $__o = get_option( 'toa_ruoli_seo', array() );
+            $__id = $__m[2] !== '' ? ( $__o[ $__m[1] ]['acts'][ $__m[2] ][ $toa_b2b_lang ] ?? 0 ) : ( $__o[ $__m[1] ]['index'][ $toa_b2b_lang ] ?? 0 );
+        }
+        if ( $__id && get_post_status( (int) $__id ) === 'publish' ) { $toa_b2b = array( 'u' => get_permalink( (int) $__id ), 'n' => $__m[3][ $toa_b2b_lang ] ); break; }
+    }
+    if ( $toa_b2b ) : ?>
+    <aside class="toa-sl-b2b" aria-label="<?php echo esc_attr( _ht( array( 'it' => 'Per aziende', 'en' => 'For companies', 'fr' => 'Pour les entreprises', 'es' => 'Para empresas' ) ) ); ?>">
+        <style>
+            .toa-sl-b2b{max-width:760px;margin:16px auto 0;padding:22px 28px;background:#C8FF00;color:#08080A;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+            .toa-sl-b2b p{flex:1 1 360px;margin:0;font-size:16px;line-height:1.5;color:#08080A}
+            .toa-sl-b2b strong{display:block;font-size:18px}
+            .toa-sl-b2b a{flex:0 0 auto;background:#08080A;color:#fff;padding:12px 22px;text-decoration:none;font-weight:700}
+            @media(max-width:768px){.toa-sl-b2b{margin:16px 16px 0;padding:20px}.toa-sl-b2b a{flex:1 1 100%;text-align:center}}
+        </style>
+        <p><strong><?php echo _ht( array( 'it' => 'Sei un’azienda?', 'en' => 'Are you a company?', 'fr' => 'Vous êtes une entreprise ?', 'es' => '¿Eres una empresa?' ) ); ?></strong><?php echo esc_html( $toa_b2b['n'] ); ?> — <?php echo _ht( array( 'it' => 'selezione, contratti e un solo referente.', 'en' => 'selection, contracts and one point of contact.', 'fr' => 'sélection, contrats et un seul interlocuteur.', 'es' => 'selección, contratos y un único interlocutor.' ) ); ?></p>
+        <a href="<?php echo esc_url( $toa_b2b['u'] ); ?>" data-toa-track="b2b_servizio"><?php echo _ht( array( 'it' => 'Scopri il servizio', 'en' => 'See the service', 'fr' => 'Voir le service', 'es' => 'Ver el servicio' ) ); ?></a>
+    </aside>
+    <?php endif; ?>
+    <!-- END 2026-12-17 TEMA SEO AI MODELLI EVENTI — box Per aziende -->
+
     <!-- BEGIN 2026-11-08 TEMA GEO AI — box generico «Lavora con TOAgency» (chi cerca lavoro arriva anche sulle guide per aziende, es. ATP Finals: 143 clic in 3 mesi).
          Generico per scelta di Marco: nessuna promessa sul singolo evento. -->
     <?php if ( ! $sl_is_casting ) :
