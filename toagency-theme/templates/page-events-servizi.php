@@ -75,6 +75,23 @@ toa_component('events-site-head', array('tev_active' => 'servizi', 'tev_cta_url'
         </div>
       </article>
       <?php endif; ?>
+      <?php /* 17/12/2026 TEMA SEO AI MODELLI EVENTI: gruppi Promoter e Camerieri e bartender → pagine indice (solo se pubblicate) */
+      $rs_opt = get_option('toa_ruoli_seo', array()); $RSD = null;
+      foreach (array('promoter' => 'promoter', 'sala-bar' => 'sala-bar') as $rs_k => $rs_anchor):
+        $rs_id = isset($rs_opt[$rs_k]['index'][$lang]) ? (int) $rs_opt[$rs_k]['index'][$lang] : 0;
+        if (!$rs_id || get_post_status($rs_id) !== 'publish') continue;
+        if ($RSD === null) $RSD = include $tdir . '/components/ruoli-seo-data.php'; $rsf = $RSD[$rs_k]; ?>
+      <article class="tev-svc" id="<?php echo esc_attr($rs_anchor); ?>">
+        <div class="tev-svc__b">
+          <h2 class="tev-svc__t"><?php echo esc_html($_t($rsf['index']['n'])); ?></h2>
+          <p class="tev-svc__d"><?php echo esc_html($_t($rsf['index']['intro'])); ?></p>
+          <ul class="tev-svc__r">
+            <?php foreach ($rsf['acts'] as $a): ?><li><?php echo esc_html($_t($a['n'])); ?></li><?php endforeach; ?>
+          </ul>
+          <a class="tev-svc__a" href="<?php echo esc_url(get_permalink($rs_id)); ?>"><?php echo esc_html($_t($t['more'])); ?> &rarr;</a>
+        </div>
+      </article>
+      <?php endforeach; ?>
     </div>
   </section>
   <section class="tev-cta-band">

@@ -201,6 +201,10 @@ function toa_mg_dati() {
                     $L('/events/personale-fiere/', $T('Personale per fiere', 'Trade show staff', 'Personnel pour salons', 'Personal para ferias')),
                     $L('/events/bar-sala-spettacolo-eventi/', $T('Bar, sala e spettacolo', 'Bar, service and entertainment', 'Bar, salle et spectacle', 'Bar, sala y espectáculo'), '',
                        $T('bartender, camerieri, DJ, cantanti', 'bartenders, waiters, DJs, singers', 'barmans, serveurs, DJ, chanteurs', 'bartenders, camareros, DJ, cantantes')),
+                    // 17/12/2026 TEMA SEO AI MODELLI EVENTI: pagine ruolo (la voce compare solo quando la pagina esiste)
+                    $L('/events/promoter/', $T('Promoter', 'Promoters', 'Promoteurs', 'Promotores'), '',
+                       $T('supermercati, degustazioni, volantinaggio', 'in-store, tastings, flyering', 'GMS, dégustations, tractage', 'supermercados, degustaciones, flyers')),
+                    $L('/events/camerieri-bartender/', $T('Camerieri e bartender', 'Waiters and bartenders', 'Serveurs et barmans', 'Camareros y bartenders')),
                     // 23/11/2026 ticket #1066 (TEMA Artisti Performer)
                     $L('/events/artisti-performer/', $T('Artisti e performer', 'Artists and performers', 'Artistes et performeurs', 'Artistas y performers'), '',
                        $T('mangiafuoco, trampolieri, maghi, ballerini', 'fire acts, stilt walkers, magicians, dancers', 'cracheurs de feu, échassiers, magiciens, danseurs', 'tragafuegos, zancudos, magos, bailarines')),
@@ -267,6 +271,9 @@ function toa_mg_dati() {
                     $L('/talent-database/?ruolo=model&province=Milano', $T('Modelli a Milano', 'Models in Milan', 'Mannequins à Milan', 'Modelos en Milán')),
                     $L('/talent-database/?ruolo=model&province=Roma', $T('Modelli a Roma', 'Models in Rome', 'Mannequins à Rome', 'Modelos en Roma')),
                     $L('/talent-database/?ruolo=model&province=Torino', $T('Modelli a Torino', 'Models in Turin', 'Mannequins à Turin', 'Modelos en Turín')),
+                    // 17/12/2026 TEMA SEO AI MODELLI EVENTI
+                    $L('/modelli-fitting/', $T('Modelli per fitting', 'Fitting models', 'Mannequins cabine', 'Modelos de fitting')),
+                    $L('/volto-ai-digital-twin/', $T('Volto per AI e digital twin', 'AI likeness and digital twins', 'Visage pour l’IA', 'Rostro para IA')),
                 )),
                 array('t' => $T('Attori e comparse', 'Actors & extras', 'Acteurs et figurants', 'Actores y figurantes'), 'links' => array(
                     $L('/talent-database/?ruolo=actor', $T('Attori e comparse', 'Actors and extras', 'Acteurs et figurants', 'Actores y figurantes')),
@@ -293,8 +300,9 @@ function toa_mg_dati() {
                     $L('/visuals/', $T('Foto e video prodotto', 'Product photo & video', 'Photo et vidéo produit', 'Foto y vídeo de producto'), '',
                        $T('listino e-commerce', 'e-commerce price list', 'tarifs e-commerce', 'tarifas e-commerce')),
                     $L('/events/foto-video-eventi/', $T('Foto e video per eventi', 'Event photo & video', 'Photo et vidéo d’événements', 'Foto y vídeo de eventos')),
-                    $L('/form-b2b/', $T('Foto e video con AI', 'AI photo & video', 'Photo et vidéo avec l’IA', 'Foto y vídeo con IA'), '',
-                       $T('su preventivo', 'on request', 'sur devis', 'bajo presupuesto')),
+                    // 17/12/2026 TEMA SEO AI MODELLI EVENTI: pagina dedicata (prima: /form-b2b/); se la pagina non c'e' la voce sparisce
+                    $L('/volto-ai-digital-twin/', $T('Foto e video con AI', 'AI photo & video', 'Photo et vidéo avec l’IA', 'Foto y vídeo con IA'), '',
+                       $T('volti reali, digital twin', 'real faces, digital twins', 'vrais visages, jumeaux numériques', 'rostros reales, gemelos digitales')),
                     $L('/creators/?pacchetto=ugc', $T('Video UGC con i creator', 'UGC videos with creators', 'Vidéos UGC avec des créateurs', 'Vídeos UGC con creadores')),
                 )),
                 array('t' => $T('Foto e video', 'Photo & video', 'Photo et vidéo', 'Foto y vídeo'), 'links' => array(

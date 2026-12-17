@@ -16,6 +16,8 @@ $fe_extra = !empty($extra);
 $fe_heading = array('it'=>'Richiedi un preventivo gratuito','en'=>'Request a free quote','fr'=>'Demande un devis gratuit','es'=>'Solicita un presupuesto gratuito');
 $fe_sub     = array('it'=>'Raccontaci il tuo evento — ti ricontattiamo subito, prezzi trasparenti.','en'=>'Tell us about your event — we get back to you right away, transparent prices.','fr'=>'Parlez-nous de votre événement — on vous recontacte tout de suite, prix transparents.','es'=>'Cuéntanos tu evento — te contactamos enseguida, precios transparentes.');
 
+// 2026-12-17 (TEMA SEO AI MODELLI EVENTI, pagine ruolo SEO): argomenti facoltativi 'services' (elenco tipi alternativo),
+// 'service_sel' (valore preselezionato) e 'type_label' (etichetta del campo). Senza questi argomenti il modulo resta identico.
 $fe_services = array(
   'fiera-salone'          => array('it'=>'Fiera / Salone','en'=>'Trade fair','fr'=>'Salon','es'=>'Feria'),
   'evento'                => array('it'=>'Evento aziendale','en'=>'Corporate event','fr'=>'Événement d\'entreprise','es'=>'Evento de empresa'),
@@ -24,6 +26,10 @@ $fe_services = array(
   'catering-gala'         => array('it'=>'Catering / Cena di gala','en'=>'Catering / Gala dinner','fr'=>'Traiteur / Dîner de gala','es'=>'Catering / Cena de gala'),
   'altro'                 => array('it'=>'Altro','en'=>'Other','fr'=>'Autre','es'=>'Otro'),
 );
+
+if (isset($services) && is_array($services) && $services) { $fe_services = $services; }
+$fe_sel = (isset($service_sel) && is_string($service_sel) && isset($fe_services[$service_sel])) ? $service_sel : '';
+$fe_type_label = (isset($type_label) && is_array($type_label)) ? $type_label : array('it'=>'Tipo di evento','en'=>'Event type','fr'=>'Type d\'événement','es'=>'Tipo de evento');
 
 $fe_js = array(
   'sending'  => array('it'=>'Invio...','en'=>'Sending...','fr'=>'Envoi...','es'=>'Enviando...'),
@@ -65,11 +71,11 @@ $fe_js = array(
           </div>
         </div>
         <div class="iq-field">
-          <label class="iq-label" for="fe_event_type"><?php echo _ht(array('it'=>'Tipo di evento','en'=>'Event type','fr'=>'Type d\'événement','es'=>'Tipo de evento')); ?></label>
+          <label class="iq-label" for="fe_event_type"><?php echo _ht($fe_type_label); ?></label>
           <select id="fe_event_type" name="event_type" required class="iq-input">
             <option value=""><?php echo _ht(array('it'=>'Seleziona...','en'=>'Select...','fr'=>'Sélectionnez...','es'=>'Selecciona...')); ?></option>
             <?php foreach ($fe_services as $val => $label) : ?>
-            <option value="<?php echo esc_attr($val); ?>"><?php echo _ht($label); ?></option>
+            <option value="<?php echo esc_attr($val); ?>"<?php selected($fe_sel, $val); ?>><?php echo _ht($label); ?></option>
             <?php endforeach; ?>
           </select>
         </div>
