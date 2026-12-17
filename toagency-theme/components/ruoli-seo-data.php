@@ -192,6 +192,34 @@ $promoter = array(
   ),
 
   ),
+  // Lavori realizzati (CRM, stato Realizzato), senza nomi dei clienti. 'a' = pagine servizio dove compare (l'indice li mostra tutti).
+  'cases' => array(
+    array('a' => array('promoter_gdo'), 'c' => $L("Milano · nov-dic 2026", "Milan · Nov-Dec 2026", "Milan · nov.-déc. 2026", "Milán · nov.-dic. 2026"),
+      't' => $L("6 promoter in punti vendita di una catena di supermercati per 11 giornate: presentazione di un servizio digitale e assistenza ai clienti in cassa.",
+                "6 promoters across a supermarket chain’s stores for 11 days, presenting a digital service and helping shoppers at the checkout.",
+                "6 animateurs dans les magasins d’une enseigne de supermarchés pendant 11 jours : présentation d’un service digital et aide aux clients en caisse.",
+                "6 promotores en tiendas de una cadena de supermercados durante 11 jornadas: presentación de un servicio digital y ayuda a los clientes en caja.")),
+    array('a' => array('degustazioni'), 'c' => $L("Prato · dicembre 2026", "Prato, Italy · December 2026", "Prato, Italie · décembre 2026", "Prato, Italia · diciembre 2026"),
+      't' => $L("2 promoter con attestato HACCP per due giornate di degustazione di un marchio alimentare internazionale, richiesta urgente.",
+                "2 promoters with food hygiene certificates for two tasting days for an international food brand, booked at short notice.",
+                "2 animateurs avec attestation d’hygiène alimentaire pour deux journées de dégustation d’une marque alimentaire internationale, demande urgente.",
+                "2 promotores con carné de manipulador de alimentos para dos jornadas de degustación de una marca alimentaria internacional, encargo urgente.")),
+    array('a' => array('volantinaggio'), 'c' => $L("Torino · settembre 2026", "Turin · September 2026", "Turin · septembre 2026", "Turín · septiembre 2026"),
+      't' => $L("Volantinaggio in pieno centro, tra via Roma e via Gramsci, per un'attività commerciale.",
+                "Flyering in the city centre, between Via Roma and Via Gramsci, for a local business.",
+                "Tractage en plein centre-ville, entre via Roma et via Gramsci, pour un commerce.",
+                "Reparto de flyers en pleno centro, entre via Roma y via Gramsci, para un comercio.")),
+    array('a' => array('street_marketing'), 'c' => $L("Milano · dicembre 2026", "Milan · December 2026", "Milan · décembre 2026", "Milán · diciembre 2026"),
+      't' => $L("2 mascotte in costume per un evento natalizio in città.",
+                "2 costumed mascots for a Christmas event in the city.",
+                "2 mascottes costumées pour un événement de Noël en ville.",
+                "2 mascotas disfrazadas para un evento navideño en la ciudad.")),
+    array('a' => array('tour_promozionali'), 'c' => $L("Sud Italia · estate 2026", "Southern Italy · summer 2026", "Sud de l’Italie · été 2026", "Sur de Italia · verano 2026"),
+      't' => $L("Hostess per uno stand itinerante in 6 località balneari tra Puglia, Molise, Basilicata e Calabria, con persone del posto a ogni tappa.",
+                "Hostesses for a touring stand across 6 seaside towns in Puglia, Molise, Basilicata and Calabria, with local staff at every stop.",
+                "Hôtesses pour un stand itinérant dans 6 stations balnéaires des Pouilles, du Molise, de la Basilicate et de la Calabre, avec du personnel local à chaque étape.",
+                "Azafatas para un stand itinerante en 6 localidades costeras de Apulia, Molise, Basilicata y Calabria, con personal local en cada parada.")),
+  ),
   'common' => array(
     $Q($L("Come si richiedono i promoter?", "How do I book promoters?", "Comment réserver des promoteurs ?", "¿Cómo se contratan promotores?"),
        $L("Compila il modulo con tipo di attività, città, date e numero di persone: ti mandiamo una proposta con i profili disponibili e un solo preventivo.",
@@ -341,6 +369,13 @@ $modelli = array(
   'cities'  => array(),
   'related' => array(),
   'index'   => null,
+  'cases'   => array(
+    array('a' => array('fitting'), 'c' => $L("Torino · luglio 2026", "Turin · July 2026", "Turin · juillet 2026", "Turín · julio 2026"),
+      't' => $L("Modello uomo per una sessione di fitting nell'ufficio tecnico di una maison del lusso internazionale, sulle misure della loro taglia campionario.",
+                "Male model for a fitting session at the technical office of an international luxury fashion house, matched to their sample size.",
+                "Mannequin homme pour une séance d’essayage au bureau technique d’une maison de luxe internationale, aux mesures de leur taille échantillon.",
+                "Modelo hombre para una sesión de fitting en la oficina técnica de una firma de lujo internacional, con las medidas de su talla muestrario.")),
+  ),
   'acts' => array(
 
   'fitting' => array(

@@ -64,6 +64,8 @@ $t = array(
     'db_b'   => array('it'=>"Talent Database",'en'=>"Talent Database",'fr'=>"Talent Database",'es'=>"Talent Database"),
     'req_h'  => array('it'=>"Certificati e requisiti",'en'=>"Certificates and requirements",'fr'=>"Certificats et prérequis",'es'=>"Certificados y requisitos"),
     'req_p'  => array('it'=>"Indica nel modulo cosa serve: proponiamo solo chi l'ha dichiarato e, se richiesto, chiediamo l'attestato prima della conferma.",'en'=>"Tell us in the form what you need: we only put forward people who have declared it and, if required, we ask for the certificate before confirming.",'fr'=>"Indiquez dans le formulaire ce qu’il vous faut : nous ne proposons que des personnes qui l’ont déclaré et, si besoin, nous demandons l’attestation avant de confirmer.",'es'=>"Indica en el formulario lo que necesitas: solo proponemos a quien lo ha declarado y, si hace falta, pedimos el certificado antes de confirmar."),
+    'cases_h'=> array('it'=>"Lavori realizzati",'en'=>"Recent work",'fr'=>"Missions réalisées",'es'=>"Trabajos realizados"),
+    'cases_p'=> array('it'=>"Alcuni lavori recenti. Senza nomi dei clienti, per riservatezza.",'en'=>"A few recent jobs. Client names left out for confidentiality.",'fr'=>"Quelques missions récentes. Sans le nom des clients, par confidentialité.",'es'=>"Algunos trabajos recientes. Sin nombres de clientes, por confidencialidad."),
     'faq_h'  => array('it'=>"Domande frequenti",'en'=>"FAQ",'fr'=>"Questions fréquentes",'es'=>"Preguntas frecuentes"),
     'art_h'  => array('it'=>"Cerchi lavoro?",'en'=>"Looking for work?",'fr'=>"Vous cherchez du travail ?",'es'=>"¿Buscas trabajo?"),
     'art_p'  => array('it'=>"Crea il tuo profilo gratis: ti contattiamo quando arriva un lavoro adatto a te.",'en'=>"Create your free profile: we’ll contact you when a suitable job comes up.",'fr'=>"Créez votre profil gratuit : nous vous contactons quand un projet vous correspond.",'es'=>"Crea tu perfil gratis: te contactamos cuando haya un trabajo adecuado para ti."),
@@ -235,6 +237,21 @@ a.trs-card:hover{border-color:#08080A;transform:translateY(-2px)}
         <?php foreach ($P['places'] as $pl): ?><span class="trs-pill trs-pill--l"><?php echo esc_html($_t($pl)); ?></span><?php endforeach; ?>
       </div>
       <p class="trs-p"><?php echo esc_html($_t($P['places_p'])); ?></p>
+    </div>
+  </section>
+  <?php endif; ?>
+
+  <?php $cases = array(); if (!empty($F['cases'])) { foreach ($F['cases'] as $cs) { if (!$act || in_array($code, $cs['a'], true)) $cases[] = $cs; } } ?>
+  <?php if ($cases): ?>
+  <section class="tev-sec">
+    <div class="tev-wrap">
+      <h2 class="tev-h2"><?php echo esc_html($_t($t['cases_h'])); ?></h2>
+      <p class="trs-p"><?php echo esc_html($_t($t['cases_p'])); ?></p>
+      <div class="trs-grid">
+        <?php foreach ($cases as $cs): ?>
+        <div class="trs-card"><p class="trs-crumb" style="margin:0"><?php echo esc_html($_t($cs['c'])); ?></p><p class="trs-card__s"><?php echo esc_html($_t($cs['t'])); ?></p></div>
+        <?php endforeach; ?>
+      </div>
     </div>
   </section>
   <?php endif; ?>
