@@ -570,6 +570,7 @@ $studio = array(
   'service'   => 'pubblicita',
   'reg'       => 'talent',
   'skip_crea' => true,
+  'no_extra'  => true, // modulo senza campi da evento (citta', data, orari, persone, lingue)
   'schema'    => 'AI photo and video production',
   'world'     => true,
   'cities'    => array(),

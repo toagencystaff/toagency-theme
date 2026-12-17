@@ -372,7 +372,10 @@ a.trs-card:hover{border-color:#08080A;transform:translateY(-2px)}
 <script type="application/ld+json"><?php echo wp_json_encode($svc_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
 <?php if ($faqs): ?><script type="application/ld+json"><?php echo wp_json_encode($faq_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script><?php endif; ?>
 
-<?php toa_component('form-eventi-inline', array('lang' => $lang, 'leadsrc' => $F['lead'] . ' - ' . $lead_name, 'extra' => true,
+<?php
+// Sito principale (modelli, TOA Studio): sottotitolo senza «evento»; 'no_extra' (TOA Studio) = niente campi citta', data, orari, persone, lingue
+$form_sub = $is_events ? null : array('it'=>"Raccontaci il progetto: ti mandiamo un preventivo su misura.",'en'=>"Tell us about your project: we’ll send you a tailored quote.",'fr'=>"Parlez-nous de votre projet : nous vous envoyons un devis sur mesure.",'es'=>"Cuéntanos tu proyecto: te enviamos un presupuesto a medida.");
+toa_component('form-eventi-inline', array('lang' => $lang, 'leadsrc' => $F['lead'] . ' - ' . $lead_name, 'extra' => empty($F['no_extra']), 'sub' => $form_sub,
     'services' => $form_services, 'service_sel' => $form_sel, 'type_label' => $form_type_label,
     'msg_ph' => !empty($P['msg_ph']) ? $P['msg_ph'] : null)); ?>
 

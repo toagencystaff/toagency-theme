@@ -15,6 +15,8 @@ $fe_leadsrc = (isset($leadsrc) && $leadsrc) ? $leadsrc : 'Pagina Servizi Eventi'
 $fe_extra = !empty($extra);
 $fe_heading = array('it'=>'Richiedi un preventivo gratuito','en'=>'Request a free quote','fr'=>'Demande un devis gratuit','es'=>'Solicita un presupuesto gratuito');
 $fe_sub     = array('it'=>'Raccontaci il tuo evento — ti ricontattiamo subito, prezzi trasparenti.','en'=>'Tell us about your event — we get back to you right away, transparent prices.','fr'=>'Parlez-nous de votre événement — on vous recontacte tout de suite, prix transparents.','es'=>'Cuéntanos tu evento — te contactamos enseguida, precios transparentes.');
+// 17/12/2026 TEMA TOA STUDIO: argomento facoltativo 'sub' (sottotitolo) per le pagine che non parlano di eventi (modelli, TOA Studio). Senza, resta il testo eventi.
+if (isset($sub) && is_array($sub) && $sub) { $fe_sub = $sub; }
 
 // 2026-12-17 (TEMA SEO AI MODELLI EVENTI, pagine ruolo SEO): argomenti facoltativi 'services' (elenco tipi alternativo),
 // 'service_sel' (valore preselezionato), 'type_label' (etichetta del campo) e 'msg_ph' (segnaposto del messaggio). Senza questi argomenti il modulo resta identico.
