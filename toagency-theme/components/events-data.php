@@ -41,12 +41,12 @@ return array(
   'note'  => null,
 ),
 
-'bar-spettacolo' => array(
-  'title' => $L("Bar, sala e spettacolo", "Bar, service and entertainment", "Bar, salle et spectacle", "Bar, sala y espectáculo"),
-  'lead'  => 'Bar sala spettacolo',
-  'h1'    => $L("Bar, sala e spettacolo per eventi", "Bar, service and entertainment for events", "Bar, salle et spectacle pour vos événements", "Bar, sala y espectáculo para eventos"),
-  'intro' => $L("Chi serve e chi intrattiene: bartender, camerieri, DJ, cantanti e intrattenitori per far vivere la serata ai tuoi ospiti.", "Those who serve and those who entertain: bartenders, waiters, DJs, singers and entertainers to bring the night to life for your guests.", "Ceux qui servent et ceux qui animent : barmans, serveurs, DJ, chanteurs et animateurs pour faire vivre la soirée à vos invités.", "Quienes sirven y quienes animan: bartenders, camareros, DJ, cantantes y animadores para que tus invitados vivan la noche."),
-  'roles' => $R(array('bartender','cameriere','dj','cantante','intrattenitore')),
+'bar-spettacolo' => array( // 17/12/2026: ora e' la pagina Camerieri e bartender (opzione toa_events_pages['bar-spettacolo'] -> /events/camerieri-bartender/); DJ in toa_events_pages['dj']
+  'title' => $L("Camerieri e bartender", "Waiters and bartenders", "Serveurs et barmans", "Camareros y bartenders"),
+  'lead'  => 'Camerieri e bartender',
+  'h1'    => $L("Camerieri e bartender per eventi", "Waiters and bartenders for events", "Serveurs et barmans pour vos événements", "Camareros y bartenders para eventos"),
+  'intro' => $L("Servizio ai tavoli, buffet e cocktail bar per cene di gala, fiere, inaugurazioni ed eventi privati.", "Table service, buffets and cocktail bars for gala dinners, trade shows, openings and private events.", "Service à table, buffets et bars à cocktails pour dîners de gala, salons, inaugurations et soirées privées.", "Servicio de mesa, bufés y coctelería para cenas de gala, ferias, inauguraciones y eventos privados."),
+  'roles' => $R(array('bartender','cameriere')),
   'note'  => null,
 ),
 

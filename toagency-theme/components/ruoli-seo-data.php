@@ -5,6 +5,7 @@
  *  - promoter  (mini sito TOA Events): indice + GDO/supermercati, degustazioni e sampling, volantinaggio, street marketing, tour promozionali
  *  - sala-bar  (mini sito TOA Events): indice + camerieri, bartender
  *  - modelli   (sito principale, senza indice): modelli per fitting, volto per AI e digital twin
+ *  - studio    (sito principale, solo indice /studio/, servizi come schede): TOA Studio, foto e video con l'AI (17/12/2026, TEMA TOA STUDIO)
  * Pagine: opzione toa_ruoli_seo[famiglia]['index'][lingua] e ['acts'][codice][lingua], scritte da _crea_ruoli_seo.php.
  * Campi pagina: n (nome/pillola), slug, s (riga card), h1, intro, title (Yoast), desc (meta description), pills, faq.
  * Regole: nessun prezzo, nessuna promessa di numeri, tempi, coperture o assicurazioni; respiro europeo (mai Italia al centro);
@@ -269,7 +270,7 @@ $salabar = array(
   'reg'     => 'lavora',
   'req'     => array('haccp','primo_soccorso','antincendio','sicurezza','patente','automunito'),
   'cities'  => array('milano','parigi','roma','madrid','torino','barcellona','napoli','costa-azzurra','firenze','montecarlo','venezia','londra'),
-  'related' => array('bar-spettacolo','staff','performer'),
+  'related' => array('staff','fiere','performer'),
   'index' => array(
     'n'     => $L("Camerieri & Bartender", "Waiters & Bartenders", "Serveurs & Barmans", "Camareros & Bartenders"),
     'slug'  => $L("camerieri-bartender", "waiters-bartenders", "serveurs-barmans", "camareros-bartenders"),
@@ -476,6 +477,7 @@ $modelli = array(
   'volto_ai' => array(
     'n'    => $L("Volto per AI e Digital Twin", "AI Likeness and Digital Twins", "Visage pour l’IA et Jumeau Numérique", "Rostro para IA y Gemelo Digital"),
     'slug' => $L("volto-ai-digital-twin", "ai-digital-twin-models", "jumeau-numerique-mannequins", "gemelo-digital-modelos"),
+    'hub'  => 'studio', // 17/12 TEMA TOA STUDIO: briciole «TOA Studio /» e chip verso /studio/
     's'    => $L("Modelli reali che concedono in licenza volto e corpo per campagne fatte con l'AI.", "Real models who license their face and body for AI-made campaigns.", "De vrais mannequins qui concèdent leur visage et leur silhouette pour des campagnes créées avec l’IA.", "Modelos reales que ceden con licencia su rostro y su cuerpo para campañas hechas con IA."),
     'h1'   => $L("Volti di modelli reali per campagne con l'AI", "Real model likeness for AI campaigns", "Visages de vrais mannequins pour vos campagnes IA", "Rostros de modelos reales para campañas con IA"),
     'intro'=> $L("Il tuo marchio crea immagini e video con l'intelligenza artificiale, ma con il volto di una persona vera che ha dato il consenso ed è pagata per l'uso. Selezioniamo il modello, organizziamo la scansione 3D o lo shooting di riferimento e gestiamo la licenza: durata, paesi, canali.",
@@ -557,4 +559,124 @@ $modelli = array(
                 "Todo uso del rostro y el cuerpo de un modelo requiere su consentimiento escrito, con finalidad, duración, países y retribución definidos."),
 );
 
-return array('promoter' => $promoter, 'sala-bar' => $salabar, 'modelli' => $modelli, '_req' => $REQ);
+/* =========================================================== TOA STUDIO (17/12/2026, chat TEMA TOA STUDIO)
+   Sezione foto e video con l'AI: UNA pagina /studio/ (indice) per 4 lingue, figlia della home. I servizi sono schede nella pagina
+   (nessuna pagina per servizio, voluto da Marco: niente pagine simili). La scheda «Volto Reale & Digital Twin» porta alla pagina
+   esistente modelli/volto_ai. Sostituisce /visuals/ (301 verso /studio/). Nessun prezzo: tutto su misura (Marco 17/12).
+   Esempi ipotetici sempre etichettati come esempi; lavori veri sotto riservatezza. 'skip_crea': la pagina la crea _crea_toa_studio.php. */
+$studio = array(
+  'site'      => 'main',
+  'lead'      => 'Pagina TOA Studio',
+  'service'   => 'pubblicita',
+  'reg'       => 'talent',
+  'skip_crea' => true,
+  'schema'    => 'AI photo and video production',
+  'world'     => true,
+  'cities'    => array(),
+  'related'   => array(),
+  'form_services' => array(
+    'pubblicita' => $L("Foto e Video con AI", "AI Photo & Video", "Photo et Vidéo avec l’IA", "Fotos y Vídeos con IA"),
+    'shooting'   => $L("Shooting Ibrido", "Hybrid Shoot", "Shooting Hybride", "Sesión Híbrida"),
+    'altro'      => $L("Altro", "Other", "Autre", "Otro"),
+  ),
+  // altri servizi di foto e video del sito (percorso IT, la lingua la risolve toa_mg_url)
+  'also' => array(
+    array('p' => '/events/foto-video-eventi/', 'n' => $L("Foto e Video per Eventi", "Event Photo & Video", "Photo et Vidéo d’Événements", "Foto y Vídeo de Eventos")),
+    array('p' => '/creators/?pacchetto=ugc', 'n' => $L("Video UGC con i Creator", "UGC Videos with Creators", "Vidéos UGC avec des Créateurs", "Vídeos UGC con Creadores")),
+    array('p' => '/crew-database/', 'n' => $L("Fotografi, Videomaker, Make-up", "Photographers, Videographers, Make-up", "Photographes, Vidéastes, Maquillage", "Fotógrafos, Videógrafos, Maquillaje")),
+  ),
+  'portfolio' => array(), // immagini/video dimostrativi di Marco: array('src' => URL, 'type' => 'img'|'video', 'c' => $L(...)); vuoto = blocco nascosto
+  'index' => array(
+    'n'    => $L("TOA Studio", "TOA Studio", "TOA Studio", "TOA Studio"),
+    'slug' => $L("studio", "studio", "studio", "studio"),
+    's'    => $L("Foto e video con l'AI, con modelli reali che hanno dato il consenso.", "AI photo and video, with real models who have given their consent.", "Photos et vidéos avec l’IA, avec de vrais mannequins qui ont donné leur accord.", "Fotos y vídeos con IA, con modelos reales que han dado su consentimiento."),
+    'h1'   => $L("TOA Studio: foto e video con l'AI", "TOA Studio: AI photo & video production", "TOA Studio : photos et vidéos avec l’IA", "TOA Studio: fotos y vídeos con IA"),
+    'intro'=> $L("Ci mandi il prodotto o una foto base: la trasformiamo in foto indossate, ambientate, varianti e video, anche con il volto di modelli veri che hanno dato il consenso. Ogni lavoro è seguito da un fotografo e dal suo team, dall'idea ai file pronti per e-commerce, social e pubblicità.",
+                 "Send us the product or a base photo: we turn it into on-model and lifestyle shots, variants and video, including with the faces of real models who have given their consent. Every project is run by a photographer and his team, from the idea to files ready for e-commerce, social and advertising.",
+                 "Envoyez-nous le produit ou une photo de base : nous en tirons des photos portées, en situation, des variantes et des vidéos, y compris avec le visage de vrais mannequins qui ont donné leur accord. Chaque projet est suivi par un photographe et son équipe, de l’idée aux fichiers prêts pour l’e-commerce, les réseaux et la publicité.",
+                 "Envíanos el producto o una foto base: la convertimos en fotos con modelo, ambientadas, variantes y vídeos, también con el rostro de modelos reales que han dado su consentimiento. Cada proyecto lo lleva un fotógrafo con su equipo, desde la idea hasta los archivos listos para e-commerce, redes y publicidad."),
+    'title'=> $L("TOA Studio: foto e video con l'AI per marchi | TOAgency", "TOA Studio: AI photo & video production for brands | TOAgency", "TOA Studio : photos et vidéos IA pour les marques | TOAgency", "TOA Studio: fotos y vídeos con IA para marcas | TOAgency"),
+    'desc' => $L("Foto e video prodotto con l'AI: indossati, ambientati, varianti, animazioni e campagne, con modelli reali che hanno dato il consenso. Preventivo su misura.",
+                 "AI product photo and video: on-model, lifestyle, variants, animations and full campaigns, with real models who have given consent. Tailored quotes.",
+                 "Photos et vidéos produit avec l’IA : porté, mises en situation, variantes, animations et campagnes, avec de vrais mannequins consentants. Devis sur mesure.",
+                 "Fotos y vídeos de producto con IA: con modelo, ambientadas, variantes, animaciones y campañas, con modelos reales con consentimiento. Presupuesto a medida."),
+    'pills'=> array($L("Foto Indossate","On-Model Shots","Photos Portées","Fotos con Modelo"), $L("Foto Ambientate","Lifestyle Shots","Mises en Situation","Fotos Ambientadas"), $L("Varianti Colore","Colour Variants","Variantes Couleur","Variantes de Color"), $L("Video & Animazioni","Video & Animation","Vidéo & Animation","Vídeo y Animación"), $L("Modelli Reali","Real Models","Vrais Mannequins","Modelos Reales"), $L("Digital Twin","Digital Twin","Jumeau Numérique","Gemelo Digital"), $L("E-commerce","E-commerce","E-commerce","E-commerce"), $L("Social & Ads","Social & Ads","Réseaux & Pub","Redes y Publicidad")),
+    'steps'=> array($L("Brief","Brief","Brief","Brief"), $L("Prodotto o Foto Base","Product or Base Photo","Produit ou Photo de Base","Producto o Foto Base"), $L("Produzione con AI","AI Production","Production avec l’IA","Producción con IA"), $L("Consegna File","File Delivery","Livraison des Fichiers","Entrega de Archivos")),
+    'msg_ph'   => $L("Es. 40 capi, foto indossate su modella e 5 video verticali per le ads", "E.g. 40 garments, on-model shots and 5 vertical videos for ads", "Ex. 40 pièces, photos portées et 5 vidéos verticales pour la pub", "Ej. 40 prendas, fotos con modelo y 5 vídeos verticales para anuncios"),
+    'places_h' => $L("Per chi", "Who it’s for", "Pour qui", "Para quién"),
+    'places'   => array($L("E-commerce","E-commerce","E-commerce","E-commerce"), $L("Moda","Fashion","Mode","Moda"), $L("Beauty e Cosmetica","Beauty & Cosmetics","Beauté & Cosmétique","Belleza y Cosmética"), $L("Food & Beverage","Food & Drink","Food & Boissons","Alimentación y Bebidas"), $L("Design e Arredo","Design & Interiors","Design & Mobilier","Diseño y Mobiliario"), $L("Agenzie Creative","Creative Agencies","Agences Créatives","Agencias Creativas")),
+    'places_p' => $L("Oltre 2.000 modelli e talent del nostro database hanno dato il consenso a lavori con l'AI. Lavoriamo per marchi di tutta Europa e del resto del mondo: il prodotto ci arriva per corriere, i file tornano online.",
+                     "Over 2,000 models and talent in our database have agreed to AI work. We work for brands across Europe and beyond: the product reaches us by courier and the files come back online.",
+                     "Plus de 2 000 mannequins et talents de notre base ont accepté les projets IA. Nous travaillons pour des marques de toute l’Europe et d’ailleurs : le produit nous arrive par transporteur, les fichiers repartent en ligne.",
+                     "Más de 2.000 modelos y talentos de nuestra base de datos han aceptado trabajos con IA. Trabajamos para marcas de toda Europa y del resto del mundo: el producto nos llega por mensajería y los archivos vuelven online."),
+  ),
+  'acts' => array(
+    'prodotto_ai' => array(
+      'n' => $L("Prodotto → Immagini AI", "Product → AI Images", "Produit → Images IA", "Producto → Imágenes IA"),
+      's' => $L("Da una foto base del prodotto: indossato, ambientato, varianti di colore e tutti i formati per e-commerce e ads.", "From one base photo of the product: on-model, lifestyle, colour variants and every format for e-commerce and ads.", "À partir d’une photo de base du produit : porté, mis en situation, variantes couleur et tous les formats pour l’e-commerce et la pub.", "A partir de una foto base del producto: con modelo, ambientado, variantes de color y todos los formatos para e-commerce y anuncios."),
+    ),
+    'video_ai' => array(
+      'n' => $L("Video & Animazioni AI", "AI Video & Animation", "Vidéos & Animations IA", "Vídeos y Animaciones IA"),
+      's' => $L("Da una foto a un video: prodotto in movimento, modello che cammina, reel verticali, animazioni per le ads.", "From a photo to a video: the product in motion, a model walking, vertical reels, animations for ads.", "D’une photo à une vidéo : produit en mouvement, mannequin qui marche, reels verticaux, animations pour la pub.", "De una foto a un vídeo: producto en movimiento, modelo caminando, reels verticales, animaciones para anuncios."),
+    ),
+    'volto' => array(
+      'n' => $L("Volto Reale & Digital Twin", "Real Likeness & Digital Twin", "Vrai Visage & Jumeau Numérique", "Rostro Real y Gemelo Digital"),
+      's' => $L("Licenza del volto e gemello digitale di modelli veri, con consenso scritto, durata e paesi definiti.", "Likeness licences and digital twins of real models, with written consent and set term and territories.", "Licence d’image et jumeau numérique de vrais mannequins, avec accord écrit, durée et pays définis.", "Licencia de imagen y gemelo digital de modelos reales, con consentimiento escrito, duración y países definidos."),
+      'link' => array('modelli', 'volto_ai'),
+    ),
+    'ibrido' => array(
+      'n' => $L("Shooting Ibrido", "Hybrid Shoot", "Shooting Hybride", "Sesión Híbrida"),
+      's' => $L("Un piccolo set vero con modello e prodotto; varianti, sfondi e video li creiamo poi con l'AI.", "A short real-life shoot with a model and the product; variants, backgrounds and video are then made with AI.", "Un court shooting réel avec mannequin et produit ; variantes, décors et vidéos sont ensuite créés avec l’IA.", "Una sesión real breve con modelo y producto; variantes, fondos y vídeos los creamos después con IA."),
+    ),
+    'campagna' => array(
+      'n' => $L("Campagna Completa", "Full Campaign", "Campagne Complète", "Campaña Completa"),
+      's' => $L("Idea, set, foto, video e tutti i formati, per uno o più paesi.", "Concept, set, photos, video and every format, for one or several countries.", "Idée, décor, photos, vidéos et tous les formats, pour un ou plusieurs pays.", "Idea, set, fotos, vídeos y todos los formatos, para uno o varios países."),
+    ),
+  ),
+  'examples' => array(
+    $L("Marchio di moda a Parigi: 60 capi da foto still life a foto indossate su 3 modelle, con varianti di colore.", "Fashion brand in Paris: 60 garments taken from still-life shots to on-model images on 3 models, with colour variants.", "Marque de mode à Paris : 60 pièces, des photos packshot aux photos portées sur 3 mannequins, avec variantes couleur.", "Marca de moda en París: 60 prendas, de fotos still life a fotos con 3 modelos, con variantes de color."),
+    $L("E-commerce di arredo a Madrid: 25 prodotti ambientati in stanze diverse, nei formati per sito e social.", "Furniture e-shop in Madrid: 25 products set in different rooms, in formats for the website and social.", "E-commerce de mobilier à Madrid : 25 produits mis en situation dans différentes pièces, aux formats site et réseaux.", "E-commerce de muebles en Madrid: 25 productos ambientados en distintas estancias, en formatos para web y redes."),
+    $L("Marchio beauty a Milano: 10 video verticali dalle foto di prodotto per le ads di lancio.", "Beauty brand in Milan: 10 vertical videos made from product photos for launch ads.", "Marque beauté à Milan : 10 vidéos verticales tirées des photos produit pour les pubs de lancement.", "Marca de belleza en Milán: 10 vídeos verticales a partir de fotos de producto para los anuncios de lanzamiento."),
+    $L("Marchio di occhiali a Londra: mezza giornata di shooting con 2 modelli, poi le varianti per tutta la collezione con l'AI.", "Eyewear brand in London: a half-day shoot with 2 models, then AI variants for the whole collection.", "Marque de lunettes à Londres : une demi-journée de shooting avec 2 mannequins, puis les variantes de toute la collection avec l’IA.", "Marca de gafas en Londres: media jornada de sesión con 2 modelos y después las variantes de toda la colección con IA."),
+    $L("Calzature a Barcellona: digital twin di una modella per le foto prodotto di tutta la stagione.", "Footwear brand in Barcelona: a model’s digital twin for the whole season’s product shots.", "Chaussures à Barcelone : jumeau numérique d’une mannequin pour les photos produit de toute la saison.", "Calzado en Barcelona: gemelo digital de una modelo para las fotos de producto de toda la temporada."),
+    $L("Marchio food a Lione: campagna completa per 4 paesi, con foto e video per sito, social e punti vendita.", "Food brand in Lyon: a full campaign for 4 countries, with photos and video for the website, social and stores.", "Marque alimentaire à Lyon : campagne complète pour 4 pays, avec photos et vidéos pour le site, les réseaux et les points de vente.", "Marca de alimentación en Lyon: campaña completa para 4 países, con fotos y vídeos para web, redes y puntos de venta."),
+  ),
+  'common' => array(
+    $Q($L("Cosa vi serve per partire?", "What do you need to get started?", "De quoi avez-vous besoin pour commencer ?", "¿Qué necesitáis para empezar?"),
+       $L("Il prodotto o una foto base fatta bene, e cosa ti serve: quante immagini e video, in quali formati, dove li userai. Se non hai foto, le facciamo noi.",
+          "The product or a good base photo, plus what you need: how many images and videos, which formats and where you’ll use them. No photos yet? We shoot them.",
+          "Le produit ou une bonne photo de base, et vos besoins : combien d’images et de vidéos, quels formats, où vous les utiliserez. Pas encore de photos ? Nous les faisons.",
+          "El producto o una buena foto base, y lo que necesitas: cuántas imágenes y vídeos, en qué formatos y dónde los usarás. ¿No tienes fotos? Las hacemos nosotros.")),
+    $Q($L("Quanto costa?", "How much does it cost?", "Combien ça coûte ?", "¿Cuánto cuesta?"),
+       $L("È su misura: dipende da numero di prodotti, tipo di immagini e video, modelli e licenze d'uso. Dopo il brief ti mandiamo il preventivo.",
+          "It’s tailored: it depends on the number of products, the kind of images and video, the models and the usage licences. We send a quote after the brief.",
+          "C’est sur mesure : cela dépend du nombre de produits, du type d’images et de vidéos, des mannequins et des licences d’utilisation. Nous envoyons le devis après le brief.",
+          "Es a medida: depende del número de productos, del tipo de imágenes y vídeos, de los modelos y de las licencias de uso. Tras el brief te enviamos el presupuesto.")),
+    $Q($L("Usate modelli veri o generati?", "Do you use real or generated models?", "Vous utilisez de vrais mannequins ou des mannequins générés ?", "¿Usáis modelos reales o generados?"),
+       $L("Entrambi. Il volto di una persona reale solo con il suo consenso scritto e una licenza con durata, paesi e canali definiti: oltre 2.000 talent del nostro database l'hanno già dato.",
+          "Both. A real person’s face only with their written consent and a licence with set term, territories and channels: over 2,000 talent in our database have already given it.",
+          "Les deux. Le visage d’une vraie personne uniquement avec son accord écrit et une licence à durée, pays et canaux définis : plus de 2 000 talents de notre base l’ont déjà donné.",
+          "Las dos cosas. El rostro de una persona real solo con su consentimiento escrito y una licencia con duración, países y canales definidos: más de 2.000 talentos de nuestra base ya lo han dado.")),
+    $Q($L("Lo still life serve ancora?", "Is still-life photography still needed?", "Le packshot sert-il encore ?", "¿Sigue sirviendo el still life?"),
+       $L("Sì, come base: da una foto pulita del prodotto creiamo indossati, ambientati, varianti e video. Da solo oggi serve sempre meno.",
+          "Yes, as a starting point: from a clean product photo we create on-model and lifestyle shots, variants and video. On its own it matters less and less.",
+          "Oui, comme point de départ : à partir d’une photo produit propre, nous créons porté, mises en situation, variantes et vidéos. Seul, il sert de moins en moins.",
+          "Sí, como base: a partir de una foto limpia del producto creamos fotos con modelo, ambientadas, variantes y vídeos. Por sí solo sirve cada vez menos.")),
+    $Q($L("Per cosa posso usare le immagini?", "What can I use the images for?", "Pour quoi puis-je utiliser les images ?", "¿Para qué puedo usar las imágenes?"),
+       $L("Per gli usi scritti nel contratto: e-commerce, social, pubblicità, punti vendita. Se compare il volto di un modello reale valgono anche i limiti della sua licenza.",
+          "For the uses written in the contract: e-commerce, social, advertising, retail. If a real model’s face appears, the limits of their licence apply too.",
+          "Pour les usages prévus au contrat : e-commerce, réseaux, publicité, points de vente. Si le visage d’un vrai mannequin apparaît, les limites de sa licence s’appliquent aussi.",
+          "Para los usos escritos en el contrato: e-commerce, redes, publicidad, puntos de venta. Si aparece el rostro de un modelo real, valen también los límites de su licencia.")),
+    $Q($L("Lavorate anche a distanza?", "Do you work remotely?", "Travaillez-vous à distance ?", "¿Trabajáis a distancia?"),
+       $L("Sì: ci spedisci il prodotto o ci mandi le foto, e i file arrivano online. Lo shooting ibrido si organizza dove serve.",
+          "Yes: you ship us the product or send the photos, and the files come back online. Hybrid shoots are set up wherever needed.",
+          "Oui : vous nous envoyez le produit ou les photos, et les fichiers arrivent en ligne. Le shooting hybride s’organise là où il le faut.",
+          "Sí: nos envías el producto o las fotos y los archivos llegan online. La sesión híbrida se organiza donde haga falta.")),
+  ),
+  'legal' => $L("Le immagini con il volto di persone reali si realizzano solo con il loro consenso scritto, con scopo, durata, paesi e compenso definiti. Gli esempi di questa pagina sono dimostrativi.",
+                "Images showing real people’s faces are only made with their written consent, with purpose, term, territories and fee set out. The examples on this page are for illustration.",
+                "Les images avec le visage de vraies personnes ne sont réalisées qu’avec leur accord écrit, avec objet, durée, pays et rémunération définis. Les exemples de cette page sont illustratifs.",
+                "Las imágenes con el rostro de personas reales solo se realizan con su consentimiento escrito, con finalidad, duración, países y retribución definidos. Los ejemplos de esta página son ilustrativos."),
+);
+
+return array('promoter' => $promoter, 'sala-bar' => $salabar, 'modelli' => $modelli, 'studio' => $studio, '_req' => $REQ);

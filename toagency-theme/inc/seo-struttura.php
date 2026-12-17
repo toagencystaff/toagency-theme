@@ -60,6 +60,10 @@ if (!function_exists('toa_seo_redirect_map')) {
             271929 => array('to' => 275581), // hospitality-staff-eventi-hotel (0, 30) -> /events/staff-eventi/
             272239 => array('to' => 275585), // staff-fiere-edilizia-costruzioni (0, 9) -> /events/personale-fiere/
             272227 => array('to' => 275585), // staff-fiere-agricoltura-agroalimentare (0, 5) -> /events/personale-fiere/
+            // 17/12/2026 TEMA SEO AI MODELLI EVENTI: niente doppioni, le pagine vecchie confluiscono nelle pagine ruolo nuove (0-1 clic in 16 mesi in ogni lingua)
+            270242 => array('to' => 278976), // /agenzia-promoter-italia/ (IT 1 clic/510 impr., EN-FR-ES 0) -> /events/promoter/
+            271938 => array('to' => 278980), // guida promoter-lanci-prodotto-gdo-italia (0 clic/117 impr.) -> /events/promoter/promoter-supermercati-gdo/
+            275589 => array('to' => 279000), // /events/bar-sala-spettacolo-eventi/ (IT 0, ES 1, EN-FR 0) -> /events/camerieri-bartender/ (DJ: /agenzia-dj-eventi-italia/)
         );
     }
 }

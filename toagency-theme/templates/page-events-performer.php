@@ -31,7 +31,7 @@ $pf_url = function($id) use ($lang) {
 $idx_url = $pf_url(isset($site['performer'][$lang]) ? $site['performer'][$lang] : 0);
 $act_url = function($c) use ($site, $lang, $pf_url) { return $pf_url(isset($site['performer_acts'][$c][$lang]) ? $site['performer_acts'][$c][$lang] : 0); };
 $bar_pages = get_option('toa_events_pages', array());
-$bar_url = (isset($bar_pages['bar-spettacolo'][$lang]) && get_post_status((int) $bar_pages['bar-spettacolo'][$lang]) === 'publish') ? get_permalink((int) $bar_pages['bar-spettacolo'][$lang]) : '';
+$bar_url = (isset($bar_pages['dj'][$lang]) && get_post_status((int) $bar_pages['dj'][$lang]) === 'publish') ? get_permalink((int) $bar_pages['dj'][$lang]) : ''; // 17/12/2026: la vecchia pagina Bar, sala e spettacolo e' confluita in Camerieri e bartender
 
 // Iscrizione artista: stessi URL di events-site-head.php; utm di default, sostituiti da quelli della pagina (JS sotto)
 $reg = array('it'=>'/registrati-talent/','en'=>'/en/register-talent/','fr'=>'/fr/inscription-talent/','es'=>'/es/registrate-como-talent/');
@@ -45,7 +45,7 @@ $t = array(
     'list_h' => array('it'=>"Specialità",'en'=>"Specialities",'fr'=>"Spécialités",'es'=>"Especialidades"),
     'more'   => array('it'=>"Scopri",'en'=>"Find out more",'fr'=>"Découvrir",'es'=>"Descubre"),
     'also_h' => array('it'=>"Anche",'en'=>"Also",'fr'=>"Aussi",'es'=>"También"),
-    'also'   => array('it'=>"Cantanti, DJ e Intrattenitori",'en'=>"Singers, DJs and Entertainers",'fr'=>"Chanteurs, DJ et Animateurs",'es'=>"Cantantes, DJ y Animadores"),
+    'also'   => array('it'=>"DJ per Eventi",'en'=>"Event DJs",'fr'=>"DJ pour Événements",'es'=>"DJ para Eventos"),
     'other_h'=> array('it'=>"Altre specialità",'en'=>"More specialities",'fr'=>"Autres spécialités",'es'=>"Otras especialidades"),
     'all'    => array('it'=>"Tutti gli artisti",'en'=>"All artists",'fr'=>"Tous les artistes",'es'=>"Todos los artistas"),
     'faq_h'  => array('it'=>"Domande frequenti",'en'=>"FAQ",'fr'=>"Questions fréquentes",'es'=>"Preguntas frecuentes"),

@@ -77,7 +77,7 @@ toa_component('events-site-head', array('tev_active' => 'servizi', 'tev_cta_url'
       <?php endif; ?>
       <?php /* 17/12/2026 TEMA SEO AI MODELLI EVENTI: gruppi Promoter e Camerieri e bartender → pagine indice (solo se pubblicate) */
       $rs_opt = get_option('toa_ruoli_seo', array()); $RSD = null;
-      foreach (array('promoter' => 'promoter', 'sala-bar' => 'sala-bar') as $rs_k => $rs_anchor):
+      foreach (array('promoter' => 'promoter') as $rs_k => $rs_anchor): // sala-bar = gruppo «Bar e sala» qui sopra (17/12/2026, niente doppioni)
         $rs_id = isset($rs_opt[$rs_k]['index'][$lang]) ? (int) $rs_opt[$rs_k]['index'][$lang] : 0;
         if (!$rs_id || get_post_status($rs_id) !== 'publish') continue;
         if ($RSD === null) $RSD = include $tdir . '/components/ruoli-seo-data.php'; $rsf = $RSD[$rs_k]; ?>

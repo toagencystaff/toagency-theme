@@ -199,12 +199,13 @@ function toa_mg_dati() {
                     $L('/events/staff-eventi/', $T('Hostess, steward e promoter', 'Hostesses, stewards and promoters', 'Hôtesses, stewards et promoteurs', 'Azafatas, auxiliares y promotores'), '',
                        $T('anche interpreti e controllo accessi', 'plus interpreters and access control', 'aussi interprètes et contrôle d’accès', 'también intérpretes y control de accesos')),
                     $L('/events/personale-fiere/', $T('Personale per fiere', 'Trade show staff', 'Personnel pour salons', 'Personal para ferias')),
-                    $L('/events/bar-sala-spettacolo-eventi/', $T('Bar, sala e spettacolo', 'Bar, service and entertainment', 'Bar, salle et spectacle', 'Bar, sala y espectáculo'), '',
-                       $T('bartender, camerieri, DJ, cantanti', 'bartenders, waiters, DJs, singers', 'barmans, serveurs, DJ, chanteurs', 'bartenders, camareros, DJ, cantantes')),
                     // 17/12/2026 TEMA SEO AI MODELLI EVENTI: pagine ruolo (la voce compare solo quando la pagina esiste)
                     $L('/events/promoter/', $T('Promoter', 'Promoters', 'Promoteurs', 'Promotores'), '',
                        $T('supermercati, degustazioni, volantinaggio', 'in-store, tastings, flyering', 'GMS, dégustations, tractage', 'supermercados, degustaciones, flyers')),
-                    $L('/events/camerieri-bartender/', $T('Camerieri e bartender', 'Waiters and bartenders', 'Serveurs et barmans', 'Camareros y bartenders')),
+                    $L('/events/camerieri-bartender/', $T('Camerieri e bartender', 'Waiters and bartenders', 'Serveurs et barmans', 'Camareros y bartenders'), '',
+                       $T('servizio ai tavoli, cocktail bar', 'table service, cocktail bars', 'service à table, bars à cocktails', 'servicio de mesa, coctelería')),
+                    // 17/12/2026: la vecchia «Bar, sala e spettacolo» e' confluita in Camerieri e bartender (301); i DJ hanno la loro pagina
+                    $L('/agenzia-dj-eventi-italia/', $T('DJ per eventi', 'Event DJs', 'DJ pour événements', 'DJ para eventos')),
                     // 23/11/2026 ticket #1066 (TEMA Artisti Performer)
                     $L('/events/artisti-performer/', $T('Artisti e performer', 'Artists and performers', 'Artistes et performeurs', 'Artistas y performers'), '',
                        $T('mangiafuoco, trampolieri, maghi, ballerini', 'fire acts, stilt walkers, magicians, dancers', 'cracheurs de feu, échassiers, magiciens, danseurs', 'tragafuegos, zancudos, magos, bailarines')),
@@ -251,8 +252,8 @@ function toa_mg_dati() {
                     $L('/agenzia-influencer-italia/', $T('Agenzia influencer Italia', 'Influencer agency in Italy', 'Agence d’influenceurs en Italie', 'Agencia de influencers en Italia')),
                 )),
             ),
-            'cross' => array('p' => '/visuals/', 't' => $T('Foto e video del prodotto', 'Product photos & videos', 'Photos et vidéos produit', 'Fotos y vídeos de producto'),
-                             'd' => $T('Lo shooting accanto ai contenuti dei creator.', 'A shoot to go with your creator content.', 'Un shooting en complément des contenus créateurs.', 'Una sesión de fotos junto al contenido de los creadores.')),
+            'cross' => array('p' => '/studio/', 't' => $T('Foto e video con AI', 'AI photo & video', 'Photos et vidéos avec l’IA', 'Fotos y vídeos con IA'),
+                             'd' => $T('Il prodotto in foto e video, accanto ai creator.', 'Your product in photo and video, alongside creators.', 'Votre produit en photo et vidéo, en complément des créateurs.', 'Tu producto en fotos y vídeos, junto a los creadores.')),
         ),
         'modelli' => array(
             'n' => $T('Modelli e attori', 'Models & actors', 'Mannequins et acteurs', 'Modelos y actores'),
@@ -297,12 +298,10 @@ function toa_mg_dati() {
                             'note' => $T('scegli tu i profili e chiedi un preventivo', 'pick the profiles and ask for a quote', 'choisissez les profils et demandez un devis', 'elige los perfiles y pide presupuesto')),
             'cols' => array(
                 array('t' => $T('Servizi', 'Services', 'Services', 'Servicios'), 'links' => array(
-                    $L('/visuals/', $T('Foto e video prodotto', 'Product photo & video', 'Photo et vidéo produit', 'Foto y vídeo de producto'), '',
-                       $T('listino e-commerce', 'e-commerce price list', 'tarifs e-commerce', 'tarifas e-commerce')),
+                    // 17/12/2026 TEMA TOA STUDIO: una sola voce per foto prodotto + AI (prima: /visuals/ e /volto-ai-digital-twin/, ora dentro /studio/)
+                    $L('/studio/', $T('TOA Studio: foto e video con AI', 'TOA Studio: AI photo & video', 'TOA Studio : photo et vidéo avec l’IA', 'TOA Studio: foto y vídeo con IA'), '',
+                       $T('prodotto, video, volti reali', 'product, video, real faces', 'produit, vidéo, vrais visages', 'producto, vídeo, rostros reales')),
                     $L('/events/foto-video-eventi/', $T('Foto e video per eventi', 'Event photo & video', 'Photo et vidéo d’événements', 'Foto y vídeo de eventos')),
-                    // 17/12/2026 TEMA SEO AI MODELLI EVENTI: pagina dedicata (prima: /form-b2b/); se la pagina non c'e' la voce sparisce
-                    $L('/volto-ai-digital-twin/', $T('Foto e video con AI', 'AI photo & video', 'Photo et vidéo avec l’IA', 'Foto y vídeo con IA'), '',
-                       $T('volti reali, digital twin', 'real faces, digital twins', 'vrais visages, jumeaux numériques', 'rostros reales, gemelos digitales')),
                     $L('/creators/?pacchetto=ugc', $T('Video UGC con i creator', 'UGC videos with creators', 'Vidéos UGC avec des créateurs', 'Vídeos UGC con creadores')),
                 )),
                 array('t' => $T('Foto e video', 'Photo & video', 'Photo et vidéo', 'Foto y vídeo'), 'links' => array(

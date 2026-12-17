@@ -66,7 +66,7 @@ $groups = array(
     'r' => array('bartender','cameriere'), 'svc' => 'bar-spettacolo', 'p' => 'bartender'),
   'musica' => array('t' => $L("Musica e intrattenimento","Music and entertainment","Musique et animation","Música y animación"),
     'd' => $L("Chi fa vivere la serata ai tuoi ospiti.","The people who bring the night to life for your guests.","Ceux qui font vivre la soirée à vos invités.","Quienes hacen vivir la noche a tus invitados."),
-    'r' => array('dj','cantante','intrattenitore'), 'svc' => 'bar-spettacolo', 'p' => 'dj'),
+    'r' => array('dj','cantante','intrattenitore'), 'svc' => 'dj', 'p' => 'dj'), // 17/12/2026: pagina /agenzia-dj-eventi-italia/ (opzione toa_events_pages['dj'])
   'foto' => array('t' => $L("Foto, video e contenuti","Photo, video and content","Photo, vidéo et contenus","Foto, vídeo y contenidos"),
     'd' => $L("Chi racconta l'evento e ne cura l'immagine.","The people who tell the story of your event and look after its image.","Ceux qui racontent l'événement et soignent son image.","Quienes cuentan el evento y cuidan su imagen."),
     'r' => array('fotografo','videomaker','content_creator','social_media','makeup_artist','hairstylist'), 'svc' => 'foto-video', 'p' => 'fotografa'),
