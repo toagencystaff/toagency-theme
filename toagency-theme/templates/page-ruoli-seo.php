@@ -99,10 +99,10 @@ foreach ($faqs as $f) $faq_ld['mainEntity'][] = array('@type' => 'Question', 'na
 $cities = array();
 if ($is_events && !empty($F['cities'])) {
     $CI = include $tdir . '/components/events-cities.php';
-    $evp = get_option('toa_events_pages', array());
+    $evc = get_option('toa_events_cities', array());
     foreach ($F['cities'] as $ck) {
-        if (empty($CI[$ck]) || empty($evp[$ck][$lang])) continue;
-        $cid = (int) $evp[$ck][$lang];
+        if (empty($CI[$ck]) || empty($evc[$ck][$lang])) continue;
+        $cid = (int) $evc[$ck][$lang];
         if (get_post_status($cid) !== 'publish') continue;
         $cities[] = array('n' => $_t($CI[$ck]['name']), 'u' => get_permalink($cid));
     }
@@ -110,7 +110,7 @@ if ($is_events && !empty($F['cities'])) {
 // Servizi collegati del mini sito
 $related = array();
 if ($is_events && !empty($F['related'])) {
-    $evp = isset($evp) ? $evp : get_option('toa_events_pages', array());
+    $evp = get_option('toa_events_pages', array());
     $ED  = include $tdir . '/components/events-data.php';
     foreach ($F['related'] as $rk) {
         if ($rk === 'performer') { $u = function_exists('toa_events_site_url') ? toa_events_site_url('performer', $lang) : ''; $n = array('it'=>'Artisti e Performer','en'=>'Artists and Performers','fr'=>'Artistes et Performeurs','es'=>'Artistas y Performers'); }
