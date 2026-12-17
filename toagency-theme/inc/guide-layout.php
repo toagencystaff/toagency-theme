@@ -80,6 +80,107 @@ if ( ! function_exists( 'toa_sl_side' ) ) {
     }
 }
 
+if ( ! function_exists( 'toa_sl_is_casting' ) ) {
+    // Annuncio di casting: categoria con "casting" nello slug o nel nome (stessa regola di single.php)
+    function toa_sl_is_casting( $post_id ) {
+        foreach ( (array) get_the_category( $post_id ) as $c ) {
+            if ( stripos( $c->slug, 'casting' ) !== false || stripos( $c->name, 'casting' ) !== false ) return true;
+        }
+        return false;
+    }
+}
+
+if ( ! function_exists( 'toa_sl_casting_open' ) ) {
+    // Ultimi casting aperti (senza banner «CASTING CHIUSO»), nella stessa lingua dell'annuncio. [id => titolo]
+    function toa_sl_casting_open( $post_id, $n = 5 ) {
+        global $wpdb;
+        $lingue = array( 'lingua-it', 'lingua-en', 'lingua-fr', 'lingua-es', 'lingua-de', 'lingua-multi' );
+        $mia = '';
+        foreach ( (array) get_the_category( $post_id ) as $c ) {
+            if ( in_array( $c->slug, $lingue, true ) ) { $mia = $c->slug; break; }
+        }
+        $key  = 'toa_sl_copen_v1_' . ( $mia === '' ? 'it' : $mia );
+        $list = get_transient( $key );
+        if ( ! is_array( $list ) ) {
+            $ex = "EXISTS (SELECT 1 FROM {$wpdb->term_relationships} r2 INNER JOIN {$wpdb->term_taxonomy} x2 ON x2.term_taxonomy_id=r2.term_taxonomy_id AND x2.taxonomy='category' INNER JOIN {$wpdb->terms} t2 ON t2.term_id=x2.term_id WHERE r2.object_id=p.ID AND t2.slug IN (%s))";
+            if ( $mia === '' || $mia === 'lingua-it' ) {
+                $in_all = "'" . implode( "','", $lingue ) . "'";
+                $lg = "( EXISTS (SELECT 1 FROM {$wpdb->term_relationships} r2 INNER JOIN {$wpdb->term_taxonomy} x2 ON x2.term_taxonomy_id=r2.term_taxonomy_id AND x2.taxonomy='category' INNER JOIN {$wpdb->terms} t2 ON t2.term_id=x2.term_id WHERE r2.object_id=p.ID AND t2.slug='lingua-it')"
+                    . " OR NOT EXISTS (SELECT 1 FROM {$wpdb->term_relationships} r3 INNER JOIN {$wpdb->term_taxonomy} x3 ON x3.term_taxonomy_id=r3.term_taxonomy_id AND x3.taxonomy='category' INNER JOIN {$wpdb->terms} t3 ON t3.term_id=x3.term_id WHERE r3.object_id=p.ID AND t3.slug IN ($in_all)) )";
+            } else {
+                $lg = $wpdb->prepare( "EXISTS (SELECT 1 FROM {$wpdb->term_relationships} r2 INNER JOIN {$wpdb->term_taxonomy} x2 ON x2.term_taxonomy_id=r2.term_taxonomy_id AND x2.taxonomy='category' INNER JOIN {$wpdb->terms} t2 ON t2.term_id=x2.term_id WHERE r2.object_id=p.ID AND t2.slug=%s)", $mia );
+            }
+            $sql = $wpdb->prepare(
+                "SELECT DISTINCT p.ID, p.post_title, p.post_date FROM {$wpdb->posts} p
+                 INNER JOIN {$wpdb->term_relationships} tr ON tr.object_id=p.ID
+                 INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id=tr.term_taxonomy_id AND tt.taxonomy='category'
+                 INNER JOIN {$wpdb->terms} t ON t.term_id=tt.term_id AND t.slug='casting'
+                 WHERE p.post_type='post' AND p.post_status='publish' AND p.post_content NOT LIKE %s
+                 AND p.post_title <> ''",
+                '%CASTING_CHIUSO_BANNER_START%'
+            );
+            $rows = $wpdb->get_results( $sql . ' AND ' . $lg . ' ORDER BY p.post_date DESC LIMIT 12' );
+            $list = array();
+            foreach ( (array) $rows as $r ) {
+                if ( function_exists( 'toa_ft_is' ) && toa_ft_is( (int) $r->ID ) ) continue; // Free Test fuori
+                $list[ (int) $r->ID ] = $r->post_title;
+            }
+            set_transient( $key, $list, 20 * MINUTE_IN_SECONDS );
+        }
+        unset( $list[ (int) $post_id ] );
+        return array_slice( $list, 0, $n, true );
+    }
+}
+
+if ( ! function_exists( 'toa_sl_side_casting' ) ) {
+    // Colonna destra dei casting: pulsante «Candidati» (stesso link del testo) + altri casting aperti.
+    function toa_sl_side_casting( $post_id, $content_html, $lang ) {
+        if ( ! in_array( $lang, array( 'it', 'en', 'fr', 'es' ), true ) ) $lang = 'it';
+        // la lingua vera del casting la dice la categoria lingua-xx (i casting sono pubblicati nella lingua WPML di default)
+        foreach ( (array) get_the_category( $post_id ) as $c ) {
+            if ( preg_match( '#^lingua-(it|en|fr|es)$#', $c->slug, $lm ) ) { $lang = $lm[1]; break; }
+        }
+        $T = function ( $a ) use ( $lang ) { return isset( $a[ $lang ] ) ? $a[ $lang ] : $a['it']; };
+        $closed = ( strpos( $content_html, 'CASTING_CHIUSO_BANNER_START' ) !== false );
+        $url = ''; $label = '';
+        if ( preg_match( '#<a\b[^>]*?href=(["\'])([^"\']*candidatura(?:-crew)?\.php[^"\']*)\1[^>]*>(.*?)</a>#is', $content_html, $m ) ) {
+            $url   = html_entity_decode( $m[2], ENT_QUOTES, 'UTF-8' );
+            $label = trim( preg_replace( '/^[^\p{L}]+/u', '', html_entity_decode( wp_strip_all_tags( $m[3] ), ENT_QUOTES, 'UTF-8' ) ) );
+        }
+        if ( $label === '' ) $label = $T( array( 'it' => 'Candidati Ora', 'en' => 'Apply Now', 'fr' => 'Candidater', 'es' => 'Inscríbete' ) );
+        $tutti = function_exists( 'toa_mg_url' ) ? toa_mg_url( '/casting/' ) : '';
+        $open  = toa_sl_casting_open( $post_id, 5 );
+        ob_start(); ?>
+        <aside class="toa-sl-side" aria-label="Casting">
+            <div class="toa-sl-side__box">
+                <span class="toa-sl-side__eye"><?php echo esc_html( $closed
+                    ? $T( array( 'it' => 'Casting Chiuso', 'en' => 'Casting Closed', 'fr' => 'Casting Clos', 'es' => 'Casting Cerrado' ) )
+                    : $T( array( 'it' => 'Casting Aperto', 'en' => 'Casting Open', 'fr' => 'Casting Ouvert', 'es' => 'Casting Abierto' ) ) ); ?></span>
+                <?php if ( $closed || $url === '' ) : ?>
+                <strong class="toa-sl-side__t"><?php echo esc_html( $T( array( 'it' => 'Candidature Chiuse', 'en' => 'Applications Closed', 'fr' => 'Candidatures Closes', 'es' => 'Candidaturas Cerradas' ) ) ); ?></strong>
+                <?php else : ?>
+                <a class="toa-sl-side__cta" href="<?php echo esc_url( $url ); ?>" data-toa-track="casting_candidati"><?php echo esc_html( $label ); ?></a>
+                <?php endif; ?>
+                <?php if ( $tutti ) : ?>
+                <a class="toa-sl-side__more" href="<?php echo esc_url( $tutti ); ?>"><?php echo esc_html( $T( array( 'it' => 'Tutti i Casting', 'en' => 'All Castings', 'fr' => 'Tous Les Castings', 'es' => 'Todos Los Castings' ) ) ); ?> &rarr;</a>
+                <?php endif; ?>
+            </div>
+            <?php if ( $open ) : ?>
+            <nav class="toa-sl-side__toc toa-sl-side__open" aria-label="<?php echo esc_attr( $T( array( 'it' => 'Altri casting aperti', 'en' => 'Other open castings', 'fr' => 'Autres castings ouverts', 'es' => 'Otros castings abiertos' ) ) ); ?>">
+                <span class="toa-sl-side__toch"><?php echo esc_html( $T( array( 'it' => 'Altri Casting Aperti', 'en' => 'Other Open Castings', 'fr' => 'Autres Castings Ouverts', 'es' => 'Otros Castings Abiertos' ) ) ); ?></span>
+                <ul>
+                    <?php foreach ( $open as $id => $t ) : ?>
+                    <li><a href="<?php echo esc_url( get_permalink( $id ) ); ?>"><?php echo esc_html( wp_strip_all_tags( $t ) ); ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            </nav>
+            <?php endif; ?>
+        </aside>
+        <?php
+        return ob_get_clean();
+    }
+}
+
 if ( ! function_exists( 'toa_sl_guide_css' ) ) {
     function toa_sl_guide_css() { ?>
 <style id="toa-sl-guide-css">
@@ -105,6 +206,12 @@ if ( ! function_exists( 'toa_sl_guide_css' ) ) {
 .toa-sl-side__toc li{margin:0 0 8px}
 .toa-sl-side__toc a{color:#ddd;text-decoration:none}
 .toa-sl-side__toc a:hover{color:#C8FF00}
+.toa-sl-side__open ul{margin:0;padding:0;list-style:none}
+.toa-sl-side__open li{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid #1d1d1d;font-size:14px;line-height:1.4}
+.toa-sl-side__open li:last-child{border-bottom:0;margin:0;padding:0}
+.toa-sl-side__open a{color:#ddd;text-decoration:none}
+.toa-sl-side__open a:hover{color:#C8FF00}
+@media (max-width:1100px){.toa-sl-side__open{display:block}}
 @media (max-width:1100px){
   .toa-sl-grid{grid-template-columns:1fr;gap:32px}
   .toa-sl-side{position:static}

@@ -362,7 +362,7 @@ toa_component('header');
 <div id="toa-sl-progress" aria-hidden="true"></div>
 
 <?php require_once get_theme_file_path( 'inc/guide-layout.php' ); // 17/12/2026 layout guide ?>
-<div class="toa-sl-page<?php echo ( is_singular( 'post' ) && toa_sl_is_guide( get_queried_object_id() ) ) ? ' toa-sl-page--guide' : ''; ?>">
+<div class="toa-sl-page<?php echo ( is_singular( 'post' ) && ( toa_sl_is_guide( get_queried_object_id() ) || toa_sl_is_casting( get_queried_object_id() ) ) ) ? ' toa-sl-page--guide' : ''; ?>">
 
 <?php require_once get_theme_file_path( 'inc/free-test.php' ); // 04/12/2026 ticket #1185 ?>
 <?php while ( have_posts() ) : the_post(); ?>
@@ -439,7 +439,7 @@ toa_component('header');
 
     <!-- CONTENUTO -->
     <div class="toa-sl-content-area">
-        <?php if ( $sl_is_guide ) : ?><div class="toa-sl-grid"><div class="toa-sl-main"><?php endif; ?>
+        <?php if ( $sl_is_guide || $sl_is_casting ) : ?><div class="toa-sl-grid"><div class="toa-sl-main"><?php endif; ?>
         <div class="toa-sl-content">
             <?php
             // FIX 2026-10-01 ticket #412 — il link "Candidati" e' scritto nel testo del casting (generato dal CRM) senza lang:
@@ -506,7 +506,7 @@ toa_component('header');
                 <?php echo _ht(['it'=>'Copia link','en'=>'Copy link','fr'=>'Copier le lien','es'=>'Copiar enlace']); ?>
             </button>
         </div>
-    <?php if ( $sl_is_guide ) : ?></div><!-- .toa-sl-main --><?php echo toa_sl_side( $toa_b2b, $sl_toc, $toa_b2b_lang ); ?></div><!-- .toa-sl-grid --><?php toa_sl_guide_css(); endif; ?>
+    <?php if ( $sl_is_guide || $sl_is_casting ) : ?></div><!-- .toa-sl-main --><?php echo $sl_is_casting ? toa_sl_side_casting( get_the_ID(), $toa_content, $toa_b2b_lang ) : toa_sl_side( $toa_b2b, $sl_toc, $toa_b2b_lang ); ?></div><!-- .toa-sl-grid --><?php toa_sl_guide_css(); endif; ?>
     </div><!-- .toa-sl-content-area -->
 
     <!-- BEGIN FIX 2026-10-07 marco — link contestuali hostess/steward (SEO, 4 lingue) -->
