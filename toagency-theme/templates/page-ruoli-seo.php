@@ -7,6 +7,9 @@
  * Famiglie 'events' = mini sito TOA Events (testata e piede propri); famiglia 'main' = sito principale (header/footer del tema).
  * Modulo: components/form-eventi-inline.php (leadsrc della pagina, campi extra, tipo richiesta preimpostato).
  * Dati strutturati: Service (collegato all'Organization di Yoast) + FAQPage. Niente foto di persone reali.
+ * 17/12/2026 TEMA TOA STUDIO: famiglia 'studio' (solo indice /studio/; servizi = schede, 'link' porta a una pagina di un'altra famiglia),
+ * chiavi facoltative di famiglia 'form_services', 'schema', 'world', 'also' (servizi vicini del sito), 'portfolio'; dell'indice 'steps';
+ * del servizio 'hub' (famiglia madre: briciole e chip, es. volto AI dentro TOA Studio).
  */
 $lang = function_exists('toa_current_lang') ? toa_current_lang() : 'it';
 $lang = in_array($lang, array('it','en','fr','es'), true) ? $lang : 'it';
@@ -35,7 +38,14 @@ $rs_url = function($id) use ($lang) {
     return '';
 };
 $idx_url = $rs_url(isset($opt[$fam]['index'][$lang]) ? $opt[$fam]['index'][$lang] : 0);
-$act_url = function($c) use ($opt, $fam, $lang, $rs_url) { return $rs_url(isset($opt[$fam]['acts'][$c][$lang]) ? $opt[$fam]['acts'][$c][$lang] : 0); };
+$act_url = function($c) use ($opt, $fam, $lang, $rs_url, $F) {
+    if (!empty($F['acts'][$c]['link'])) { $lk = $F['acts'][$c]['link']; return $rs_url(isset($opt[$lk[0]]['acts'][$lk[1]][$lang]) ? $opt[$lk[0]]['acts'][$lk[1]][$lang] : 0); }
+    return $rs_url(isset($opt[$fam]['acts'][$c][$lang]) ? $opt[$fam]['acts'][$c][$lang] : 0);
+};
+// Famiglia madre del servizio (es. volto AI -> TOA Studio): briciole e chip
+$hub_fam = ($act && !empty($act['hub']) && isset($RS[$act['hub']]['index'])) ? $act['hub'] : '';
+$hub_url = $hub_fam ? $rs_url(isset($opt[$hub_fam]['index'][$lang]) ? $opt[$hub_fam]['index'][$lang] : 0) : '';
+$hub_n   = $hub_url ? $_t($RS[$hub_fam]['index']['n']) : '';
 
 // Testata (definisce anche toa_events_site_url, usata sotto per iscrizione, servizi collegati e briciole)
 $cta_lbl = array('it'=>"Richiedi preventivo",'en'=>"Get a quote",'fr'=>"Demander un devis",'es'=>"Pide presupuesto");
@@ -72,10 +82,16 @@ $t = array(
     'art_h'  => array('it'=>"Cerchi lavoro?",'en'=>"Looking for work?",'fr'=>"Vous cherchez du travail ?",'es'=>"¿Buscas trabajo?"),
     'art_p'  => array('it'=>"Crea il tuo profilo gratis: ti contattiamo quando arriva un lavoro adatto a te.",'en'=>"Create your free profile: we’ll contact you when a suitable job comes up.",'fr'=>"Créez votre profil gratuit : nous vous contactons quand un projet vous correspond.",'es'=>"Crea tu perfil gratis: te contactamos cuando haya un trabajo adecuado para ti."),
     'art_b'  => array('it'=>"Crea profilo gratis",'en'=>"Create free profile",'fr'=>"Créer mon profil gratuit",'es'=>"Crear perfil gratis"),
+    'how_h'  => array('it'=>"Come funziona",'en'=>"How it works",'fr'=>"Comment ça marche",'es'=>"Cómo funciona"),
+    'pf_h'   => array('it'=>"Progetti dimostrativi",'en'=>"Demo projects",'fr'=>"Projets de démonstration",'es'=>"Proyectos de demostración"),
+    'pf_b'   => array('it'=>"Esempio",'en'=>"Example",'fr'=>"Exemple",'es'=>"Ejemplo"),
 );
 // Tipo di richiesta nel modulo: valori gia' noti al CRM, preselezionato quello della famiglia
 $form_services = null; $form_type_label = null;
-if (!$is_events) {
+if (!empty($F['form_services'])) {
+    $form_services = $F['form_services'];
+    $form_type_label = array('it'=>'Tipo di richiesta','en'=>'Request type','fr'=>'Type de demande','es'=>'Tipo de solicitud');
+} elseif (!$is_events) {
     $form_services = array(
         'showroom-fitting' => array('it'=>'Fitting / Showroom','en'=>'Fitting / Showroom','fr'=>'Essayages / Showroom','es'=>'Fitting / Showroom'),
         'pubblicita'       => array('it'=>'Campagna con AI / Licenza volto','en'=>'AI campaign / Likeness licence','fr'=>'Campagne IA / Licence d’image','es'=>'Campaña con IA / Licencia de imagen'),
@@ -96,9 +112,9 @@ $lead_name = $act ? $act['n']['it'] : 'Indice';
 $self = get_permalink();
 $svc_ld = array('@context' => 'https://schema.org', '@type' => 'Service', '@id' => $self . '#service',
     'name' => $h1, 'description' => $_t($P['desc']), 'url' => $self,
-    'serviceType' => $fam === 'modelli' ? ($code === 'volto_ai' ? 'Model likeness licensing for AI' : 'Fitting models') : ($fam === 'sala-bar' ? 'Event catering staff' : 'Promotional staffing'),
+    'serviceType' => !empty($F['schema']) ? $F['schema'] : ($fam === 'modelli' ? ($code === 'volto_ai' ? 'Model likeness licensing for AI' : 'Fitting models') : ($fam === 'sala-bar' ? 'Event catering staff' : 'Promotional staffing')),
     'provider' => array('@id' => 'https://toagency.it/#organization'),
-    'areaServed' => ($fam === 'modelli' && $code === 'volto_ai') ? array('@type' => 'Place', 'name' => 'Worldwide') : array('@type' => 'Place', 'name' => 'Europe'));
+    'areaServed' => (!empty($F['world']) || ($fam === 'modelli' && $code === 'volto_ai')) ? array('@type' => 'Place', 'name' => 'Worldwide') : array('@type' => 'Place', 'name' => 'Europe'));
 $faq_ld = array('@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array());
 foreach ($faqs as $f) $faq_ld['mainEntity'][] = array('@type' => 'Question', 'name' => $_t($f['q']), 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $_t($f['a'])));
 
@@ -130,6 +146,10 @@ if ($is_events && !empty($F['related'])) {
         $u = $rs_url(isset($opt[$ok]['index'][$lang]) ? $opt[$ok]['index'][$lang] : 0);
         if ($u) $related[] = array('n' => $_t($of['index']['n']), 'u' => $u);
     }
+}
+// Sito principale: altri servizi vicini del sito (percorsi IT, lingua risolta dal menu globale; voce assente = pagina non pubblicata)
+if (!$is_events && !empty($F['also']) && function_exists('toa_mg_url')) {
+    foreach ($F['also'] as $al) { $u = toa_mg_url($al['p'], $lang); if ($u) $related[] = array('n' => $_t($al['n']), 'u' => $u); }
 }
 // Modelli: Talent database filtrato
 $db_url = '';
@@ -169,6 +189,11 @@ a.trs-card:hover{border-color:#08080A;transform:translateY(-2px)}
 .trs-faq details[open] summary:after{content:"\2212"}
 .trs-faq p{margin:10px 0 0;color:#3D3D39;font-size:16px;line-height:1.6}
 .trs-join{background:#C8FF00;color:#08080A}
+.trs-pf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:22px}
+.trs-pf__i{position:relative;margin:0;background:#08080A;border-radius:16px;overflow:hidden}
+.trs-pf__i img,.trs-pf__i video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.trs-pf__b{position:absolute;top:10px;left:10px;padding:5px 10px;border-radius:999px;background:#C8FF00;color:#08080A;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.trs-pf__i figcaption{padding:10px 12px;color:#FFFFFF;font-size:14px;line-height:1.4}
 .trs-join .tev-cta-band__in p,.trs-join .tev-h2{color:#08080A}
 @media(max-width:768px){.trs-ctas a{flex:1 1 100%}.trs-card{min-height:0}.trs-card__n{font-size:21px}.trs-pill{font-size:14px;padding:9px 14px}}
 </style>
@@ -178,7 +203,7 @@ a.trs-card:hover{border-color:#08080A;transform:translateY(-2px)}
       <?php if ($is_events): $hub_u = function_exists('toa_events_site_url') ? toa_events_site_url('hub', $lang) : ''; ?>
       <p class="trs-crumb"><?php if ($hub_u): ?><a href="<?php echo esc_url($hub_u); ?>">TOA Events</a> / <?php endif; ?><?php if ($act && $idx_url): ?><a href="<?php echo esc_url($idx_url); ?>"><?php echo esc_html($_t($F['index']['n'])); ?></a><?php elseif (!$act): echo esc_html($_t($F['index']['n'])); endif; ?></p>
       <?php else: ?>
-      <p class="trs-crumb">TOAgency / <?php echo esc_html($_t($P['n'])); ?></p>
+      <p class="trs-crumb"><?php if ($hub_url): ?><a href="<?php echo esc_url($hub_url); ?>"><?php echo esc_html($hub_n); ?></a><?php else: ?>TOAgency<?php endif; ?> / <?php echo esc_html($_t($P['n'])); ?></p>
       <?php endif; ?>
       <h1 class="tev-h1 tev-h1--xl"><?php echo esc_html($h1); ?></h1>
       <p class="tev-lead tev-lead--hero"><?php echo esc_html($intro); ?></p>
@@ -205,8 +230,32 @@ a.trs-card:hover{border-color:#08080A;transform:translateY(-2px)}
         </<?php echo $u ? 'a' : 'div'; ?>>
         <?php endforeach; ?>
       </div>
+      <?php if (!empty($P['steps'])): ?>
+      <h2 class="tev-h2" style="margin-top:40px"><?php echo esc_html($_t($t['how_h'])); ?></h2>
+      <div class="trs-pills">
+        <?php foreach ($P['steps'] as $si => $st): ?><span class="trs-pill"><?php echo (int) ($si + 1); ?> &middot; <?php echo esc_html($_t($st)); ?></span><?php endforeach; ?>
+      </div>
+      <?php endif; ?>
     </div>
   </section>
+  <?php if (!empty($F['portfolio'])): /* immagini e video dimostrativi: sempre con l'etichetta «Esempio» */ ?>
+  <section class="tev-sec tev-sec--grey">
+    <div class="tev-wrap">
+      <h2 class="tev-h2"><?php echo esc_html($_t($t['pf_h'])); ?></h2>
+      <p class="trs-p"><?php echo esc_html($_t($t['ex_p'])); ?></p>
+      <div class="trs-pf">
+        <?php foreach ($F['portfolio'] as $pf): ?>
+        <figure class="trs-pf__i">
+          <?php if (isset($pf['type']) && $pf['type'] === 'video'): ?><video src="<?php echo esc_url($pf['src']); ?>" muted loop playsinline autoplay preload="metadata"></video>
+          <?php else: ?><img src="<?php echo esc_url($pf['src']); ?>" alt="<?php echo esc_attr($_t($pf['c'])); ?>" loading="lazy"><?php endif; ?>
+          <span class="trs-pf__b"><?php echo esc_html($_t($t['pf_b'])); ?></span>
+          <figcaption><?php echo esc_html($_t($pf['c'])); ?></figcaption>
+        </figure>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+  <?php endif; ?>
   <?php else: /* pagina servizio: gli altri servizi della famiglia */ ?>
   <section class="tev-sec tev-sec--tight">
     <div class="tev-wrap">
@@ -216,6 +265,7 @@ a.trs-card:hover{border-color:#08080A;transform:translateY(-2px)}
         <a class="tev-chip tev-chip--a" href="<?php echo esc_url($u); ?>"><?php echo esc_html($_t($a['n'])); ?></a>
         <?php endforeach; ?>
         <?php if ($idx_url): ?><a class="tev-chip tev-chip--a" style="border-color:#08080A" href="<?php echo esc_url($idx_url); ?>"><?php echo esc_html($_t($t['all'])); ?> &rarr;</a><?php endif; ?>
+        <?php if ($hub_url): ?><a class="tev-chip tev-chip--a" style="border-color:#08080A" href="<?php echo esc_url($hub_url); ?>"><?php echo esc_html($hub_n); ?> &rarr;</a><?php endif; ?>
       </div>
     </div>
   </section>

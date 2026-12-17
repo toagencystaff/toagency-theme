@@ -525,6 +525,8 @@ toa_component('header');
     $toa_b2b_map = array(
         // [regex, famiglia, codice ('' = indice), nome del servizio per lingua]
         array( '/fitting|campionario|showroom|mannequin|cabine/', 'modelli', 'fitting', array( 'it' => 'Modelli per fitting', 'en' => 'Fitting models', 'fr' => 'Mannequins cabine', 'es' => 'Modelos de fitting' ) ),
+        // 17/12/2026 TEMA TOA STUDIO: foto/video prodotto e immagini con l'AI -> /studio/
+        array( '/foto prodotto|foto e-?commerce|still life|packshot|product photo|shooting prodotto|video prodotto|immagini ai|immagini con l.ai|foto con l.ai|ai photo|ai video|photo ia|video ia|fotos con ia/', 'studio', '', array( 'it' => 'TOA Studio: foto e video con AI', 'en' => 'TOA Studio: AI photo & video', 'fr' => 'TOA Studio : photo et vidéo avec l’IA', 'es' => 'TOA Studio: foto y vídeo con IA' ) ),
         array( '/intelligenza artificiale|artificial intelligence|digital[ -]twin|gemello digitale|avatar|pubblicita ai|campagna ai|campagna ia|integrazione ai|con l.ai\b|ai[ -]generat|ai campaign|ai model/', 'modelli', 'volto_ai', array( 'it' => 'Volto per AI e digital twin', 'en' => 'AI likeness and digital twins', 'fr' => 'Visage pour l’IA', 'es' => 'Rostro para IA' ) ),
         array( '/volantin|flyer|tractage/', 'promoter', 'volantinaggio', array( 'it' => 'Volantinaggio', 'en' => 'Flyering', 'fr' => 'Tractage', 'es' => 'Reparto de flyers' ) ),
         array( '/supermercat|\bgdo\b|ipermercat|in-store|grande distribuzione/', 'promoter', 'promoter_gdo', array( 'it' => 'Promoter GDO e supermercati', 'en' => 'In-store promoters', 'fr' => 'Animation commerciale en GMS', 'es' => 'Promotores en supermercados' ) ),
