@@ -15,6 +15,7 @@ $tdir = get_template_directory();
 wp_enqueue_style('toa-events-site', get_template_directory_uri() . '/assets/css/events-site.css', array(), (string) @filemtime($tdir . '/assets/css/events-site.css'));
 
 $RS   = include $tdir . '/components/ruoli-seo-data.php';
+$REQ  = isset($RS['_req']) ? $RS['_req'] : array(); unset($RS['_req']); // etichette certificati, non una famiglia
 $fam  = (string) get_post_meta(get_the_ID(), 'toa_rs_fam', true);
 if (!isset($RS[$fam])) $fam = 'promoter';
 $F    = $RS[$fam];
@@ -61,6 +62,8 @@ $t = array(
     'rel_h'  => array('it'=>"Anche",'en'=>"Also",'fr'=>"Aussi",'es'=>"También"),
     'db_h'   => array('it'=>"Sfoglia i profili",'en'=>"Browse profiles",'fr'=>"Parcourir les profils",'es'=>"Ver perfiles"),
     'db_b'   => array('it'=>"Talent Database",'en'=>"Talent Database",'fr'=>"Talent Database",'es'=>"Talent Database"),
+    'req_h'  => array('it'=>"Certificati e requisiti",'en'=>"Certificates and requirements",'fr'=>"Certificats et prérequis",'es'=>"Certificados y requisitos"),
+    'req_p'  => array('it'=>"Indica nel modulo cosa serve: proponiamo solo chi l'ha dichiarato e, se richiesto, chiediamo l'attestato prima della conferma.",'en'=>"Tell us in the form what you need: we only put forward people who have declared it and, if required, we ask for the certificate before confirming.",'fr'=>"Indiquez dans le formulaire ce qu’il vous faut : nous ne proposons que des personnes qui l’ont déclaré et, si besoin, nous demandons l’attestation avant de confirmer.",'es'=>"Indica en el formulario lo que necesitas: solo proponemos a quien lo ha declarado y, si hace falta, pedimos el certificado antes de confirmar."),
     'faq_h'  => array('it'=>"Domande frequenti",'en'=>"FAQ",'fr'=>"Questions fréquentes",'es'=>"Preguntas frecuentes"),
     'art_h'  => array('it'=>"Cerchi lavoro?",'en'=>"Looking for work?",'fr'=>"Vous cherchez du travail ?",'es'=>"¿Buscas trabajo?"),
     'art_p'  => array('it'=>"Crea il tuo profilo gratis: ti contattiamo quando arriva un lavoro adatto a te.",'en'=>"Create your free profile: we’ll contact you when a suitable job comes up.",'fr'=>"Créez votre profil gratuit : nous vous contactons quand un projet vous correspond.",'es'=>"Crea tu perfil gratis: te contactamos cuando haya un trabajo adecuado para ti."),
@@ -232,6 +235,18 @@ a.trs-card:hover{border-color:#08080A;transform:translateY(-2px)}
         <?php foreach ($P['places'] as $pl): ?><span class="trs-pill trs-pill--l"><?php echo esc_html($_t($pl)); ?></span><?php endforeach; ?>
       </div>
       <p class="trs-p"><?php echo esc_html($_t($P['places_p'])); ?></p>
+    </div>
+  </section>
+  <?php endif; ?>
+
+  <?php if (!empty($F['req']) && $REQ): ?>
+  <section class="tev-sec tev-sec--tight">
+    <div class="tev-wrap">
+      <h2 class="tev-h2"><?php echo esc_html($_t($t['req_h'])); ?></h2>
+      <div class="trs-pills">
+        <?php foreach ($F['req'] as $rq): if (empty($REQ[$rq])) continue; ?><span class="trs-pill"><?php echo esc_html($_t($REQ[$rq])); ?></span><?php endforeach; ?>
+      </div>
+      <p class="trs-p"><?php echo esc_html($_t($t['req_p'])); ?></p>
     </div>
   </section>
   <?php endif; ?>

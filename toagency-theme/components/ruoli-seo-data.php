@@ -13,12 +13,25 @@
 $L = function($it, $en, $fr, $es) { return array('it' => $it, 'en' => $en, 'fr' => $fr, 'es' => $es); };
 $Q = function($q, $a) { return array('q' => $q, 'a' => $a); };
 
+/* Certificati e requisiti che il CRM registra sulla scheda talent (crm_talent talent_con_requisito, 17/12/2026:
+   HACCP 138, primo soccorso 146, antincendio 43, sicurezza sul lavoro 243, patente B 1.377). Dichiarati dal talent:
+   sul sito nessun numero, solo «proponiamo chi l'ha dichiarato e, se serve, chiediamo l'attestato prima della conferma». */
+$REQ = array(
+  'haccp'          => $L("HACCP", "Food Hygiene (HACCP)", "Hygiène Alimentaire (HACCP)", "Manipulador de Alimentos"),
+  'primo_soccorso' => $L("Primo Soccorso", "First Aid", "Premiers Secours", "Primeros Auxilios"),
+  'antincendio'    => $L("Antincendio", "Fire Safety", "Sécurité Incendie", "Prevención de Incendios"),
+  'sicurezza'      => $L("Sicurezza sul Lavoro", "Health & Safety", "Sécurité au Travail", "Prevención de Riesgos Laborales"),
+  'patente'        => $L("Patente B", "Driving Licence", "Permis B", "Carné de Conducir"),
+  'automunito'     => $L("Auto Propria", "Own Car", "Véhiculé", "Coche Propio"),
+);
+
 /* =========================================================== PROMOTER */
 $promoter = array(
   'site'    => 'events',
   'lead'    => 'Pagina TOA Events Promoter',
   'service' => 'attivita-promozionale',
   'reg'     => 'lavora',
+  'req'     => array('haccp','primo_soccorso','sicurezza','antincendio','patente','automunito'),
   'cities'  => array('milano','parigi','torino','madrid','roma','barcellona','napoli','lione','bologna','valencia','firenze','londra'),
   'related' => array('staff','fiere','performer'),
   'index' => array(
@@ -208,6 +221,7 @@ $salabar = array(
   'lead'    => 'Pagina TOA Events Sala bar',
   'service' => 'catering-gala',
   'reg'     => 'lavora',
+  'req'     => array('haccp','primo_soccorso','antincendio','sicurezza','patente','automunito'),
   'cities'  => array('milano','parigi','roma','madrid','torino','barcellona','napoli','costa-azzurra','firenze','montecarlo','venezia','londra'),
   'related' => array('bar-spettacolo','staff','performer'),
   'index' => array(
@@ -422,4 +436,4 @@ $modelli = array(
                 "Todo uso del rostro y el cuerpo de un modelo requiere su consentimiento escrito, con finalidad, duración, países y retribución definidos."),
 );
 
-return array('promoter' => $promoter, 'sala-bar' => $salabar, 'modelli' => $modelli);
+return array('promoter' => $promoter, 'sala-bar' => $salabar, 'modelli' => $modelli, '_req' => $REQ);
