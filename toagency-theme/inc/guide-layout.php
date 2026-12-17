@@ -151,8 +151,8 @@ if ( ! function_exists( 'toa_sl_side_casting' ) ) {
         $tutti = function_exists( 'toa_mg_url' ) ? toa_mg_url( '/casting/' ) : '';
         $open  = toa_sl_casting_open( $post_id, 5 );
         ob_start(); ?>
-        <aside class="toa-sl-side" aria-label="Casting">
-            <div class="toa-sl-side__box">
+        <aside class="toa-sl-side toa-sl-side--cast" aria-label="Casting">
+            <div class="toa-sl-side__box<?php echo ( $closed || $url === '' ) ? '' : ' toa-sl-side__box--open'; ?>">
                 <span class="toa-sl-side__eye"><?php echo esc_html( $closed
                     ? $T( array( 'it' => 'Casting Chiuso', 'en' => 'Casting Closed', 'fr' => 'Casting Clos', 'es' => 'Casting Cerrado' ) )
                     : $T( array( 'it' => 'Casting Aperto', 'en' => 'Casting Open', 'fr' => 'Casting Ouvert', 'es' => 'Casting Abierto' ) ) ); ?></span>
@@ -161,18 +161,22 @@ if ( ! function_exists( 'toa_sl_side_casting' ) ) {
                 <?php else : ?>
                 <a class="toa-sl-side__cta" href="<?php echo esc_url( $url ); ?>" data-toa-track="casting_candidati"><?php echo esc_html( $label ); ?></a>
                 <?php endif; ?>
-                <?php if ( $tutti ) : ?>
+                <?php if ( $tutti && ( $closed || $url === '' ) ) : ?>
                 <a class="toa-sl-side__more" href="<?php echo esc_url( $tutti ); ?>"><?php echo esc_html( $T( array( 'it' => 'Tutti i Casting', 'en' => 'All Castings', 'fr' => 'Tous Les Castings', 'es' => 'Todos Los Castings' ) ) ); ?> &rarr;</a>
                 <?php endif; ?>
             </div>
-            <?php if ( $open ) : ?>
+            <?php if ( ! $closed && $url !== '' ) : ?>
+            <a class="toa-sl-sticky" href="<?php echo esc_url( $url ); ?>" data-toa-track="casting_candidati_mobile"><?php echo esc_html( $label ); ?></a>
+            <?php endif; ?>
+            <?php if ( $open || $tutti ) : ?>
             <nav class="toa-sl-side__toc toa-sl-side__open" aria-label="<?php echo esc_attr( $T( array( 'it' => 'Altri casting aperti', 'en' => 'Other open castings', 'fr' => 'Autres castings ouverts', 'es' => 'Otros castings abiertos' ) ) ); ?>">
                 <span class="toa-sl-side__toch"><?php echo esc_html( $T( array( 'it' => 'Altri Casting Aperti', 'en' => 'Other Open Castings', 'fr' => 'Autres Castings Ouverts', 'es' => 'Otros Castings Abiertos' ) ) ); ?></span>
-                <ul>
+                <?php if ( $open ) : ?><ul>
                     <?php foreach ( $open as $id => $t ) : ?>
                     <li><a href="<?php echo esc_url( get_permalink( $id ) ); ?>"><?php echo esc_html( wp_strip_all_tags( $t ) ); ?></a></li>
                     <?php endforeach; ?>
-                </ul>
+                </ul><?php endif; ?>
+                <?php if ( $tutti ) : ?><a class="toa-sl-side__all" href="<?php echo esc_url( $tutti ); ?>"><?php echo esc_html( $T( array( 'it' => 'Tutti i Casting', 'en' => 'All Castings', 'fr' => 'Tous Les Castings', 'es' => 'Todos Los Castings' ) ) ); ?> &rarr;</a><?php endif; ?>
             </nav>
             <?php endif; ?>
         </aside>
@@ -211,11 +215,17 @@ if ( ! function_exists( 'toa_sl_guide_css' ) ) {
 .toa-sl-side__open li:last-child{border-bottom:0;margin:0;padding:0}
 .toa-sl-side__open a{color:#ddd;text-decoration:none}
 .toa-sl-side__open a:hover{color:#C8FF00}
-@media (max-width:1100px){.toa-sl-side__open{display:block}}
+.toa-sl-sticky{display:none}
+.toa-sl-side__all{display:block;margin-top:14px;color:#C8FF00 !important;font-weight:700;font-size:14px;text-decoration:none !important}
 @media (max-width:1100px){
   .toa-sl-grid{grid-template-columns:1fr;gap:32px}
   .toa-sl-side{position:static}
   .toa-sl-side__toc{display:none}
+  .toa-sl-side__toc.toa-sl-side__open{display:block}
+  .toa-sl-side--cast .toa-sl-side__box--open{display:none} /* su mobile il pulsante Candidati e' gia' nel testo */
+  .toa-sl-side__open li{font-size:15px}
+  .toa-sl-sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:900;background:#C8FF00;color:#08080A !important;text-align:center;font-weight:900;font-size:17px;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));text-decoration:none !important;box-shadow:0 -4px 18px rgba(0,0,0,.5)}
+  .toa-sl-side--cast{margin-bottom:64px}
   .toa-sl-page--guide .toa-sl-title{font-size:38px}
 }
 @media (max-width:600px){
