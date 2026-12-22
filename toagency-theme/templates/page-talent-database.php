@@ -461,6 +461,8 @@ $hub_sections = array(
                         <option value="hostess"><?php echo esc_html($_t(array('it'=>'Hostess e steward','en'=>'Hostess & Steward','fr'=>'Hôtesses & Stewards','es'=>'Azafatas & Steward'))); ?></option>
                         <option value="kids"><?php echo esc_html($_t(array('it'=>'Bambini / ragazzi','en'=>'Kids & Young','fr'=>'Enfants & Jeunes','es'=>'Niños & Jóvenes'))); ?></option>
                         <option value="creator"><?php echo esc_html($_t(array('it'=>'Creator e influencer','en'=>'Creator & Influencer','fr'=>'Créateurs & Influenceurs','es'=>'Creadores & Influencers'))); ?></option>
+                        <?php /* #1036: ballerini e performer (l'API accetta gia' ruolo=dancer) */ ?>
+                        <option value="dancer"><?php echo esc_html($_t(array('it'=>'Ballerini e performer','en'=>'Dancers & Performers','fr'=>'Danseurs & Performeurs','es'=>'Bailarines & Performers'))); ?></option>
                     </select>
                 </div>
                 <?php

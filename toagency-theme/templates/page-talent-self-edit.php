@@ -980,6 +980,8 @@ $token_get = $_GET['t']    ?? '';
 
             <!-- FEATURE 2026-09-23 marco (CRM - RUOLI MULTI-SCHEDA, Fase 3) — una sezione per ogni ruolo del talent (attore, comparsa, modello): la disegna assets/talent-profilo-ruolo.js leggendo il catalogo dal CRM; si salva col pulsante Salva della pagina -->
             <div id="tse-profili-ruolo" data-api="/crm_toagency/actions/talent-profilo-ruolo.php"></div>
+            <?php /* #1067: la persona dichiara o ritira la bassa statura (con consenso) nella sua pagina del CRM */ ?>
+            <p id="tse-fs-consenso" style="display:none; margin:8px 0 0; font-size:13px;"><a href="<?= esc_url('/crm_toagency/iscrizione-figure-speciali.php?uuid=' . rawurlencode((string)$uuid_get) . '&t=' . rawurlencode((string)$token_get) . '&lang=' . (function_exists('toa_current_lang') ? toa_current_lang() : 'it')) ?>" style="color:#c8ff00; text-decoration:underline;"><?= esc_html($_t(['it'=>'Bassa statura e consenso','en'=>'Short stature and consent','fr'=>'Petite taille et consentement','es'=>'Talla baja y consentimiento'])) ?></a></p>
 
             <!-- FIX 2026-08-08 marco — sezione Indirizzo: prima il Paese (come in registrazione), poi comune/città in base al paese scelto -->
             <div class="tse-section">

@@ -1344,6 +1344,8 @@
         // #1036: video di danza solo a chi balla o fa spettacolo
         var sd = $('tse-videodan-section'), gd = $('f-ruoli');
         if (sd) sd.style.display = (gd && gd.querySelector('input[value="dancer"]:checked, input[value="spettacolo"]:checked')) ? 'block' : 'none';
+        var fc = $('tse-fs-consenso'); // #1067
+        if (fc) fc.style.display = (gd && gd.querySelector('input[value="spettacolo"]:checked')) ? 'block' : 'none';
         var s = $('tse-videodet-section'); if (!s) return;
         var g = $('f-ruoli'); var cb = g ? g.querySelector('input[value="model"]') : null;
         s.style.display = (cb && cb.checked) ? 'block' : 'none';

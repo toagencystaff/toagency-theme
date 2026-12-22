@@ -2308,7 +2308,8 @@ function tdCodeDisplay(id){id=parseInt(id,10)||0;if(id<=0)return '';if(id<900000
         model:   'modella modello modelli modelle indossatrice indossatore fotomodella fotomodello sfilata sfilate passerella catalogo cataloghi shooting model models mannequin mannequins modelo modelos maniqui',
         hostess: 'hostess steward stewards promoter promoters promotrice accoglienza fiera fiere stand congressuale congressuali congresso congressi hotesse hotesses azafata azafatas',
         kids:    'bambino bambina bambini bambine ragazzo ragazza ragazzi ragazze kid kids child children enfant enfants nino nina ninos baby teen teenager minorenne minorenni',
-        creator: 'influencer influencers creator creators creatrice ugc tiktoker tiktokers instagrammer youtuber blogger createur createurs creador creadora'
+        creator: 'influencer influencers creator creators creatrice ugc tiktoker tiktokers instagrammer youtuber blogger createur createurs creador creadora',
+        dancer:  'ballerino ballerina ballerini ballerine danzatore danzatrice danza dancer dancers performer performers gogo danseur danseuse danseurs danseuses danse bailarin bailarina bailarines bailarinas baile'   // #1036
     };
     var SS_ROLE_SET = {};
     Object.keys(SS_ROLE_KW).forEach(function (r) {
@@ -2335,7 +2336,8 @@ function tdCodeDisplay(id){id=parseInt(id,10)||0;if(id<=0)return '';if(id<900000
         bambino: 'M', bambini: 'M', bambina: 'F', bambine: 'F',
         ragazzo: 'M', ragazzi: 'M', ragazza: 'F', ragazze: 'F',
         nino: 'M', ninos: 'M', nina: 'F',
-        creatrice: 'F', creador: 'M', creadora: 'F'
+        creatrice: 'F', creador: 'M', creadora: 'F',
+        ballerino: 'M', ballerina: 'F', ballerine: 'F', danzatore: 'M', danzatrice: 'F', danseuse: 'F', danseuses: 'F', bailarina: 'F', bailarinas: 'F'
     };
     // età/altezza: pattern multi-parola ("tra 20 e 30") che il loop a token singolo non gestisce,
     // quindi si estraggono con regex sulla frase intera PRIMA della tokenizzazione.

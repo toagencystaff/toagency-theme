@@ -1898,6 +1898,7 @@
             consenso_ai: (_s1cb('consenso_ai') && !isMinore()) ? '1' : '', // #739: facoltativo, mai per minorenni (il CRM comunque lo ignora)
             prefill_t: _prefillT()
         };
+        if (window.TOAFigSpec) window.TOAFigSpec.utm(body); // #1067: fonte dell'annuncio
         if (window.ToaContatti) { var _cf = ToaContatti.conferme(); for (var _k in _cf) body[_k] = _cf[_k]; } // #665: email_conferma, telefono_conferma
         return fetch(STEP1_ENDPOINT, {
             method:'POST', headers:{'Content-Type':'application/json'},
@@ -2208,6 +2209,7 @@
                 talentUuidAfterRegister = res.uuid;
                 talentTokenAfterRegister = res.token_profilo;
                 regCrewEsito = res.crew || ''; // FIX 2026-10-14 marco (ticket #622): scheda crew collegata creata|aggiornata|invariata|saltata
+                if (window.TOAFigSpec) window.TOAFigSpec.invia(res.uuid, res.token_profilo); // #1067: artista di spettacolo
                 var isMinore = (res.is_minore === true);
                 // Avvia upload sequenziale dei file caricati.
                 // NB: return → la .finally() attende il completamento upload
