@@ -54,6 +54,7 @@ $TALENT_RUOLI_IMMAGINE = array(
     array('code'=>'ugc_creator','min_age'=>14, 'label'=>array('it'=>'UGC Creator','en'=>'UGC Creator','fr'=>'Créateur UGC','es'=>'Creador UGC')),
     array('code'=>'influencer', 'min_age'=>14, 'label'=>array('it'=>'Influencer/Creator','en'=>'Influencer/Creator','fr'=>'Influenceur/Créateur','es'=>'Influencer/Creador')),
     array('code'=>'comparsa',   'min_age'=>14, 'label'=>array('it'=>'Comparsa','en'=>'Extra','fr'=>'Figurant','es'=>'Extra')),
+    array('code'=>'dancer',     'min_age'=>14, 'label'=>array('it'=>'Ballerino/a / Performer','en'=>'Dancer / Performer','fr'=>'Danseur·se / Performeur·se','es'=>'Bailarín/a / Performer')), // #1036
     // FIX 2026-06-29 marco — rimossa opzione "Altro" dai ruoli (ruoli solo lista canonica, eccetto sesso)
 );
 

@@ -14,7 +14,7 @@
     var API_MEDIA_LS = cfg.apiMediaList;
     var API_MEDIA_UP = cfg.apiMediaUp;
     var API_VIDEO = cfg.apiVideo || '/crm_toagency/actions/talent-self-edit-video.php';
-    var talentNome = '', talentCognome = '', videoFile = null, videoFileDet = null; // FIX 2026-10-02 marco #451: +videoFileDet (box Video dettagli)
+    var talentNome = '', talentCognome = '', videoFile = null, videoFileDet = null, videoFileDan = null; // FIX 2026-10-02 marco #451: +videoFileDet (box Video dettagli)
     var API_STATO    = cfg.apiStato;
     var UUID  = cfg.uuid  || '';
     var TOKEN = cfg.token || '';
@@ -1334,13 +1334,16 @@
     }
     // FIX 2026-10-02 marco #451: due box video con lo stesso codice. key vuota = video di presentazione (ids tse-video-*);
     // key 'det' = «Video dettagli» (ids tse-videodet-*, album_tipo video_dettaglio, solo ruolo model).
-    function tseVidEl(key, name) { return $((key === 'det' ? 'tse-videodet-' : 'tse-video-') + name); }
+    function tseVidEl(key, name) { return $((key === 'det' ? 'tse-videodet-' : key === 'dan' ? 'tse-videodan-' : 'tse-video-') + name); }
     function tseVideoShowHeavy(key) {
         var h = tseVidEl(key, 'heavy'); if (h) h.style.display = 'block';
         var wa = tseVidEl(key, 'wa'); if (wa) wa.href = tseWaVideoLink();
     }
     // Il box «Video dettagli» si vede solo se tra i ruoli c'e' «model» (stessa regola dell'album Dettagli).
     function _tseVideoDetRefresh() {
+        // #1036: video di danza solo a chi balla o fa spettacolo
+        var sd = $('tse-videodan-section'), gd = $('f-ruoli');
+        if (sd) sd.style.display = (gd && gd.querySelector('input[value="dancer"]:checked, input[value="spettacolo"]:checked')) ? 'block' : 'none';
         var s = $('tse-videodet-section'); if (!s) return;
         var g = $('f-ruoli'); var cb = g ? g.querySelector('input[value="model"]') : null;
         s.style.display = (cb && cb.checked) ? 'block' : 'none';
@@ -1504,7 +1507,7 @@
     }
     window.talentVideoChosen = function (input, key) {
         var f = (input.files && input.files[0]) ? input.files[0] : null;
-        if (key === 'det') videoFileDet = f; else videoFile = f;
+        if (key === 'det') videoFileDet = f; else if (key === 'dan') videoFileDan = f; else videoFile = f;
         var fn = tseVidEl(key, 'fname'); if (fn) fn.textContent = f ? f.name : '—';
         var st = tseVidEl(key, 'status'); if (st) { st.textContent = ''; st.className = 'tse-upload-status'; }
         var h = tseVidEl(key, 'heavy');
@@ -1513,7 +1516,7 @@
     };
     window.talentVideoGo = function (key) {
         var det = (key === 'det');
-        var file = det ? videoFileDet : videoFile;
+        var file = det ? videoFileDet : (key === 'dan' ? videoFileDan : videoFile);
         var st = tseVidEl(key, 'status'), legal = tseVidEl(key, 'legal');
         if (!file) { st.textContent = tseVideoT('chooseFirst', 'Scegli prima un video'); st.className = 'tse-upload-status err'; return; }
         if (!legal || !legal.checked) { st.textContent = tseVideoT('consent', 'Spunta il consenso per caricare'); st.className = 'tse-upload-status err'; return; }
@@ -1531,6 +1534,7 @@
             fd.append('uuid', UUID); fd.append('t', TOKEN); fd.append('video', vf);
             fd.append('dichiarazione_legale', '1'); fd.append('context', 'self_edit');
             if (det) fd.append('album_tipo', 'video_dettaglio'); // FIX 2026-10-02 marco #451
+            if (key === 'dan') fd.append('album_tipo', 'video_danza'); // #1036
             return fetch(API_VIDEO, { method: 'POST', body: fd, credentials: 'same-origin' })
                 .then(function (r) { var http = r.status; return r.json().catch(function () { return { ok: false, error: (http === 413 ? 'too_big' : 'network') }; }); });
         })
@@ -1539,7 +1543,7 @@
                     var mb = (String(res.message || '').match(/\(([\d.,]+) MB\)/) || [])[1];
                     st.textContent = '✓ ' + tseVideoT('okBase', 'Video caricato') + (mb ? ' (' + mb + ' MB).' : '.') + (res.pending_review ? tseVideoT('okPending', ' In attesa di approvazione dello staff.') : '');
                     st.className = 'tse-upload-status ok';
-                    if (det) videoFileDet = null; else videoFile = null;
+                    if (det) videoFileDet = null; else if (key === 'dan') videoFileDan = null; else videoFile = null;
                     var fn = tseVidEl(key, 'fname'); if (fn) fn.textContent = '—';
                     var vi = tseVidEl(key, 'input'); if (vi) vi.value = '';
                     var h = tseVidEl(key, 'heavy'); if (h) h.style.display = 'none';

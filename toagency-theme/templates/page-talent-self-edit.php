@@ -252,6 +252,15 @@ foreach ($TALENT_ALBUM as $__al) {
         'hint'   => isset($__al['hint'])   ? $_t($__al['hint'])   : '',
     );
 }
+// #285 + #1036: album che il CRM accetta gia' (lib/album_catalogo.php); si vedono solo per il ruolo o se hanno foto (toa-ruoli.js)
+$SE_ALBUM_DEFS[] = array('code'=>'foto_creator','roles'=>'influencer,ugc_creator',
+    'label'=>$_t(['it'=>'Foto dei contenuti','en'=>'Content photos','fr'=>'Photos de contenus','es'=>'Fotos de contenido']),
+    'quante'=>$_t(['it'=>'Fino a 9 foto.','en'=>'Up to 9 photos.','fr'=>'9 photos au maximum.','es'=>'Hasta 9 fotos.']),
+    'hint'=>$_t(['it'=>'Scatti fatti per i tuoi contenuti: prodotti, outfit, ambienti. Fanno vedere ai brand il tuo stile.','en'=>'Shots from your content: products, outfits, places. They show brands your style.','fr'=>'Des clichés issus de tes contenus : produits, tenues, lieux. Les marques y découvrent ton style.','es'=>'Imágenes de tus contenidos: productos, looks, espacios. Así las marcas ven tu estilo.']));
+$SE_ALBUM_DEFS[] = array('code'=>'danza','roles'=>'dancer,spettacolo',
+    'label'=>$_t(['it'=>'Danza e performance','en'=>'Dance & performance','fr'=>'Danse et performance','es'=>'Danza y espectáculos']),
+    'quante'=>'',
+    'hint'=>$_t(['it'=>'Foto mentre balli o ti esibisci. Va bene il telefono, purché nitide e luminose.','en'=>'Photos of you dancing or performing. A phone is fine, as long as they are bright and sharp.','fr'=>'Des photos de toi en train de danser ou de te produire. Le téléphone suffit, si c\'est net et lumineux.','es'=>'Fotos tuyas bailando o actuando. Vale el móvil, siempre que se vean nítidas y con luz.']));
 $T2 = [
     'btn_foto'     => ['it'=>'📸 Le mie foto','en'=>'📸 My photos','fr'=>'📸 Mes photos','es'=>'📸 Mis fotos'],
     'foto_sub'     => ['it'=>'Ogni album ha uno scopo: apri l\'album giusto, leggi a cosa serve e poi carica. Gli album utili per il tuo profilo hanno il pallino verde. Ogni foto viene verificata dallo staff prima di essere pubblicata.','en'=>'Each album has a purpose: open the right album, read what it is for, then upload. Albums useful for your profile have a green dot. Every photo is checked by our staff before it goes live.','fr'=>'Chaque album a un but : ouvre le bon album, lis à quoi il sert, puis charge. Les albums utiles pour ton profil ont un point vert. Chaque photo est vérifiée par l\'équipe avant publication.','es'=>'Cada álbum tiene un fin: abre el álbum correcto, lee para qué sirve y luego sube. Los álbumes útiles para tu perfil tienen un punto verde. Cada foto la revisa el equipo antes de publicarla.'],
@@ -342,6 +351,9 @@ $RUOLI_OPTS = [
     'bambino'     => ['it'=>'Bambino/a','en'=>'Child','fr'=>'Enfant','es'=>'Niño/a'],
     'influencer'  => ['it'=>'Influencer/Creator','en'=>'Influencer/Creator','fr'=>'Influenceur/Créateur','es'=>'Influencer/Creador'],
     'ugc_creator' => ['it'=>'UGC Creator','en'=>'UGC Creator','fr'=>'Créateur UGC','es'=>'Creador UGC'],
+    // #1036/#1067: senza queste due voci il salvataggio della scheda cancellava il ruolo
+    'dancer'      => ['it'=>'Ballerino/a / Performer','en'=>'Dancer / Performer','fr'=>'Danseur·se / Performeur·se','es'=>'Bailarín/a / Performer'],
+    'spettacolo'  => ['it'=>'Artista di spettacolo','en'=>'Performer / entertainer','fr'=>'Artiste de spectacle','es'=>'Artista de espectáculo'],
 ];
 $LINGUE_OPTS = [
     'italiano'   => ['it'=>'Italiano','en'=>'Italian','fr'=>'Italien','es'=>'Italiano'],
@@ -1137,6 +1149,28 @@ $token_get = $_GET['t']    ?? '';
             </div>
         </div>
 
+        <!-- #1036: video di danza (album video_danza), solo ballerini/e e artisti -->
+        <div id="tse-videodan-section" class="tse-section" style="margin-top:20px; display:none;">
+            <div class="tse-section-title">💃 <?= esc_html($_t(['it'=>'Video di danza','en'=>'Dance videos','fr'=>'Vidéos de danse','es'=>'Vídeos de baile'])) ?></div>
+            <p style="font-size:12px; color:#9ca3af; margin:0 0 12px; line-height:1.45;"><?= esc_html($_t(['it'=>'Mentre balli o ti esibisci: bastano 30 secondi col telefono. Fino a 4 video, max 30 MB l\'uno.','en'=>'You dancing or performing: 30 seconds on your phone is enough. Up to 4 videos, 30 MB each.','fr'=>'Toi en train de danser ou de te produire : 30 secondes au téléphone suffisent. 4 vidéos au maximum, 30 Mo chacune.','es'=>'Tú bailando o actuando: con 30 segundos de móvil basta. Hasta 4 vídeos de 30 MB cada uno.'])) ?></p>
+            <div class="tse-upload-box">
+                <label class="tse-legal-checkbox">
+                    <input type="checkbox" id="tse-videodan-legal">
+                    <span><?= esc_html($_t(['it'=>'Ho i diritti e autorizzo la pubblicazione.','en'=>'I own the rights and allow publication.','fr'=>'Je détiens les droits et autorise la publication.','es'=>'Tengo los derechos y autorizo la publicación.'])) ?></span>
+                </label>
+                <div class="tse-upload-row" style="margin-top:10px;">
+                    <input type="file" id="tse-videodan-input" accept="video/mp4,video/quicktime,video/webm" style="display:none;" onchange="talentVideoChosen(this,'dan')">
+                    <button type="button" class="tse-upload-btn-file" onclick="document.getElementById('tse-videodan-input').click()">💃 <?= esc_html($_t(['it'=>'Scegli video','en'=>'Choose video','fr'=>'Choisir la vidéo','es'=>'Elegir vídeo'])) ?></button>
+                    <span id="tse-videodan-fname" class="tse-upload-fname">—</span>
+                    <button type="button" id="tse-videodan-go" class="tse-upload-btn-go" onclick="talentVideoGo('dan')"><?= esc_html($_t(['it'=>'Carica video','en'=>'Upload video','fr'=>'Charger la vidéo','es'=>'Subir vídeo'])) ?></button>
+                </div>
+                <div id="tse-videodan-status" class="tse-upload-status"></div>
+                <div id="tse-videodan-heavy" style="display:none; margin-top:12px; padding:12px; background:#0a0a0a; border:1px solid #2a2a2e; border-radius:8px;">
+                    <div style="font-size:12px; color:#cbd5e1; line-height:1.6;"><?= esc_html($_t(['it'=>'Come accorciarlo: apri il video nella Galleria (iPhone: Foto), tocca Modifica, trascina i bordi per tagliare l’inizio e la fine, salva e ricaricalo. Se non ci riesci, scrivi ad Amelia nella chat.','en'=>'How to shorten it: open the video in your phone gallery (iPhone: Photos), tap Edit, drag the edges to trim the start and end, save and upload it again. Stuck? Write to Amelia in the chat.','fr'=>'Comment la raccourcir : ouvre la vidéo dans ta galerie (iPhone : Photos), touche Modifier, fais glisser les bords pour couper le début et la fin, enregistre et recharge-la. Besoin d’aide ? Écris à Amelia dans le chat.','es'=>'Cómo acortarlo: abre el vídeo en la galería del móvil (iPhone: Fotos), toca Editar, arrastra los bordes para recortar el principio y el final, guárdalo y vuelve a subirlo. ¿No lo consigues? Escribe a Amelia en el chat.'])) ?></div>
+                </div>
+            </div>
+        </div>
+
         <p id="tse-elimina-wrap" class="tse-elimina-wrap" hidden><a id="tse-elimina" href="#"><?= esc_html($_t(['it'=>'Elimina il mio profilo','en'=>'Delete my profile','fr'=>'Supprimer mon profil','es'=>'Eliminar mi perfil'])) ?></a></p>
     </div>
 </section>
@@ -1309,6 +1343,9 @@ window.talentEditConfig = {
             foto_portfolio:         <?= json_encode($_t($T['mancano_foto_portfolio'])) ?>,
             foto_dettaglio:         <?= json_encode($_t($T['mancano_foto_dettaglio'])) ?>,
             foto_eventi:            <?= json_encode($_t($T['mancano_foto_eventi'])) ?>,
+            foto_portfolio_cinema:  <?= json_encode($_t(['it'=>'Foto da attore/attrice','en'=>'Acting photos','fr'=>'Photos de comédien(ne)','es'=>'Fotos de actor/actriz'])) ?>,
+            foto_foto_creator:      <?= json_encode($_t(['it'=>'Foto dei contenuti','en'=>'Content photos','fr'=>'Photos de contenus','es'=>'Fotos de contenido'])) ?>,
+            foto_danza:             <?= json_encode($_t(['it'=>'Foto di danza','en'=>'Dance photos','fr'=>'Photos de danse','es'=>'Fotos de baile'])) ?>,
             misure:                 <?= json_encode($_t($T['mancano_misure'])) ?>,
         },
         verita: {
@@ -1317,6 +1354,8 @@ window.talentEditConfig = {
             portfolio: <?= json_encode($_t($T['verita_portfolio'])) ?>,
             eventi:    <?= json_encode($_t($T['verita_eventi'])) ?>,
             casual:    <?= json_encode($_t($T['verita_casual'])) ?>,
+            foto_creator: <?= json_encode($_t(['it'=>'Confermo che questa foto fa parte di contenuti miei e ho il diritto di pubblicarla','en'=>'I confirm this photo is from my own content and I have the right to publish it','fr'=>'Je confirme que cette photo vient de mes propres contenus et que j\'ai le droit de la publier','es'=>'Confirmo que esta foto es de un contenido mío y tengo derecho a publicarla'])) ?>,
+            danza:     <?= json_encode($_t(['it'=>'Confermo che in questa foto ci sono io e ho il diritto di pubblicarla','en'=>'I confirm this is me in the photo and I have the right to publish it','fr'=>'Je confirme que c\'est bien moi sur cette photo et que j\'ai le droit de la publier','es'=>'Confirmo que soy yo quien aparece en la foto y que tengo derecho a publicarla'])) ?>,
         },
         albumDesc: {
             polaroid:  <?= json_encode($_t($T['album_desc']['polaroid'])) ?>,

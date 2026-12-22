@@ -205,7 +205,7 @@
 
     /* ═══════════════ 2. MODIFICA PROFILO TALENT ═══════════════ */
     // Dove si carica la prova dei ruoli talent (album del self-edit); '#video' = sezione video
-    var PROVA_ALBUM = { model: 'polaroid', comparsa: 'polaroid', actor: 'portfolio_cinema', hostess: 'eventi', influencer: '#video', ugc_creator: '#video' };
+    var PROVA_ALBUM = { model: 'polaroid', comparsa: 'polaroid', actor: 'portfolio_cinema', hostess: 'eventi', influencer: '#video', ugc_creator: '#video', dancer: 'danza', spettacolo: 'danza' };
     var SE = { byCode: {}, stato: [], crew: {}, minor: false, counts: {}, showAll: false, wired: false, roleAlbums: {}, albumRoles: {} };
 
     function seCfgAlbums() {
@@ -241,8 +241,14 @@
                 var bb = fr.querySelector('input[value="bambino"]'); if (bb) fr.appendChild(bb.closest('label'));
                 return;
             }
-            html += '<div class="toa-rt-gt">' + esc(g.gruppo) + '</div><div class="toa-rt-grid">'
-                  + g.ruoli.map(function (r) { return tile(r, r.nome, '', (SE.crew.ruoli_staff || []).indexOf(r.code) > -1); }).join('') + '</div>';
+            var staff = g.ruoli.filter(function (r) {
+                if (r.settore !== 'talent') return true;
+                var inp = fr.querySelector('input[value="' + r.code + '"]');
+                if (inp) { var lab = inp.closest('label'); aTile(lab, r, r.nome); fr.appendChild(lab); }
+                return false; // mai fra i lavori staff: il CRM non li salverebbe
+            });
+            if (staff.length) html += '<div class="toa-rt-gt">' + esc(g.gruppo) + '</div><div class="toa-rt-grid">'
+                  + staff.map(function (r) { return tile(r, r.nome, '', (SE.crew.ruoli_staff || []).indexOf(r.code) > -1); }).join('') + '</div>';
         });
         if (fs) {
             if (SE.minor) { fs.innerHTML = ''; fs.hidden = true; fs.removeAttribute('data-ready'); }
