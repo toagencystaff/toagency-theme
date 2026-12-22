@@ -110,6 +110,9 @@ if (have_posts()) the_post(); // setup postdata per the_title()/the_content()
   <?php // 26/11/2026 TEMA SEO AI EVENTI: rete TOA Events (città, fiere, staff e prezzi) — collega questa pagina alla struttura eventi
   toa_component('seo-rete'); ?>
 
+  <?php // 22/12/2026 ticket #1231: risposte per chi espone all'estero + fiere 2027, solo su 8 pagine pilota (sulle altre non stampa nulla). Sempre DOPO seo-rete.
+  toa_component('estero-espositori'); ?>
+
   <!-- FORM PREVENTIVO -->
   <section id="toa-form-anchor" class="toa-landing-form-section">
     <div class="toa-container">
