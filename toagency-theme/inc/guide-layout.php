@@ -165,6 +165,11 @@ if ( ! function_exists( 'toa_sl_side_casting' ) ) {
                 <a class="toa-sl-side__more" href="<?php echo esc_url( $tutti ); ?>"><?php echo esc_html( $T( array( 'it' => 'Tutti i Casting', 'en' => 'All Castings', 'fr' => 'Tous Les Castings', 'es' => 'Todos Los Castings' ) ) ); ?> &rarr;</a>
                 <?php endif; ?>
             </div>
+            <?php // #607: canali Telegram del paese del casting (categorie dell'originale italiano)
+            $iso = 'IT'; $map = array( 'francia' => 'FR', 'spagna' => 'ES', 'regno-unito' => 'GB', 'uk' => 'GB', 'svizzera' => 'INT', 'germania' => 'INT', 'germany' => 'INT', 'internazionale' => 'INT', 'estero' => 'INT' );
+            $it_id = apply_filters( 'wpml_object_id', $post_id, 'post', true, 'it' );
+            foreach ( (array) wp_get_post_categories( $it_id ? $it_id : $post_id, array( 'fields' => 'slugs' ) ) as $slug ) { if ( isset( $map[ $slug ] ) ) { $iso = $map[ $slug ]; break; } } ?>
+            <a class="toa-sl-side__tg" href="<?php echo esc_url( 'https://toagency.it/crm_toagency/onboarding-community.php?paese=' . $iso . '&lang=' . $lang ); ?>" target="_blank" rel="noopener" data-toa-track="casting_telegram"><?php echo esc_html( $T( array( 'it' => 'Casting Della Tua Zona Su Telegram', 'en' => 'Local Castings On Telegram', 'fr' => 'Castings Près De Chez Toi Sur Telegram', 'es' => 'Castings De Tu Zona En Telegram' ) ) ); ?> &rarr;</a>
             <?php if ( ! $closed && $url !== '' ) : ?>
             <a class="toa-sl-sticky" href="<?php echo esc_url( $url ); ?>" data-toa-track="casting_candidati_mobile"><?php echo esc_html( $label ); ?></a>
             <?php endif; ?>
@@ -204,6 +209,7 @@ if ( ! function_exists( 'toa_sl_guide_css' ) ) {
 .toa-sl-side__cta{display:block;background:#08080A;color:#fff !important;text-align:center;padding:15px 18px;font-weight:800;font-size:17px;text-decoration:none !important;margin-top:4px}
 .toa-sl-side__cta:hover{background:#222}
 .toa-sl-side__more{color:#08080A !important;font-weight:700;text-decoration:underline !important;font-size:15px}
+.toa-sl-side__tg{display:block;border:1px solid #C8FF00;padding:16px 20px;margin:12px 0;color:#C8FF00 !important;font-weight:800;font-size:15px;text-decoration:none !important}
 .toa-sl-side__toc{border:1px solid #2a2a2a;background:#0d0d0d;padding:20px 22px}
 .toa-sl-side__toch{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C8FF00;margin-bottom:10px}
 .toa-sl-side__toc ol{margin:0;padding:0 0 0 20px;color:#777;font-size:14px;line-height:1.45}

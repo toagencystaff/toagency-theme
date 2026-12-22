@@ -129,9 +129,32 @@
             var to = parseInt(this.dataset.go);
             var current = parseInt(form.querySelector('.toa-crew-step.active').dataset.step);
             if (to > current && !validateStep(current)) return;
+            if (to > current) salvaContatto(current);
             showStep(to);
         });
     });
+
+    // #769 (regola di Marco 29/10): un'iscrizione non si perde. A ogni «Avanti» il contatto va al CRM
+    // in silenzio: non aspetta risposta, non blocca, non mostra errori. La scheda vera la crea il submit finale.
+    function salvaContatto(step) {
+        try {
+            var fd = new FormData();
+            ['email','nome','cognome','telefono','tel_paese_code','data_nascita','res_nation','res_provincia','res_city_name','honeypot_url'].forEach(function(name) {
+                var val = '';
+                form.querySelectorAll('[name="' + name + '"]').forEach(function(inp) {
+                    // la città ha più campi con lo stesso nome: vale solo quello del riquadro visibile
+                    var box = inp.closest('.city-typeahead, .city-select, .city-free, .city-area');
+                    if (box && box.style.display === 'none') return;
+                    if (inp.value && inp.value.trim()) val = inp.value.trim();
+                });
+                if (val) fd.append(name, val);
+            });
+            form.querySelectorAll('input[name="categorie[]"]:checked').forEach(function(c) { fd.append('categorie[]', c.value); });
+            fd.append('lang', (document.documentElement.getAttribute('lang') || 'it').substring(0, 2));
+            fd.append('step', step);
+            fetch('/crm_toagency/actions/registra-crew-lead.php', { method: 'POST', body: fd, credentials: 'same-origin', keepalive: true }).catch(function() {});
+        } catch (e) {}
+    }
 
     // ─── 2. Calcolo età ──────────────────────────────────────
     function calcAge(dateStr) {
@@ -192,10 +215,18 @@
         return Array.prototype.map.call(form.querySelectorAll('input[name="categorie[]"]:checked'), function (i) { return i.value; });
     }
     function cvSync() { if (window.TOACrewCV) window.TOACrewCV.reg.sync(cvRoles()); }
+    // #646: righe di aiuto per DJ e tecnici
+    function hintRuoli() {
+        var sel = cvRoles();
+        form.querySelectorAll('[data-hint-ruoli]').forEach(function (p) {
+            var vis = p.getAttribute('data-hint-ruoli').split(' ').some(function (r) { return sel.indexOf(r) > -1; });
+            p.style.display = vis ? 'block' : 'none';
+        });
+    }
     form.addEventListener('change', function (e) {
-        if (e.target && e.target.name === 'categorie[]') cvSync();
+        if (e.target && e.target.name === 'categorie[]') { cvSync(); hintRuoli(); }
     });
-    cvSync();
+    cvSync(); hintRuoli();
 
     // ─── 3. Categorie chip ───────────────────────────────────
     document.querySelectorAll('.toa-crew-category-chip').forEach(function(chip) {

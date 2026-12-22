@@ -72,7 +72,14 @@
         .catch(function () { /* senza catalogo resta il solo ruolo: l'iscrizione non si blocca */ });
 
     window.TOAFigSpec = {
-        utm: function (body) { ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (utm(k)) body[k] = utm(k); }); return body; },
+        utm: function (body) {
+            ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (utm(k)) body[k] = utm(k); });
+            // codice della pagina «Artisti e performer» o dell'annuncio: il CRM lo salva anche se la persona si ferma al passo 1
+            var voluti = (qs.get('ruolo') || '').toLowerCase().split(',');
+            var cs = ((FS && FS.codici_sito) || []).map(function (c) { return c.codice; }).filter(function (k) { return voluti.indexOf(k) > -1; });
+            if (cs.length) body.ruolo_sito = cs.join(',');
+            return body;
+        },
         invia: function (uuid, token) {
             if (!box || !scelto() || !uuid || !token) return;
             var p = new URLSearchParams();
