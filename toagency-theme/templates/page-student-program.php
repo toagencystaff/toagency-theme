@@ -412,7 +412,7 @@ $roles = array(
 
     </form><!-- /studentForm -->
 
-    <?php toa_component('quick-contacts'); ?>
+    <?php toa_component('quick-contacts', array('qc_talent' => true)); /* #950 */ ?>
   </div>
 </section>
 
@@ -859,7 +859,7 @@ document.getElementById('studentForm').addEventListener('submit', async function
     saveFailedLead(payload);
     if (confirm(SP.error)) {
       window.open(
-        (window.toaWaUrl||String)('https://wa.me/393517899225?text=' + encodeURIComponent(SP.wa + payload.full_name + ', Progetto: ' + payload.project_title)),
+        (window.toaWaUrl||String)('https://wa.me/393518468516?text=' + encodeURIComponent(SP.wa + payload.full_name + ', Progetto: ' + payload.project_title)),
         '_blank'
       );
     }

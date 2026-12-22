@@ -256,7 +256,7 @@ document.getElementById('detailsToggle').addEventListener('click', function() {
 // CRM Submit
 var CRM_ENDPOINT = 'https://toagency.it/crm_toagency/actions/lead-from-website.php';
 var CRM_TOKEN = 'toa_lead_2026_x7k9m2p4q8w1';
-var THANK_YOU_URL = '<?php echo esc_url(home_url("/tnx/")); ?>';
+var THANK_YOU_URL = '<?php $tnx_l = toa_ads_consent_lang(); $tnx_o = wp_parse_url(get_option('home')); echo esc_url($tnx_o['scheme'] . '://' . $tnx_o['host'] . ($tnx_l !== 'it' ? '/' . $tnx_l : '') . '/tnx/'); ?>';
 
 // FIX 2026-07-07 marco — attribuzione fonte lead: cattura gclid/UTM da URL + cookie first-touch (90gg).
 // Click-id/UTM = last-touch (la visita attuale vince, così il gclid caricabile su Google è quello del click che ha convertito);
@@ -333,7 +333,7 @@ async function sendToCRM(payload, retries) {
         body: JSON.stringify(payload)
       });
       var data = await resp.json();
-      if (data.success) return { success: true, data: data };
+      if (data.success || data.cerca_lavoro === true) return { success: true, data: data };
     } catch(e) {
       await new Promise(function(r) { setTimeout(r, 1000 * (i + 1)); });
     }
@@ -383,11 +383,14 @@ document.getElementById('leadForm').addEventListener('submit', async function(e)
     if (window.toaIntent === 'azienda') { payload.intento = 'cliente'; } // #1159: scelta esplicita del gate -> il CRM non deve indovinare
   Object.assign(payload, toaAttrCache); // FIX 2026-07-07 marco — fonte lead (gclid/UTM/first-touch), cache v2 10/07
 
-  try { sessionStorage.setItem('toa_lead', JSON.stringify({ company: payload.company, contact: payload.contact })); } catch(e) {}
+  if (window.toaModulo) window.toaModulo.fonte(this, payload); // #1111
+  try { sessionStorage.setItem('toa_lead', JSON.stringify({ form_type: 'b2b', company: payload.company, contact: payload.contact, event_type: payload.event_type, location: payload.location, budget: payload.budget, roles: roles })); } catch(e) {}
 
+  var frm = this;
   var result = await sendToCRM(payload);
   if (result.success) {
     try { localStorage.removeItem('toa_form_b2b'); } catch(e) {}
+    if (window.toaModulo && window.toaModulo.lavoro(frm, result.data)) return; // #988
     window.location.href = THANK_YOU_URL;
   } else {
     saveFailedLead(payload);

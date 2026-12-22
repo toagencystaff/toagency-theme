@@ -179,7 +179,7 @@ $fe_js = array(
           body: JSON.stringify(payload)
         });
         var data = await resp.json();
-        if (data.success) return { success: true };
+        if (data.success || data.cerca_lavoro === true) return { success: true, data: data };
       } catch (e) {
         await new Promise(function(r){ setTimeout(r, 1000 * (i + 1)); });
       }
@@ -217,8 +217,10 @@ $fe_js = array(
     payload.consenso_ads = (document.getElementById('fe_ads') && document.getElementById('fe_ads').checked) ? '1' : '0'; payload.lang = '<?php echo esc_js(toa_ads_consent_lang()); ?>'; // #1104
     if (window.toaIntent === 'azienda') { payload.intento = 'cliente'; } // #1159: scelta esplicita del gate -> il CRM non deve indovinare
 
+    if (window.toaModulo) window.toaModulo.fonte(form, payload); // #1111
     var result = await sendToCRM(payload, 3);
     if (result.success) {
+      if (window.toaModulo && window.toaModulo.lavoro(form, result.data)) return; // #988
       window.location.href = THANKYOU;
     } else {
       if (confirm(STR.error)) {

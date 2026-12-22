@@ -221,77 +221,8 @@ add_action('wp_footer', function() {
 }, 999);
 
 
-// === FIX: Form B2B submit handler ===
-add_action('wp_footer', function() {
-    $uri = $_SERVER['REQUEST_URI'] ?? '/';
-    if (strpos($uri, '/form-b2b') === false) return;
-    $tnx_lang = (function_exists('toa_current_lang') && toa_current_lang() !== 'it') ? '/' . toa_current_lang() : '';
-    echo '<script>
-(function(){
-  var form = document.getElementById("leadForm");
-  if(!form) return;
-  var CRM = "/crm_toagency/actions/lead-from-website.php";
-  var TNX = window.location.origin + "' . $tnx_lang . '/tnx/";
-  var TIMEOUT = 8000;
-  function goThankYou(){ window.location.href = TNX; }
-  function getB2BData(){
-    var d = {};
-    var fields = ["company","contact","email","phone","event_type","period","location","budget","message"];
-    for(var i=0;i<fields.length;i++){
-      var el = document.getElementById(fields[i]);
-      d[fields[i]] = el ? el.value : "";
-    }
-    var checks = form.querySelectorAll("input[type=checkbox][name]:checked");
-    var roles = [];
-    for(var j=0;j<checks.length;j++){
-      if(checks[j].id !== "consent") roles.push(checks[j].value || checks[j].name);
-    }
-    d.roles = roles;
-    var ca = document.getElementById("consent_ads");
-    d.consenso_ads = (ca && ca.checked) ? "1" : "0";
-    d.lang = "' . toa_ads_consent_lang() . '";
-    d.form_type = "b2b";
-    d.page_url = window.location.href;
-    d.timestamp = new Date().toISOString();
-    return d;
-  }
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    var consent = document.getElementById("consent");
-    if(consent && !consent.checked){
-      alert("Per favore accetta la privacy policy per continuare.");
-      return;
-    }
-    var btn = form.querySelector("button[type=submit]");
-    if(btn) btn.disabled = true;
-    var payload = getB2BData();
-    try{ sessionStorage.setItem("toa_lead", JSON.stringify(payload)); }catch(ex){}
-    var safetyTimer = setTimeout(function(){ goThankYou(); }, TIMEOUT);
-    var ctrl = typeof AbortController!=="undefined" ? new AbortController() : null;
-    var fetchTimer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, TIMEOUT-1000);
-    fetch(CRM, {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify(payload),
-      signal: ctrl ? ctrl.signal : undefined
-    })
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      clearTimeout(fetchTimer);
-      clearTimeout(safetyTimer);
-      goThankYou();
-    })
-    .catch(function(err){
-      clearTimeout(fetchTimer);
-      clearTimeout(safetyTimer);
-      goThankYou();
-    });
-  }, true);
-})();
-</script>';
-}, 999);
-
+// 22/12/2026 (TEMA Coda ticket sito): tolto il vecchio handler di /form-b2b/ che scavalcava quello del template
+// (niente gclid/UTM ne' intento, /tnx/ anche a invio fallito). Ora invia solo templates/page-form-b2b.php.
 
 // === TALENT PREVIEW su /tnx/ post-form B2B — 2026-05-30 marco ===
 add_action('wp_footer', function() {
@@ -856,6 +787,8 @@ require_once get_template_directory() . '/inc/seo-struttura.php';
 require_once get_template_directory() . '/inc/free-test.php';
 // 2026-12-15 ticket #1247 (TEMA 1247) — contatore clic Meta senza cookie (solo numeri aggregati), lettura in Strumenti > Clic Meta
 require_once get_template_directory() . '/inc/meta-click-counter.php';
+// 2026-12-22 tickets #988 #1111 (TEMA Coda ticket sito) — moduli clienti: «cerca lavoro» e «come ci hai trovato»
+require_once get_template_directory() . '/inc/moduli-clienti.php';
 
 // === FIX 2026-05-30 marco — google-reviews CSS ===
 add_action('wp_enqueue_scripts', function() {
@@ -893,7 +826,8 @@ function toa_is_casting_ctx() {
         }
         return false;
     }
-    return is_page_template('templates/page-casting.php');
+    if (is_category()) { $t = get_queried_object(); return $t && stripos($t->slug, 'casting') !== false; } // #843: archivio casting
+    return is_page_template(array('templates/page-casting.php', 'templates/page-student-program.php')); // #843: student program, niente «vorrei un preventivo»
 }
 // FIX 2026-11-26 marco (ticket 1096) — stessa regola del 1033 su TUTTE le pagine dove arrivano solo talent/crew (collabora, iscrizioni, area personale):
 // niente «Richiedi preventivo» ne WhatsApp «vorrei un preventivo» (6 talent su ~17 invii del form clienti dal 16 al 24/11).
@@ -903,7 +837,8 @@ function toa_is_talent_page() {
     if ($v !== null) return $v;
     if (!is_page()) return $v = false;
     if (is_page_template(array('templates/page-collabora.php', 'templates/page-registrati-talent.php', 'templates/page-registrati-crew.php',
-        'templates/page-talent-self-edit.php', 'templates/page-crew-self-edit.php', 'templates/page-completa-profilo.php', 'templates/page-mia-agenda.php'))) return $v = true;
+        'templates/page-talent-self-edit.php', 'templates/page-crew-self-edit.php', 'templates/page-completa-profilo.php', 'templates/page-mia-agenda.php',
+        'templates/page-events-lavora.php'))) return $v = true; // #843
     $path = isset($_SERVER['REQUEST_URI']) ? (string) parse_url(wp_unslash($_SERVER['REQUEST_URI']), PHP_URL_PATH) : '';
     return $v = (bool) preg_match('#^/(?:(?:en|fr|es)/)?(?:collabora|registrati-talent|registrati-crew|become-model|registrazione-talenti|candidati[^/]*)(?:/|$)#i', $path);
 }
@@ -1165,6 +1100,7 @@ add_action('wp_footer', function() {
     @media(max-width:768px){.toa-cast-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
     @media(max-width:480px){.toa-cast-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
     </style>
+    <div id="tmGateHold" style="display:none"><?php toa_component('b2b-intent-gate', array('form_id' => 'tmForm')); /* #988 */ ?></div>
     <script>
     (function(){
       var L = <?php echo json_encode(substr(get_locale(),0,2)); ?>;
@@ -1235,6 +1171,8 @@ add_action('wp_footer', function() {
         if (gridSec) { gridSec.parentNode.insertBefore(fsec, gridSec.nextSibling); }
         else if (hiw) { hiw.parentNode.insertBefore(fsec, hiw); }
         else { document.body.appendChild(fsec); }
+        var tmGate=document.getElementById('toaGate_tmForm'), tmF=document.getElementById('tmForm');
+        if(tmGate && tmF){ tmF.parentNode.insertBefore(tmGate, tmF); }
 
         document.getElementById('tmForm').addEventListener('submit', async function(e){
           e.preventDefault();
@@ -1244,12 +1182,16 @@ add_action('wp_footer', function() {
           function v(id){var el=document.getElementById(id);return el?el.value.trim():'';}
           var isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
           var payload={source:isMobile?'Form Models Mobile':'Form Models Desktop',company:v('tm_company'),contact:v('tm_contact'),email:v('tm_email'),phone:v('tm_phone'),event_type:v('tm_event_type'),message:v('tm_message'),consenso_ads:(document.getElementById('tm_ads')&&document.getElementById('tm_ads').checked)?'1':'0',lang:<?php echo json_encode(toa_ads_consent_lang()); ?>};
+          if(typeof window.toaAttr==='function') Object.assign(payload, window.toaAttr()); // gclid/UTM
+          if(window.toaIntent==='azienda') payload.intento='cliente';
+          var frm=document.getElementById('tmForm'), res=null;
+          if(window.toaModulo) window.toaModulo.fonte(frm, payload);
           var ok=false;
           for(var i=0;i<3 && !ok;i++){
-            try{ var r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','X-Lead-Token':TOKEN},body:JSON.stringify(payload)}); var d=await r.json(); if(d&&d.success)ok=true; }
+            try{ var r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','X-Lead-Token':TOKEN},body:JSON.stringify(payload)}); var d=await r.json(); if(d&&(d.success||d.cerca_lavoro===true)){ok=true;res=d;} }
             catch(ex){ await new Promise(function(rs){setTimeout(rs,1000*(i+1));}); }
           }
-          if(ok){ window.location.href=THANKYOU; }
+          if(ok){ if(window.toaModulo&&window.toaModulo.lavoro(frm,res)) return; window.location.href=THANKYOU; }
           else{ if(confirm(ft.error)){ window.open((window.toaWaUrl||String)('https://wa.me/393517899225?text='+encodeURIComponent(ft.wa+payload.company+' — '+payload.event_type)),'_blank'); } btn.disabled=false; if(sp)sp.style.display='none'; txt.textContent=ft.submit; }
         });
       }
@@ -1413,9 +1355,9 @@ function toa_ads_consent_html($id, $variant = 'inline') {
     $id = esc_attr($id);
     $link = '<a href="' . esc_url($c[2]) . '" target="_blank" rel="noopener">' . esc_html($c[1]) . '</a>';
     if ($variant === 'b2bpage') {
-        return '<div style="margin:16px 0;padding:12px;border:1px solid var(--gray-2)"><label style="display:flex;align-items:flex-start;gap:8px;font-size:0.75rem;opacity:0.5;cursor:pointer" for="' . $id . '"><input type="checkbox" id="' . $id . '" style="width:16px;height:16px;margin-top:1px;accent-color:var(--white)"><span>' . esc_html($c[0]) . ' ' . str_replace('<a ', '<a style="color:var(--white);text-decoration:underline" ', $link) . '</span></label></div>';
+        return toa_fonte_html('b2bpage') . '<div style="margin:16px 0;padding:12px;border:1px solid var(--gray-2)"><label style="display:flex;align-items:flex-start;gap:8px;font-size:0.75rem;opacity:0.5;cursor:pointer" for="' . $id . '"><input type="checkbox" id="' . $id . '" style="width:16px;height:16px;margin-top:1px;accent-color:var(--white)"><span>' . esc_html($c[0]) . ' ' . str_replace('<a ', '<a style="color:var(--white);text-decoration:underline" ', $link) . '</span></label></div>';
     }
-    return '<label class="inline-quote-consent" for="' . $id . '"><input type="checkbox" id="' . $id . '"><span>' . esc_html($c[0]) . ' ' . $link . '</span></label>';
+    return toa_fonte_html() . '<label class="inline-quote-consent" for="' . $id . '"><input type="checkbox" id="' . $id . '"><span>' . esc_html($c[0]) . ' ' . $link . '</span></label>';
 }
 // === END 2026-11-26 — consenso Google Ads (#1104) ===
 
@@ -1502,7 +1444,7 @@ add_action('wp_footer', function() { ?>
   var NUM = {'393518468516':'casting','393517899225':'aziende'};
   var AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   // FIX 2026-10-29 marco (ticket 756): pagine dove scrivono i talent/crew (anche con prefisso lingua /en/ /fr/ /es/)
-  var TALENT_PAGE = /^\/(?:(?:en|fr|es)\/)?(?:registrati-talent|registrati-crew|talent-self-edit|crew-self-edit|collabora|become-model|registrazione-talenti|candidat[^\/]*|casting[^\/]*|category\/casting)(?:\/|$)/i;
+  var TALENT_PAGE = /^\/(?:(?:en|fr|es)\/)?(?:registrati-talent|registrati-crew|talent-self-edit|crew-self-edit|collabora|become-model|student-program|registrazione-talenti|candidat[^\/]*|casting[^\/]*|category\/casting)(?:\/|$)/i;
   var GREET = {it:'Ciao, vengo dal sito TOAgency',en:"Hi, I'm visiting from the TOAgency website",fr:'Bonjour, je viens du site TOAgency',es:'Hola, vengo del sitio web de TOAgency'};
 
   // Attribuzione: stessa logica di /form-b2b/ (gclid/UTM last-touch, landing/referrer first-touch, cookie 90gg)

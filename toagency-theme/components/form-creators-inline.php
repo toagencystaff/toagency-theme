@@ -164,7 +164,7 @@ $fc_packs = array(
       try {
         var resp = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Lead-Token': TOKEN }, body: JSON.stringify(payload) });
         var data = await resp.json();
-        if (data.success) return true;
+        if (data.success || data.cerca_lavoro === true) return data;
       } catch (e) { await new Promise(function(r){ setTimeout(r, 1000 * (i + 1)); }); }
     }
     return false;
@@ -192,7 +192,9 @@ $fc_packs = array(
     Object.assign(payload, attr);
     payload.consenso_ads = (document.getElementById('fc_ads') && document.getElementById('fc_ads').checked) ? '1' : '0'; payload.lang = '<?php echo esc_js(toa_ads_consent_lang()); ?>'; // #1104
     if (window.toaIntent === 'azienda') { payload.intento = 'cliente'; } // #1159: scelta esplicita del gate -> il CRM non deve indovinare
-    if (await sendToCRM(payload)) { window.location.href = THANKYOU; return; }
+    if (window.toaModulo) window.toaModulo.fonte(form, payload); // #1111
+    var res = await sendToCRM(payload);
+    if (res) { if (window.toaModulo && window.toaModulo.lavoro(form, res)) return; window.location.href = THANKYOU; return; } // #988
     alert(STR.error);
     btn.disabled = false; sp.style.display = 'none'; txt.textContent = STR.submit;
   });

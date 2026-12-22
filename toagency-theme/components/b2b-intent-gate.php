@@ -82,6 +82,7 @@ $ig_id = 'toaGate_' . preg_replace('/[^a-z0-9_]/i', '', $ig_form);
       if (window.toaTrackContact) { window.toaTrackContact('gate_' + it, 'form-gate'); }
       else { window.dataLayer = window.dataLayer || []; window.dataLayer.push({event: 'contact_click', contact_channel: 'gate_' + it, contact_location: 'form-gate'}); } // stessa forma dell'helper, per le pagine che non lo caricano
     } catch(e) {}
+    try { navigator.sendBeacon('https://toagency.it/crm_toagency/actions/gate-click.php', JSON.stringify({ bottone: 'gate_' + it, pagina: location.pathname, lang: document.documentElement.lang || '' })); } catch(e) {} // #1254
     pick(it);
   });
   // chi stava già compilando (bozza < 24h) torna direttamente al form
