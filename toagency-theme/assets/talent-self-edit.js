@@ -460,6 +460,7 @@
         .then(function (d) {
             if (!d.success) { showInvalidLink(STR.invalidLink || 'Link non valido'); return; }
             if (d.redirect_to) { var __rsep = d.redirect_to.indexOf('?') > -1 ? '&' : '?'; window.location.href = d.redirect_to + __rsep + 'lang=' + encodeURIComponent(cfg.lang || 'it'); return; } // FIX 2026-09-19 marco - redirect verso completa-scheda.php non portava lang, pagina tornava italiano
+            mostraElimina(d);
             $('tse-uuid-display').textContent = '#' + (d.uuid_short || UUID.substring(0,8));
             $('tse-name-display').innerHTML = 'Stai modificando il profilo di <strong>' +
                 escapeHtml(d.talent.nome || '—') + '</strong>';
@@ -883,9 +884,8 @@
                 delBtn.textContent = STR.delLabel || 'Elimina';
                 delBtn.addEventListener('click', function (e) {
                     e.stopPropagation();
-                    if (isPrinc) { alert(STR.noDelPrinc || 'Questa è la foto che vedono i clienti: prima scegline un\'altra come principale.'); return; } // FIX 2026-09-22 marco
-                    if (!confirm(STR.confirmDel || 'Eliminare questa foto?')) return;
-                    talentMediaDelete(ids);
+                    if (isPrinc) { tseNotice(STR.noDelPrinc || 'Questa è la foto che vedono i clienti: prima scegline un\'altra come principale.'); return; } // FIX 2026-09-22 marco
+                    tseDialog(STR.confirmDel || 'Eliminare questa foto?', STR.delYes || 'Sì, elimina', function () { talentMediaDelete(ids); });
                 });
                 acts.appendChild(delBtn);
 
@@ -1141,8 +1141,8 @@
         });
         chain.then(function () {
             renderAlbum(currentAlbum);
-            if (bloccataPrinc) alert(STR.noDelPrinc || 'Questa è la foto che vedono i clienti: prima scegline un\'altra.');
-            else if (fallite) alert(STR.delError || 'Errore durante l\'eliminazione, riprova.');
+            if (bloccataPrinc) tseNotice(STR.noDelPrinc || 'Questa è la foto che vedono i clienti: prima scegline un\'altra.');
+            else if (fallite) tseNotice(STR.delError || 'Errore durante l\'eliminazione, riprova.');
         });
     }
 
@@ -1178,9 +1178,9 @@
             if (d && d.ok) {
                 (albumsData.eventi || []).forEach(function (m) { if (m.id === mediaId) { m.stile = valore; m.is_cover = 0; } });
                 renderAlbum(currentAlbum);
-            } else { alert(STR.delError || 'Errore, riprova.'); }
+            } else { tseNotice(STR.delError || 'Errore, riprova.'); }
         })
-        .catch(function () { alert(STR.delError || 'Errore di rete, riprova.'); });
+        .catch(function () { tseNotice(STR.delError || 'Errore di rete, riprova.'); });
     }
 
     // FIX 2026-09-22 marco (CRM - EVENTS DATABASE) — foto principale / copertina eventi scelta dal talent
@@ -1198,19 +1198,19 @@
                 if (target === 'principale') {
                     ALBUMS.forEach(function (a) { (albumsData[a] || []).forEach(function (m) { m.principale = !!(chosen && m.url === chosen.url); }); });
                     mediaInfo.ha_principale = true; mediaInfo.principale_in_album = true;
-                    alert(STR.princOk || 'Fatto: questa è ora la foto che vedono i clienti.');
+                    tseNotice(STR.princOk || 'Fatto: questa è ora la foto che vedono i clienti.');
                 } else {
                     var stSel = (chosen && chosen.stile === 'sportivo') ? 'sportivo' : 'elegante';
                     list.forEach(function (m) { var st = (m.stile === 'sportivo') ? 'sportivo' : 'elegante'; if (st === stSel) m.is_cover = (m.id === mediaId) ? 1 : 0; });
                 }
                 renderAlbum(currentAlbum);
             } else if (d && d.error === 'not_approved_yet') {
-                alert(STR.princPending || 'Questa foto è ancora in verifica.');
+                tseNotice(STR.princPending || 'Questa foto è ancora in verifica.');
             } else {
-                alert(STR.delError || 'Errore, riprova.');
+                tseNotice(STR.delError || 'Errore, riprova.');
             }
         })
-        .catch(function () { alert(STR.delError || 'Errore di rete, riprova.'); });
+        .catch(function () { tseNotice(STR.delError || 'Errore di rete, riprova.'); });
     }
 
     // FIX 2026-06-28 marco — sposta foto tra album
@@ -1232,10 +1232,10 @@
                 }
                 renderAlbum(currentAlbum);
             } else {
-                alert('Errore durante lo spostamento: ' + (d.error || '?'));
+                tseNotice('Errore durante lo spostamento: ' + (d.error || '?'));
             }
         })
-        .catch(function () { alert('Errore di rete, riprova.'); });
+        .catch(function () { tseNotice('Errore di rete, riprova.'); });
     }
 
     // FIX 2026-07-10 marco — drag&drop riordino foto (SortableJS lazy da CDN, salva su media-ordine-save.php)
@@ -1412,6 +1412,42 @@
     // ─── ticket #836 (05/11/2026) — elenco dei video già caricati ───
     // Dati: video_elenco di talent-self-edit-load.php {totale, online, rev, no, voci:[{id, album_nome, url, stato, doppio, data, mb}]}.
     // L'url è firmato e vale 1 ora: l'elenco si ricarica ad ogni apertura e dopo ogni upload.
+    // #1262: conferme e avvisi DENTRO la pagina (nei browser delle app confirm()/alert() possono non comparire)
+    function tseDialog(msg, yes, onYes) {
+        var old = document.getElementById('tse-dlg'); if (old) old.remove();
+        var ov = document.createElement('div'); ov.id = 'tse-dlg'; ov.className = 'tse-dlg';
+        var box = document.createElement('div'); box.className = 'tse-dlg-box'; box.setAttribute('role', 'alertdialog');
+        var p = document.createElement('p'); p.textContent = msg; box.appendChild(p);
+        var row = document.createElement('div'); row.className = 'tse-dlg-row';
+        function btn(label, cls, fn) {
+            var b = document.createElement('button'); b.type = 'button'; b.className = 'tse-dlg-btn ' + cls; b.textContent = label;
+            b.addEventListener('click', function (e) { e.stopPropagation(); ov.remove(); if (fn) fn(); });
+            row.appendChild(b);
+        }
+        if (onYes) { btn(STR.delNo || 'Annulla', '', null); btn(yes, 'danger', onYes); } else { btn('OK', 'ok', null); }
+        box.appendChild(row); ov.appendChild(box); document.body.appendChild(ov);
+    }
+    function tseNotice(msg) { tseDialog(msg); }
+    // #1041: il link firmato «Elimina il mio profilo» arriva dal CRM (elimina_url); senza link la voce resta nascosta
+    function mostraElimina(d) {
+        var w = document.getElementById('tse-elimina-wrap'), a = document.getElementById('tse-elimina');
+        if (!w || !a || !d || !d.elimina_url) return;
+        a.href = d.elimina_url; w.hidden = false;
+    }
+    // #1262: il talent toglie da solo un video caricato per sbaglio (voci[].id = talent_media.id)
+    function velDelete(mediaId, btn) {
+        tseDialog(velT('delConf', 'Eliminare questo video? Non si può annullare.'), STR.delYes || 'Sì, elimina', function () {
+            btn.disabled = true;
+            var ko = function () { btn.disabled = false; tseNotice(velT('delErr', 'Errore, riprova.')); };
+            fetch('/crm_toagency/actions/talent-media-delete.php', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+                body: JSON.stringify({ uuid: UUID, t: TOKEN, media_id: mediaId })
+            })
+            .then(function (r) { return r.json(); })
+            .then(function (d) { if (d && d.ok) reloadVideoElenco(); else ko(); })
+            .catch(ko);
+        });
+    }
     function velT(key, fallback) { var V = STR.videoElenco || {}; return V[key] || fallback || ''; }
     function velN(tpl, n) { return String(tpl).replace('{n}', n); }
     function renderVideoElenco(ve) {
@@ -1450,6 +1486,11 @@
             item.appendChild(meta);
             var capTxt = [v.album_nome, v.data, (v.mb !== undefined && v.mb !== null && v.mb !== '') ? (v.mb + ' MB') : ''].filter(function (x) { return x; }).join(' · ');
             if (capTxt) { var cap = document.createElement('div'); cap.className = 'tse-vel-cap'; cap.textContent = capTxt; item.appendChild(cap); }
+            if (v.id) {
+                var del = document.createElement('button'); del.type = 'button'; del.className = 'tse-vel-del'; del.textContent = STR.delLabel || 'Elimina';
+                del.addEventListener('click', function () { velDelete(v.id, del); });
+                item.appendChild(del);
+            }
             grid.appendChild(item);
         });
         box.style.display = 'block';
@@ -1458,7 +1499,7 @@
         if (!UUID || !TOKEN) return;
         fetch(API_LOAD + '?uuid=' + encodeURIComponent(UUID) + '&t=' + encodeURIComponent(TOKEN) + '&lang=' + encodeURIComponent(cfg.lang || 'it') + '&_=' + Date.now(), { credentials: 'same-origin' })
             .then(function (r) { return r.json(); })
-            .then(function (d) { if (d && d.success) { renderVideoElenco(d.video_elenco); renderVideoLimiti(d.video_sezioni); renderPaginaPubblica(d.pagina_pubblica); } })
+            .then(function (d) { if (d && d.success) { renderVideoElenco(d.video_elenco); renderVideoLimiti(d.video_sezioni); renderPaginaPubblica(d.pagina_pubblica); mostraElimina(d); } })
             .catch(function () { /* l'elenco resta com'è */ });
     }
     window.talentVideoChosen = function (input, key) {

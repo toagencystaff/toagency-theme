@@ -577,6 +577,19 @@ $token_get = $_GET['t']    ?? '';
 .tse-btn-foto { background:#c8ff00 !important; color:#0a0a0a !important; }
 .tse-statuscard .tse-btn-save + .tse-btn-save { background:#1a1a1e; color:#e5e7eb; border:1px solid #3a3a42; }
 .tse-touch-hint { display:block; }
+/* #1262 #1041 */
+.tse-dlg { position:fixed; inset:0; z-index:100000; background:rgba(0,0,0,.75); display:flex; align-items:center; justify-content:center; padding:20px; }
+.tse-dlg-box { background:#161618; border:1px solid #34343a; border-radius:12px; padding:20px; max-width:380px; width:100%; color:#fff; font-size:15px; line-height:1.5; }
+.tse-dlg-box p { margin:0 0 16px; }
+.tse-dlg-row { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
+.tse-dlg-btn { min-height:44px; padding:10px 18px; border-radius:8px; border:1px solid #34343a; background:#26262b; color:#fff; font-weight:700; font-size:14px; cursor:pointer; }
+.tse-dlg-btn.danger { background:#b91c1c; border-color:#b91c1c; }
+.tse-dlg-btn.ok { background:#c8ff00; border-color:#c8ff00; color:#0a0a0a; }
+.tse-vel-del { display:block; width:100%; margin-top:8px; min-height:36px; border-radius:6px; border:1px solid #34343a; background:#26262b; color:#fca5a5; font-weight:700; font-size:12px; cursor:pointer; }
+.tse-vel-del:disabled { opacity:.5; }
+.tse-elimina-wrap { text-align:center; margin:32px 0 0; font-size:13px; }
+.tse-elimina-wrap a { color:#9ca3af; text-decoration:underline; display:inline-block; padding:10px; }
+
 </style>
 
 <section class="tse-wrap">
@@ -1124,6 +1137,7 @@ $token_get = $_GET['t']    ?? '';
             </div>
         </div>
 
+        <p id="tse-elimina-wrap" class="tse-elimina-wrap" hidden><a id="tse-elimina" href="#"><?= esc_html($_t(['it'=>'Elimina il mio profilo','en'=>'Delete my profile','fr'=>'Supprimer mon profil','es'=>'Eliminar mi perfil'])) ?></a></p>
     </div>
 </section>
 
@@ -1268,7 +1282,11 @@ window.talentEditConfig = {
             bottone: <?= json_encode($_t(['it'=>'Guida e copioni','en'=>'Guide and scripts','fr'=>'Guide et textes','es'=>'Guía y guiones'])) ?>
         },
         // ticket #836 (05/11/2026): testi dell'elenco video, 4 lingue (riscritti, non letterali)
+        delYes: <?= json_encode($_t(['it'=>'Sì, elimina','en'=>'Yes, delete','fr'=>'Oui, supprimer','es'=>'Sí, eliminar'])) ?>,
+        delNo:  <?= json_encode($_t(['it'=>'Annulla','en'=>'Cancel','fr'=>'Annuler','es'=>'Cancelar'])) ?>,
         videoElenco: {
+            delConf: <?= json_encode($_t(['it'=>'Eliminare questo video dalla tua scheda? Non si può annullare.','en'=>'Delete this video from your profile? This cannot be undone.','fr'=>'Supprimer cette vidéo de ta fiche ? C’est définitif.','es'=>'¿Eliminar este vídeo de tu ficha? No se puede deshacer.'])) ?>,
+            delErr:  <?= json_encode($_t(['it'=>'Non siamo riusciti a eliminare il video. Riprova tra poco.','en'=>'We could not delete the video. Please try again in a moment.','fr'=>'Impossible de supprimer la vidéo. Réessaie dans un instant.','es'=>'No hemos podido eliminar el vídeo. Inténtalo de nuevo en un momento.'])) ?>,
             tot:     <?= json_encode($_t(['it'=>'Hai {n} video','en'=>'You have {n} videos','fr'=>'Tu as {n} vidéos','es'=>'Tienes {n} vídeos'])) ?>,
             tot1:    <?= json_encode($_t(['it'=>'Hai 1 video','en'=>'You have 1 video','fr'=>'Tu as 1 vidéo','es'=>'Tienes 1 vídeo'])) ?>,
             online:  <?= json_encode($_t(['it'=>'{n} online','en'=>'{n} online','fr'=>'{n} en ligne','es'=>'{n} en línea'])) ?>,

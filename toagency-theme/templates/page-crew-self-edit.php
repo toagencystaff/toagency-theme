@@ -445,6 +445,9 @@ $token_get = $_GET['t']    ?? '';
                 <a href="<?= esc_url($__reg_talent[$__l] ?? $__reg_talent['it']) ?>"><?= esc_html($_t(['it'=>'Iscriviti anche come talent →','en'=>'Sign up as talent too →','fr'=>'Inscris-toi aussi comme talent →','es'=>'Inscríbete también como talent →'])) ?></a>
             </div>
         </form>
+        <?php if (preg_match('/^[0-9a-f-]{32,36}$/i', $uuid_get) && preg_match('/^[a-z0-9]{32,128}$/i', $token_get)): /* #1041: stesso percorso guidato dei talent */ ?>
+        <p style="text-align:center;margin:32px 0 0;font-size:13px;"><a style="color:#9ca3af;text-decoration:underline;display:inline-block;padding:10px;" href="<?= esc_url('https://toagency.it/crm_toagency/elimina-profilo.php?crew=' . rawurlencode($uuid_get) . '&t=' . rawurlencode($token_get) . '&lang=' . $__l) ?>"><?= esc_html($_t(['it'=>'Elimina il mio profilo','en'=>'Delete my profile','fr'=>'Supprimer mon profil','es'=>'Eliminar mi perfil'])) ?></a></p>
+        <?php endif; ?>
     </div>
 </section>
 

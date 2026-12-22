@@ -229,9 +229,11 @@
         if (searchInput) {
             searchInput.addEventListener('click', function(e) { e.stopPropagation(); });
             searchInput.addEventListener('input', function() {
-                var q = this.value.toLowerCase();
+                // #1017: la tastiera del telefono aggiunge spazi/accenti, non devono svuotare la lista
+                var norma = function(t){ return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s\-'’().]/g, ''); };
+                var q = norma(this.value);
                 optionsBox.querySelectorAll('.toa-crew-customselect-option').forEach(function(opt) {
-                    var txt = opt.textContent.toLowerCase();
+                    var txt = norma(opt.textContent);
                     opt.style.display = txt.indexOf(q) > -1 ? '' : 'none';
                 });
             });
