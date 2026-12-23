@@ -78,7 +78,7 @@ toa_component('header');
 ?>
 
 <?php toa_component('page-hero', array(
-    'breadcrumb' => 'ATTORI & COMPARSE',
+    'breadcrumb' => _t_raw(array('it'=>'ATTORI & COMPARSE','en'=>'ACTORS & EXTRAS','fr'=>'ACTEURS & FIGURANTS','es'=>'ACTORES & FIGURANTES')),
     'title'      => _t_raw(array('it'=>'Attori & Comparse.','en'=>'Actors & Extras.','fr'=>'Acteurs & Figurants.','es'=>'Actores & Figurantes.')),
     'subtitle'   => $_t($t['hero_subtitle']),
 )); ?>

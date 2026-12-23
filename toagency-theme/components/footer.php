@@ -9,7 +9,7 @@
 if (function_exists('toa_mg_attivo') && toa_mg_attivo()) : toa_mg_footer(); $toa_lang = defined('ICL_LANGUAGE_CODE') ? ICL_LANGUAGE_CODE : 'it'; else : ?>
 <footer class="footer">
   <?php /* FIX 2026-08-22 marco — denominazione titolare corretta: ditta individuale TOA di Leonardi Marco (la vecchia dicitura indicava una società inesistente) */ ?>
-  <p>TOAGENCY è un marchio di TOA di Leonardi Marco &mdash; Via Cavour 21, 10123 Torino (Italy) &mdash; P.IVA 11800210012</p>
+  <p><?php echo _ht(array('it'=>'TOAGENCY è un marchio di TOA di Leonardi Marco — Via Cavour 21, 10123 Torino (Italy) — P.IVA 11800210012','en'=>'TOAGENCY is a trademark of TOA di Leonardi Marco — Via Cavour 21, 10123 Torino (Italy) — VAT IT11800210012','fr'=>'TOAGENCY est une marque de TOA di Leonardi Marco — Via Cavour 21, 10123 Torino (Italie) — TVA IT11800210012','es'=>'TOAGENCY es una marca de TOA di Leonardi Marco — Via Cavour 21, 10123 Torino (Italia) — IVA IT11800210012')); ?></p>
   <?php
   // FIX 2026-09-15 marco — footer: link "hai gia' una scheda" (Opzione 3, sito-wide — stessa richiesta del box su Collabora/talent-database)
   $toa_footer_recover_lang = defined('ICL_LANGUAGE_CODE') ? ICL_LANGUAGE_CODE : 'it';

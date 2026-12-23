@@ -10,10 +10,10 @@
   <a href="https://wa.me/393518468516" target="_blank" rel="noopener" onclick="toaTrackContact('whatsapp','quick-contacts')">WhatsApp</a>
   <a href="mailto:internship@toagency.it" onclick="toaTrackContact('email','quick-contacts')">Email</a>
 <?php else: ?>
-  <a href="tel:+393517899225" onclick="toaTrackContact('phone','quick-contacts')">Chiama</a>
+  <a href="tel:+393517899225" onclick="toaTrackContact('phone','quick-contacts')"><?php echo _ht(array('it'=>'Chiama','en'=>'Call','fr'=>'Appeler','es'=>'Llamar')); ?></a>
   <a href="https://wa.me/393517899225" target="_blank" rel="noopener" onclick="toaTrackContact('whatsapp','quick-contacts')">WhatsApp</a>
   <a href="mailto:business@toagency.it" onclick="toaTrackContact('email','quick-contacts')">Email</a>
-  <a href="https://toagency.it/talent-database/" target="_blank" rel="noopener" onclick="toaTrackContact('database','quick-contacts')">Database</a>
+  <a href="<?php echo esc_url((function_exists('toa_mg_url') ? toa_mg_url('/talent-database/') : '') ?: 'https://toagency.it/talent-database/'); ?>" target="_blank" rel="noopener" onclick="toaTrackContact('database','quick-contacts')">Database</a>
 <?php endif; ?>
 </div>
 <script>

@@ -542,7 +542,7 @@ $theme_uri = get_stylesheet_directory_uri();
                         <div class="toa-talent-customselect-trigger">
                             <span class="toa-talent-customselect-label">🇮🇹 +39</span>
                         </div>
-                        <div class="toa-talent-customselect-search"><input type="text" placeholder="Cerca paese..."></div>
+                        <div class="toa-talent-customselect-search"><input type="text" placeholder="<?php echo _ht_talent(array('it'=>'Cerca paese...','en'=>'Search country...','fr'=>'Rechercher un pays...','es'=>'Buscar país...')); ?>"></div>
                         <div class="toa-talent-customselect-options"></div>
                     </div>
                     <input type="tel" name="telefono" class="toa-talent-input" required autocomplete="tel" placeholder="333 1234567">
@@ -694,7 +694,7 @@ $theme_uri = get_stylesheet_directory_uri();
                 <div class="toa-talent-customselect searchable" id="toaTalentNation">
                     <input type="hidden" name="res_nation" value="">
                     <div class="toa-talent-customselect-trigger"><span class="toa-talent-customselect-label">—</span></div>
-                    <div class="toa-talent-customselect-search"><input type="text" placeholder="Cerca paese..."></div>
+                    <div class="toa-talent-customselect-search"><input type="text" placeholder="<?php echo _ht_talent(array('it'=>'Cerca paese...','en'=>'Search country...','fr'=>'Rechercher un pays...','es'=>'Buscar país...')); ?>"></div>
                     <div class="toa-talent-customselect-options"></div>
                 </div>
                 <div class="toa-talent-error-msg"></div>
@@ -705,7 +705,7 @@ $theme_uri = get_stylesheet_directory_uri();
                 <div class="toa-talent-customselect searchable" id="toaTalentProvince">
                     <input type="hidden" name="res_provincia" value="">
                     <div class="toa-talent-customselect-trigger"><span class="toa-talent-customselect-label"><?php echo _ht_talent(array('it'=>'Seleziona provincia...','en'=>'Select province...','fr'=>'Sélectionne...','es'=>'Selecciona...')); ?></span></div>
-                    <div class="toa-talent-customselect-search"><input type="text" placeholder="Cerca..."></div>
+                    <div class="toa-talent-customselect-search"><input type="text" placeholder="<?php echo _ht_talent(array('it'=>'Cerca...','en'=>'Search...','fr'=>'Rechercher...','es'=>'Buscar...')); ?>"></div>
                     <div class="toa-talent-customselect-options"></div>
                 </div>
                 <div class="toa-talent-error-msg"></div>
@@ -914,7 +914,7 @@ $theme_uri = get_stylesheet_directory_uri();
                     <div class="toa-talent-customselect searchable" id="toaTalentDomNation">
                         <input type="hidden" name="dom_nation" value="">
                         <div class="toa-talent-customselect-trigger"><span class="toa-talent-customselect-label">—</span></div>
-                        <div class="toa-talent-customselect-search"><input type="text" placeholder="Cerca..."></div>
+                        <div class="toa-talent-customselect-search"><input type="text" placeholder="<?php echo _ht_talent(array('it'=>'Cerca...','en'=>'Search...','fr'=>'Rechercher...','es'=>'Buscar...')); ?>"></div>
                         <div class="toa-talent-customselect-options"></div>
                     </div>
                 </div>
@@ -925,7 +925,7 @@ $theme_uri = get_stylesheet_directory_uri();
                         <div class="toa-talent-customselect searchable" id="toaTalentDomProvince">
                             <input type="hidden" name="dom_provincia" value="">
                             <div class="toa-talent-customselect-trigger"><span class="toa-talent-customselect-label">—</span></div>
-                            <div class="toa-talent-customselect-search"><input type="text" placeholder="Cerca..."></div>
+                            <div class="toa-talent-customselect-search"><input type="text" placeholder="<?php echo _ht_talent(array('it'=>'Cerca...','en'=>'Search...','fr'=>'Rechercher...','es'=>'Buscar...')); ?>"></div>
                             <div class="toa-talent-customselect-options"></div>
                         </div>
                     </div>

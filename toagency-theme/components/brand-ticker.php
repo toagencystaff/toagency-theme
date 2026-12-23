@@ -4,7 +4,7 @@
  * Usage: toa_component('brand-ticker')
  * Shows scrolling brand names with custom fonts
  */
-$__lang = isset($lang) ? $lang : 'it';
+$__lang = isset($lang) ? $lang : (function_exists('toa_current_lang') ? toa_current_lang() : 'it');
 $__tr = function($a) use ($__lang) {
   return isset($a[$__lang]) ? $a[$__lang] : $a['it'];
 };

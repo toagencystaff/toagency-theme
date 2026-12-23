@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function() {
   ];
 
   var brandsRow2 = [
-    {t:'CISALFA',c:'b-cisalfa'},{t:'JOMA',c:'b-joma'},{t:'ARENA',c:'b-arena'},{t:'FC BARCELONA',c:'b-barcelona'},{t:'VALENCIA CF',c:'b-valencia'},{t:'SSC NAPOLI',c:'b-napoli'},{t:'BORUSSIA DORTMUND',c:'b-dortmund'},{t:'COOLTRA',c:'b-cooltra'},{t:'GRITTI',c:'b-gritti'},{t:'FC INTERNAZIONALE',c:'b-inter'},{t:'WOLT',c:'b-wolt'},{t:'AXA',c:'b-axa'},
+    {t:'CISALFA',c:'b-cisalfa'},{t:'JOMA',c:'b-joma'},{t:'ARENA',c:'b-arena'},{t:'FC BARCELONA',c:'b-barcelona'},{t:'VALENCIA CF',c:'b-valencia'},{t:'SSC NAPOLI',c:'b-napoli'},{t:'BORUSSIA DORTMUND',c:'b-dortmund'},{t:'COOLTRA',c:'b-cooltra'},{t:'GRITTI',c:'b-gritti'},{t:'FC INTERNAZIONALE',c:'b-inter'},{t:'WOLT',c:'b-wolt'},{t:'satispay',c:'b-satispay'},{t:'AXA',c:'b-axa'},
     {t:'SERIE A',c:'b-seriea'},{t:'LOACKER',c:'b-loacker'},{t:'MEDIASET',c:'b-mediaset'},
     {t:'PARIS FASHION WEEK',c:'b-pfw'},{t:'SALONE DEL MOBILE',c:'b-salone'},
     {t:'LA RINASCENTE',c:'b-rinascente'},{t:'EXPO 2015',c:'b-expo'},

@@ -111,7 +111,7 @@ toa_component('header');
 ?>
 
 <?php toa_component('page-hero', array(
-    'breadcrumb' => 'STAFF PER EVENTI',
+    'breadcrumb' => _t_raw(array('it'=>'STAFF PER EVENTI','en'=>'EVENT STAFF','fr'=>'STAFF ÉVÉNEMENTIEL','es'=>'PERSONAL PARA EVENTOS')),
     'title'      => _t_raw(array('it'=>'Hostess & staff per eventi.','en'=>'Hostess & event staff.','fr'=>'Hôtesses & staff événementiel.','es'=>'Azafatas & staff para eventos.')),
     'subtitle'   => $_t($t['hero_subtitle']),
 )); ?>

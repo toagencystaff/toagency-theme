@@ -429,6 +429,7 @@ img { max-width: 100%; height: auto; display: block; }
 .b-alfaromeo{font-size:1.2rem;font-weight:600;font-family:'EB Garamond',Georgia,serif;letter-spacing:2px;text-transform:uppercase}
 .b-seriea{font-size:1.1rem;font-weight:700;font-family:'Gotham','Montserrat',sans-serif}
 .b-wolt{font-size:1.3rem;font-weight:700;font-family:'Helvetica Neue',Arial,sans-serif}
+.b-satispay{font-size:1.45rem;font-weight:800;font-family:'Montserrat',sans-serif;text-transform:lowercase;letter-spacing:-.6px}
 .b-axa{font-size:1.35rem;font-weight:700;font-family:'Montserrat',sans-serif;letter-spacing:1px;text-transform:uppercase}
 .b-loacker{font-size:1.3rem;font-weight:700;font-family:'Montserrat',sans-serif;text-transform:uppercase;letter-spacing:-.5px}
 .b-formula1{font-size:1.35rem;font-weight:700;font-family:'Oswald',sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:1px}

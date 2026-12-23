@@ -163,7 +163,7 @@ toa_component('creators-site-head', array('tcr_active' => 'home'));
       <div class="tcr-wide" id="tcrWide" hidden></div>
       <div class="tcr-alert" id="tcrErr" hidden></div>
       <div class="tcr-bands" id="tcrBands">
-        <div class="tcr-band tcr-band--essenziale"><h3><span data-b="essenziale">Essenziale</span> <small id="tcrHessenziale"></small></h3><div class="tcr-grid" id="tcrGessenziale"></div></div>
+        <div class="tcr-band tcr-band--essenziale"><h3><span data-b="essenziale"><?php echo esc_html($_t(array('it'=>'Essenziale','en'=>'Essential','fr'=>'Essentiel','es'=>'Esencial'))); ?></span> <small id="tcrHessenziale"></small></h3><div class="tcr-grid" id="tcrGessenziale"></div></div>
         <div class="tcr-band tcr-band--pro"><h3><span data-b="pro">Pro</span> <small id="tcrHpro"></small></h3><div class="tcr-grid" id="tcrGpro"></div></div>
         <div class="tcr-band tcr-band--premium"><h3><span data-b="premium">Premium</span> <small id="tcrHpremium"></small></h3><div class="tcr-grid" id="tcrGpremium"></div></div>
       </div>

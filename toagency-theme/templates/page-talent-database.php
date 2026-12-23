@@ -383,8 +383,8 @@ $hub_sections = array(
                  Bloccate = lucchetto (CSS), cliccabili → modale esistente. Pulsante Filtri dentro il blocco sticky. -->
             <?php
             // 2026-06-05 marco — sottocategorie "in arrivo" (bloccate ma cliccabili). Solo display, nessun filtro backend.
-            $g1_locked = array('Modello','Hostess/Steward','Attore','Influencer','UGC Creator');
-            $g2_locked = array('Fotografo','Videomaker','Content Creator','Truccatore','Hairstylist','Stylist','DJ','Assistente di produzione','Art Director');
+            $g1_locked = array($_t(array('it'=>'Modello','en'=>'Model','fr'=>'Mannequin','es'=>'Modelo')), $_t(array('it'=>'Hostess/Steward','en'=>'Hostess/Steward','fr'=>'Hôtesse/Steward','es'=>'Azafata/Auxiliar')), $_t(array('it'=>'Attore','en'=>'Actor','fr'=>'Acteur','es'=>'Actor')), 'Influencer','UGC Creator');
+            $g2_locked = array($_t(array('it'=>'Fotografo','en'=>'Photographer','fr'=>'Photographe','es'=>'Fotógrafo')), $_t(array('it'=>'Videomaker','en'=>'Videographer','fr'=>'Vidéaste','es'=>'Videógrafo')), 'Content Creator', $_t(array('it'=>'Truccatore','en'=>'Make-up artist','fr'=>'Maquilleur','es'=>'Maquillador')), $_t(array('it'=>'Hairstylist','en'=>'Hairstylist','fr'=>'Coiffeur','es'=>'Peluquero')), $_t(array('it'=>'Stylist','en'=>'Stylist','fr'=>'Styliste','es'=>'Estilista')), 'DJ', $_t(array('it'=>'Assistente di produzione','en'=>'Production assistant','fr'=>'Assistant de production','es'=>'Asistente de producción')), $_t(array('it'=>'Art Director','en'=>'Art director','fr'=>'Directeur artistique','es'=>'Director de arte')));
             $crew_url  = esc_url(home_url('/crew-database/'));
             $lbl_macro1 = $_t(array('it'=>'Talent Immagine','en'=>'Image Talent','fr'=>'Talent Image','es'=>'Talent Imagen'));
             $lbl_macro2 = $_t(array('it'=>'Creative Network','en'=>'Creative Network','fr'=>'Creative Network','es'=>'Creative Network')); /* 2026-08-10 CREW-REDESIGN */
@@ -396,7 +396,7 @@ $hub_sections = array(
             <div class="toa-tdb-catgroups" id="tdbCatGroups">
 
                 <div class="toa-tdb-menubar">
-                    <div class="toa-tdb-macros" role="tablist" aria-label="Categorie">
+                    <div class="toa-tdb-macros" role="tablist" aria-label="<?php echo esc_attr($_t(array('it'=>'Categorie','en'=>'Categories','fr'=>'Catégories','es'=>'Categorías'))); ?>">
                         <!-- 2026-06-17 marco — #6: pulsante FILTRI a sinistra, apre il pannello full-width sotto -->
                         <button type="button" class="toa-tdb-macro toa-tdb-filters-btn" id="tdbFiltersBtn" aria-expanded="false" aria-controls="tdbSidebar">⚙ <?php echo esc_html($_t($T['filters_open'])); ?></button>
                         <button type="button" class="toa-tdb-macro" id="tdbMacro1" data-macro="1" aria-expanded="false" aria-controls="tdbCatChips"><?php echo esc_html($lbl_macro1); ?></button>

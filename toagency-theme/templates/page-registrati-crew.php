@@ -127,7 +127,7 @@ $theme_uri = get_stylesheet_directory_uri();
                         <div class="toa-crew-customselect-trigger">
                             <span class="toa-crew-customselect-label">🇮🇹 +39</span>
                         </div>
-                        <div class="toa-crew-customselect-search"><input type="text" placeholder="Cerca paese..."></div>
+                        <div class="toa-crew-customselect-search"><input type="text" placeholder="<?php echo _ht_crew(array('it'=>'Cerca paese...','en'=>'Search country...','fr'=>'Rechercher un pays...','es'=>'Buscar país...')); ?>"></div>
                         <div class="toa-crew-customselect-options"></div>
                     </div>
                     <input type="tel" name="telefono" class="toa-crew-input" required autocomplete="tel" placeholder="333 1234567">
@@ -199,7 +199,7 @@ $theme_uri = get_stylesheet_directory_uri();
                 <div class="toa-crew-customselect searchable" id="toaCrewNation">
                     <input type="hidden" name="res_nation" value="">
                     <div class="toa-crew-customselect-trigger"><span class="toa-crew-customselect-label">—</span></div>
-                    <div class="toa-crew-customselect-search"><input type="text" placeholder="Cerca paese..."></div>
+                    <div class="toa-crew-customselect-search"><input type="text" placeholder="<?php echo _ht_crew(array('it'=>'Cerca paese...','en'=>'Search country...','fr'=>'Rechercher un pays...','es'=>'Buscar país...')); ?>"></div>
                     <div class="toa-crew-customselect-options"></div>
                 </div>
                 <div class="toa-crew-error-msg"></div>
@@ -211,7 +211,7 @@ $theme_uri = get_stylesheet_directory_uri();
                     <div class="toa-crew-customselect searchable" id="toaCrewProvince">
                         <input type="hidden" name="res_provincia" value="">
                         <div class="toa-crew-customselect-trigger"><span class="toa-crew-customselect-label"><?php echo _ht_crew(array('it'=>'Seleziona provincia...','en'=>'Select province...','fr'=>'Sélectionne...','es'=>'Selecciona...')); ?></span></div>
-                        <div class="toa-crew-customselect-search"><input type="text" placeholder="Cerca..."></div>
+                        <div class="toa-crew-customselect-search"><input type="text" placeholder="<?php echo _ht_crew(array('it'=>'Cerca...','en'=>'Search...','fr'=>'Rechercher...','es'=>'Buscar...')); ?>"></div>
                         <div class="toa-crew-customselect-options"></div>
                     </div>
                     <div class="toa-crew-error-msg"></div>
@@ -294,7 +294,7 @@ $theme_uri = get_stylesheet_directory_uri();
                     <div class="toa-crew-customselect searchable" id="toaCrewDomNation">
                         <input type="hidden" name="dom_nation" value="">
                         <div class="toa-crew-customselect-trigger"><span class="toa-crew-customselect-label">—</span></div>
-                        <div class="toa-crew-customselect-search"><input type="text" placeholder="Cerca..."></div>
+                        <div class="toa-crew-customselect-search"><input type="text" placeholder="<?php echo _ht_crew(array('it'=>'Cerca...','en'=>'Search...','fr'=>'Rechercher...','es'=>'Buscar...')); ?>"></div>
                         <div class="toa-crew-customselect-options"></div>
                     </div>
                 </div>
@@ -305,7 +305,7 @@ $theme_uri = get_stylesheet_directory_uri();
                         <div class="toa-crew-customselect searchable" id="toaCrewDomProvince">
                             <input type="hidden" name="dom_provincia" value="">
                             <div class="toa-crew-customselect-trigger"><span class="toa-crew-customselect-label">—</span></div>
-                            <div class="toa-crew-customselect-search"><input type="text" placeholder="Cerca..."></div>
+                            <div class="toa-crew-customselect-search"><input type="text" placeholder="<?php echo _ht_crew(array('it'=>'Cerca...','en'=>'Search...','fr'=>'Rechercher...','es'=>'Buscar...')); ?>"></div>
                             <div class="toa-crew-customselect-options"></div>
                         </div>
                     </div>

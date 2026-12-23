@@ -153,11 +153,11 @@ toa_component('header');
     </div>
     <div class="coverage-grid container">
         <div class="coverage-country">
-            <h4>Italia — Torino</h4>
+            <h4><?php echo esc_html($_t(array('it'=>'Italia — Torino','en'=>'Italy — Turin','fr'=>'Italie — Turin','es'=>'Italia — Turín'))); ?></h4>
             <p><strong><?php echo $_t($t['sede_legale']); ?>:</strong> Via Cavour 21, 10123 Torino<br><strong><?php echo $_t($t['ufficio_op']); ?>:</strong> Via Pomba 29, 10123 Torino<br>Tel: +39 351 789 9225</p>
         </div>
         <div class="coverage-country">
-            <h4>Francia</h4>
+            <h4><?php echo esc_html($_t(array('it'=>'Francia','en'=>'France','fr'=>'France','es'=>'Francia'))); ?></h4>
             <p>12 rue Grecourt, 37000 Tours<br>france@toagency.it</p>
         </div>
         <div class="coverage-country">

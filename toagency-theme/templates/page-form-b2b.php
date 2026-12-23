@@ -103,7 +103,7 @@ $b2bw_dir  = array('b2bw-a', 'b2bw-b');
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
         <div class="form-group">
           <label class="form-label" for="email"><?php echo toa_t('form_b2b', 'label_email'); ?></label>
-          <input type="email" id="email" name="email" required placeholder="email@azienda.it" class="form-input">
+          <input type="email" id="email" name="email" required placeholder="<?php echo _ht(array('it'=>'email@azienda.it','en'=>'email@company.com','fr'=>'email@entreprise.com','es'=>'email@empresa.com')); ?>" class="form-input">
         </div>
         <div class="form-group">
           <label class="form-label" for="phone"><?php echo toa_t('form_b2b', 'label_phone'); ?></label>

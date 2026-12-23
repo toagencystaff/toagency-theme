@@ -10,7 +10,7 @@ $subtitle = isset($subtitle) ? $subtitle : '';
 $buttons  = isset($buttons) ? $buttons : array();
 ?>
 <section class="cta-section">
-  <div class="section-eyebrow">Inizia ora</div>
+  <div class="section-eyebrow"><?php echo _ht(array('it'=>'Inizia ora','en'=>'Start now','fr'=>'Commencez maintenant','es'=>'Empieza ahora')); ?></div>
   <h2 class="section-heading"><?php echo esc_html($title); ?></h2>
   <?php if ($subtitle) : ?>
   <p class="cta-subtitle"><?php echo esc_html($subtitle); ?></p>

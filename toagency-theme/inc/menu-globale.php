@@ -697,7 +697,7 @@ function toa_mg_footer() {
     $priv_u = isset($priv[$lang]) ? $priv[$lang] : 'https://toagency.it/privacy-policy-3/';
     $terms = array('it' => 'Termini e Condizioni', 'en' => 'Terms and Conditions', 'fr' => 'Conditions Générales', 'es' => 'Términos y Condiciones');
     echo '</div><div class="tmg-foot__legal"><span class="tmg-logo tmg-lg tmg-lg--w tmg-logo--foot" role="img" aria-label="TOAgency"></span>'
-       . '<p>TOAGENCY è un marchio di TOA di Leonardi Marco &mdash; Via Cavour 21, 10123 Torino (Italy) &mdash; P.IVA 11800210012</p>'
+       . '<p>' . _ht(array('it'=>'TOAGENCY è un marchio di TOA di Leonardi Marco — Via Cavour 21, 10123 Torino (Italy) — P.IVA 11800210012','en'=>'TOAGENCY is a trademark of TOA di Leonardi Marco — Via Cavour 21, 10123 Torino (Italy) — VAT IT11800210012','fr'=>'TOAGENCY est une marque de TOA di Leonardi Marco — Via Cavour 21, 10123 Torino (Italie) — TVA IT11800210012','es'=>'TOAGENCY es una marca de TOA di Leonardi Marco — Via Cavour 21, 10123 Torino (Italia) — IVA IT11800210012')) . '</p>'
        . '<p class="toa-footer-recover">' . _ht(array('it' => 'Hai già una scheda con noi?', 'en' => 'Already have a profile with us?', 'fr' => 'Tu as déjà une fiche chez nous ?', 'es' => '¿Ya tienes una ficha con nosotros?'))
        . ' <a href="' . esc_url('https://toagency.it/crm_toagency/recupera-link.php?lang=' . $lang) . '">' . _ht(array('it' => 'Recuperala qui', 'en' => 'Recover it here', 'fr' => 'Récupère-la ici', 'es' => 'Recúperala aquí')) . '</a></p>'
        . '<p class="tmg-foot__links"><a href="' . esc_url($priv_u) . '" target="_blank">Privacy Policy</a>'

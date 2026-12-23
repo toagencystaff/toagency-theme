@@ -625,8 +625,8 @@ $token_get = $_GET['t']    ?? '';
         </div>
 
         <div id="tse-photo-alert" class="tse-photo-alert" onclick="document.getElementById('tse-foto-section').scrollIntoView({behavior:'smooth'})">
-            <div class="tse-photo-alert-title">📸 Manca la tua foto Polaroid!</div>
-            <div class="tse-photo-alert-sub">È la foto principale del tuo profilo — clicca qui per caricarla ↓</div>
+            <div class="tse-photo-alert-title"><?php echo esc_html($_t(array('it'=>'📸 Manca la tua foto Polaroid!','en'=>'📸 Your Polaroid photo is missing!','fr'=>'📸 Il manque ta photo Polaroid !','es'=>'📸 ¡Falta tu foto Polaroid!'))); ?></div>
+            <div class="tse-photo-alert-sub"><?php echo esc_html($_t(array('it'=>'È la foto principale del tuo profilo — clicca qui per caricarla ↓','en'=>'It’s the main photo on your profile — tap here to upload it ↓','fr'=>'C’est la photo principale de ton profil : clique ici pour l’ajouter ↓','es'=>'Es la foto principal de tu perfil: haz clic aquí para subirla ↓'))); ?></div>
         </div>
 
         <div id="tse-polaroid-scadute" class="tse-pol-scadute" onclick="document.getElementById('tse-foto-section').scrollIntoView({behavior:'smooth'})">
