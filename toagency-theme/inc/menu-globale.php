@@ -93,7 +93,7 @@ function toa_mg_url($path, $lang = null, $alt = '', $lang_param = false) {
     $lang = $lang ? $lang : toa_mg_lang();
     $m = &$GLOBALS['toa_mg_url_map'];
     if (!isset($m[$lang])) {
-        $c = get_transient('toa_mg_url_v3_' . $lang);
+        $c = get_transient('toa_mg_url_v5_' . $lang);
         $m[$lang] = is_array($c) ? $c : array();
         $m[$lang]['__dirty'] = false;
     }
@@ -109,7 +109,7 @@ function toa_mg_url_save() {
     foreach ($GLOBALS['toa_mg_url_map'] as $lang => $m) {
         if (empty($m['__dirty'])) continue;
         unset($m['__dirty']);
-        set_transient('toa_mg_url_v3_' . $lang, $m, 6 * HOUR_IN_SECONDS);
+        set_transient('toa_mg_url_v5_' . $lang, $m, 6 * HOUR_IN_SECONDS);
     }
 }
 /* ───────────── pagina «Database» (20/11/2026, TEMA DATABASE-MENU) ─────────────
@@ -137,6 +137,13 @@ function toa_mg_page_it($base) {
     if ($cur && $cur !== 'it') do_action('wpml_switch_language', 'it');
     $p = get_page_by_path($slug, OBJECT, 'page');
     if (!$p) $p = get_page_by_path($slug, OBJECT, 'post');
+    // 23/12: get_page_by_path ignora la lingua; con lo stesso slug (es. «models») poteva prendere la pagina ES.
+    // La query con i filtri WPML attivi (lingua it) trova la pagina italiana con quello slug.
+    if ($p && strpos($slug, '/') === false) {
+        $q = get_posts(array('post_type' => $p->post_type, 'name' => $slug, 'post_parent' => (int) $p->post_parent,
+                             'post_status' => 'publish', 'numberposts' => 1, 'suppress_filters' => false));
+        if ($q) $p = $q[0];
+    }
     if ($cur && $cur !== 'it') do_action('wpml_switch_language', $cur);
     return ($p && ($p->post_status === 'publish' || ($slug === 'database' && $p->post_status === 'draft' && toa_mg_db_admin()))) ? (int) $p->ID : 0;
 }

@@ -166,6 +166,17 @@
 .tmg-on .tmg-card__p{margin-top:auto;font-size:15px;font-weight:700;min-height:1px}
 .tmg-on .tmg-card__c{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
+/* ── computer poco largo (23/12): le classi le mette il JS solo se le voci non stanno in una riga ── */
+.tmg-on.tmg-tight .tmg-head__in{padding:0 18px;gap:4px}
+.tmg-on.tmg-tight .tmg-head .tmg-logo{margin-right:10px}
+.tmg-on.tmg-tight .tmg-voce{padding:0 8px!important;font-size:14.5px!important}
+.tmg-on.tmg-tight .tmg-head__r{gap:9px}
+.tmg-on.tmg-tight .tmg-head__r .tmg-voce--lav{font-size:13.5px!important;padding:0 2px!important}
+.tmg-on.tmg-tight .tmg-langs a,.tmg-on.tmg-tight .tmg-langs span{padding:6px 3px!important;font-size:12px!important}
+.tmg-on.tmg-tight .tmg-head__cta{padding:0 15px;font-size:14px}
+.tmg-on.tmg-semi .tmg-head__r .tmg-voce--lav{display:none!important}
+.tmg-on.tmg-semi .tmg-head .tmg-burger{display:flex!important}
+
 /* ── stretto: menu a tendina (lo attiva anche il JS se le voci non stanno in una riga) ── */
 .tmg-on.tmg-compact .tmg-nav,.tmg-on.tmg-compact .tmg-head__r .tmg-voce--lav,.tmg-on.tmg-compact .tmg-head__r .tmg-langs{display:none!important}
 .tmg-on.tmg-compact .tmg-head .tmg-burger,.tmg-on.tmg-compact .tmg-bar .tmg-burger{display:flex!important}

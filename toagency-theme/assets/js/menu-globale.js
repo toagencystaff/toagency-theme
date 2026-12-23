@@ -69,9 +69,17 @@
   // se le voci non stanno in una riga si passa al menu a tendina (a qualunque larghezza)
   var row = head.querySelector('.tmg-head__in, .tmg-bar__in');
   function fit() {
-    B.classList.remove('tmg-compact');
-    if (row && row.scrollWidth > row.clientWidth + 1) B.classList.add('tmg-compact');
-    if (window.innerWidth > 1024 && mob && !mob.hidden && !B.classList.contains('tmg-compact')) closeMob();
+    B.classList.remove('tmg-tight', 'tmg-semi', 'tmg-compact');
+    if (row) {
+      // le voci possono sbordare dal loro contenitore senza allargare la riga: si controllano entrambi
+      var nv = row.querySelector('.tmg-nav');
+      var stretto = function () { return row.scrollWidth > row.clientWidth + 1 || (!!nv && nv.scrollWidth > nv.clientWidth + 1); };
+      if (window.innerWidth > 1024) {
+        // da computer, a gradini: spazi ridotti, poi link secondari nel menu, per ultimo tutto nel menu
+        ['tmg-tight', 'tmg-semi', 'tmg-compact'].some(function (c) { if (!stretto()) return true; B.classList.add(c); return false; });
+      } else if (row.scrollWidth > row.clientWidth + 1) B.classList.add('tmg-compact');
+    }
+    if (window.innerWidth > 1024 && mob && !mob.hidden && !B.classList.contains('tmg-compact') && !B.classList.contains('tmg-semi')) closeMob();
     if (openK) setTop();
   }
   function stessa(h) {
