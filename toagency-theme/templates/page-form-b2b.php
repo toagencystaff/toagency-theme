@@ -9,13 +9,13 @@ toa_component('header');
 
 // Stringhe JS iniettate via PHP per supporto multilingua
 $b2b_js = array(
-    'detailsOpen'  => esc_js(toa_t('form_b2b', 'details_toggle_open')),
-    'detailsClose' => esc_js(toa_t('form_b2b', 'details_toggle_close')),
-    'alertPrivacy' => esc_js(toa_t('form_b2b', 'js_alert_privacy')),
-    'sending'      => esc_js(toa_t('form_b2b', 'js_sending')),
-    'submitBtn'    => esc_js(toa_t('form_b2b', 'submit_btn')),
-    'errorMsg'     => esc_js(toa_t('form_b2b', 'js_error_msg')),
-    'waMessage'    => esc_js(toa_t('form_b2b', 'js_wa_message')),
+    'detailsOpen'  => esc_js(html_entity_decode(toa_t('form_b2b', 'details_toggle_open'), ENT_QUOTES, 'UTF-8')),
+    'detailsClose' => esc_js(html_entity_decode(toa_t('form_b2b', 'details_toggle_close'), ENT_QUOTES, 'UTF-8')),
+    'alertPrivacy' => esc_js(html_entity_decode(toa_t('form_b2b', 'js_alert_privacy'), ENT_QUOTES, 'UTF-8')),
+    'sending'      => esc_js(html_entity_decode(toa_t('form_b2b', 'js_sending'), ENT_QUOTES, 'UTF-8')),
+    'submitBtn'    => esc_js(html_entity_decode(toa_t('form_b2b', 'submit_btn'), ENT_QUOTES, 'UTF-8')),
+    'errorMsg'     => esc_js(html_entity_decode(toa_t('form_b2b', 'js_error_msg'), ENT_QUOTES, 'UTF-8')),
+    'waMessage'    => esc_js(html_entity_decode(toa_t('form_b2b', 'js_wa_message'), ENT_QUOTES, 'UTF-8')),
 );
 ?>
 
