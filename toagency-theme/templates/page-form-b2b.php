@@ -176,7 +176,7 @@ $b2bw_dir  = array('b2bw-a', 'b2bw-b');
           <div class="form-group">
             <label class="form-label" for="budget"><?php echo toa_t('form_b2b', 'label_budget'); ?></label>
             <select id="budget" name="budget" class="form-input">
-              <option value=""><?php echo toa_t('form_b2b', 'opt_altro'); ?></option>
+              <option value=""><?php echo _ht(array('it'=>'Seleziona','en'=>'Select','fr'=>'Choisir','es'=>'Elegir')); ?></option>
               <option value="lt-250">&lt; 250€</option>
               <option value="250-350">250 – 350€</option>
               <option value="350-500">350 – 500€</option>
