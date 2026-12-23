@@ -1220,7 +1220,7 @@ add_action('wp_footer', function() {
     $trustText = toa_rating_testo(isset($trust[$loc]) ? $trust[$loc] : $trust['it']);
     $pdfLabelText = isset($pdfLabel[$loc]) ? $pdfLabel[$loc] : $pdfLabel['it'];
     $formUrl = home_url('/form-b2b/');
-    $pdfUrl = home_url('/wp-content/themes/toagency-theme/assets/pdf/presentazione-' . $loc . '.pdf');
+    $pdfUrl = home_url('/wp-content/themes/toagency-theme/assets/pdf/toagency-presentazione-2026-' . $loc . '.pdf');
     ?>
     <script>
     (function(){
