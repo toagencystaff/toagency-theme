@@ -2347,7 +2347,7 @@
         if (goBtn) goBtn.onclick = function () {
             var legal = document.getElementById('toaTalentVideoLegal');
             if (!talentVideoFile) { status.textContent = 'Scegli prima un video'; status.style.color = '#ef4444'; return; }
-            if (!legal || !legal.checked) { status.textContent = 'Spunta il consenso per caricare'; status.style.color = '#ef4444'; return; }
+            if (!legal || !legal.checked) { status.textContent = (window.toaDich && window.toaDich.errore) || 'Spunta il consenso per caricare'; status.style.color = '#ef4444'; return; }
             goBtn.disabled = true; status.textContent = 'Caricamento…'; status.style.color = '#c8ff00';
             // FIX 2026-10-02 marco ticket-442: riduco il video NEL BROWSER prima di inviarlo (assets/toa-video-reduce.js: MP4 H.264, max 720 px, ~1,5 Mbit/s).
             // Se il browser non puo', toaVideoRiduci restituisce l'originale e decide il tetto di peso (30 MB). Testo di stato nelle 4 lingue da data-reducing.
@@ -2359,7 +2359,7 @@
                 status.textContent = 'Caricamento…'; status.style.color = '#c8ff00';
                 var fd = new FormData();
                 fd.append('uuid', talentUuidAfterRegister); fd.append('t', talentTokenAfterRegister);
-                fd.append('video', vf); fd.append('dichiarazione_legale', '1'); fd.append('context', 'registrazione');
+                fd.append('video', vf); fd.append('dichiarazione_legale', '1'); fd.append('context', 'registrazione'); if (window.toaDich) window.toaDich.aggiungi(fd);
                 return fetch('/crm_toagency/actions/talent-self-edit-video.php', { method: 'POST', body: fd, credentials: 'same-origin' })
                     .then(function (r) { return r.json(); });
             })

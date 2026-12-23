@@ -174,7 +174,7 @@
         var cur = (tipo === 'video') ? portCounts.video : portCounts.foto;
         var list = Array.prototype.slice.call(files), i = 0;
         function next() {
-            if (i >= list.length) { if (tipo === 'foto') refreshAlbumPicker(); return; }
+            if (i >= list.length) { refreshAlbumPicker(); return; }
             if (cur != null && cur >= max) {
                 statusEl.textContent = '✗ Limite raggiunto (' + max + ')';
                 statusEl.className = 'crew-edit-foto-status err';
@@ -186,7 +186,7 @@
             var fd = new FormData();
             fd.append('uuid', UUID); fd.append('t', TOKEN); fd.append('tipo', tipo);
             fd.append('file', file);
-            fd.append('dichiarazione_legale', '1'); fd.append('veridicita', '1');
+            fd.append('dichiarazione_legale', '1'); fd.append('veridicita', '1'); if (window.toaDich) window.toaDich.aggiungi(fd);
             if (ALBUM_PROVA) fd.append('album_ruolo', ALBUM_PROVA); // FIX 2026-10-14 marco (#622)
             fetch(API_UPLOAD_PORTFOLIO, { method: 'POST', body: fd, credentials: 'same-origin' })
                 .then(function (r) { return r.json(); })
@@ -392,11 +392,41 @@
         });
     }
 
+    // ticket #771: ✂ Ritaglia (foto) e ✂ Taglia (video) su ogni file della galleria (finestra del CRM, media-ritocco.js)
+    function renderRitocco(files) {
+        var field = $('f-ritocco-field'), grid = $('f-ritocco-grid');
+        if (!field || !grid) return;
+        if (!files.length || !window.MediaRitocco) { field.style.display = 'none'; return; }
+        field.style.display = 'block';
+        var ora = Date.now();
+        grid.innerHTML = files.map(function (p) {
+            var video = p.tipo === 'video';
+            var src = escapeHtml(p.url + (p.url.indexOf('?') === -1 ? '?' : '&') + '_=' + ora);
+            var media = video
+                ? '<video src="' + src + '#t=0.5" preload="metadata" muted playsinline></video>'
+                : '<img src="' + src + '" loading="lazy" alt="">';
+            return '<div class="crew-edit-ritocco-item">' + media
+                 + '<button type="button" data-id="' + escapeHtml(String(p.id)) + '">✂ '
+                 + escapeHtml(field.getAttribute(video ? 'data-taglia' : 'data-ritaglia')) + '</button></div>';
+        }).join('');
+        grid.querySelectorAll('button[data-id]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                window.MediaRitocco.apri({
+                    api: '/crm_toagency/actions/crew-media-ritocco.php',
+                    auth: { uuid: UUID, t: TOKEN },
+                    mediaId: parseInt(btn.getAttribute('data-id'), 10),
+                    lang: cfg.lang || 'it',
+                    onFatto: refreshAlbumPicker
+                });
+            });
+        });
+    }
+
     // Dopo un upload di foto: rilegge dal server e ridisegna la lista (le nuove foto compaiono subito)
     function refreshAlbumPicker() {
         fetch(API_LOAD + '?uuid=' + encodeURIComponent(UUID) + '&t=' + encodeURIComponent(TOKEN) + '&_=' + Date.now(), { credentials: 'same-origin', cache: 'no-store' })
             .then(function (r) { return r.json(); })
-            .then(function (d) { if (d && d.success) renderAlbumPicker(albumRoles, d.portfolio_album || []); })
+            .then(function (d) { if (d && d.success) { renderAlbumPicker(albumRoles, d.portfolio_album || []); renderRitocco(d.portfolio_album || []); } })
             .catch(function () {});
     }
 
@@ -533,6 +563,7 @@
 
             // 2026-10-09 #427 — Foto per ruolo
             renderAlbumPicker(crewRoles, d.portfolio_album || []);
+            renderRitocco(d.portfolio_album || []); // ticket #771
             if (ALBUM_PROVA && window.TOARuoliCrewSE) window.TOARuoliCrewSE.banner(ALBUM_PROVA); // FIX 2026-10-14 marco (#622)
 
             // 2026-08-02 — Livello/esperienza per ruolo (task #18), solo se il crew ha 2+ ruoli
@@ -662,7 +693,7 @@
             var legalChk  = $('f-legal');
             var veritaChk = $('f-verita');
             if (!legalChk || !veritaChk || !legalChk.checked || !veritaChk.checked) {
-                status.textContent = '✗ Devi accettare disclaimer legale e dichiarazione veridicità prima di caricare';
+                status.textContent = (legalChk && !legalChk.checked && window.toaDich && window.toaDich.errore) || '✗ Devi accettare disclaimer legale e dichiarazione veridicità prima di caricare';
                 status.className = 'crew-edit-foto-status err';
                 input.value = '';
                 return;
@@ -685,7 +716,7 @@
             fd.append('uuid', UUID);
             fd.append('t', TOKEN);
             fd.append('foto', file);
-            fd.append('dichiarazione_legale', '1');
+            fd.append('dichiarazione_legale', '1'); if (window.toaDich) window.toaDich.aggiungi(fd);
             fd.append('veridicita', '1');
 
             fetch(API_UPLOAD_FOTO, { method: 'POST', body: fd, credentials: 'same-origin' })

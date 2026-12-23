@@ -257,7 +257,7 @@ $token_get = $_GET['t']    ?? '';
                     <div class="crew-edit-legal-text"><?= nl2br(esc_html($_t($T['legal_text']))) ?></div>
                 </details>
                 <label class="crew-edit-legal-checkbox">
-                    <input type="checkbox" id="f-legal" required>
+                    <input type="checkbox" id="f-legal" data-toa-dich="<?= esc_attr($__l) ?>" required>
                     <span><?= esc_html($_t($T['legal_consent'])) ?></span>
                 </label>
                 <label class="crew-edit-legal-checkbox">
@@ -290,6 +290,16 @@ $token_get = $_GET['t']    ?? '';
                     <div class="crew-edit-foto-status" id="f-portfolio-video-status"></div>
                     <div class="crew-edit-hint" style="margin-top:6px;">🎬 <?= esc_html($_t(['it'=>'Troppo pesante? Esportalo a 720p o mandalo su WhatsApp.','en'=>'Too big? Export at 720p or send it on WhatsApp.','fr'=>'Trop lourd ? Exporte en 720p ou envoie sur WhatsApp.','es'=>'¿Muy pesado? Expórtalo a 720p o mándalo por WhatsApp.'])) ?> <a href="https://wa.me/393518468516?text=<?= rawurlencode($_t(['it'=>'Ciao, vi invio il mio video per la mia scheda crew TOAgency','en'=>'Hi, I am sending my video for my TOAgency crew profile','fr'=>'Bonjour, je vous envoie ma vidéo pour ma fiche crew TOAgency','es'=>'Hola, os envío mi vídeo para mi ficha crew TOAgency'])) ?>" target="_blank" rel="noopener" style="color:#25D366;font-weight:700;text-decoration:none;white-space:nowrap;">📲 WhatsApp</a></div>
                 </div>
+            </div>
+
+            <!-- ticket #771: ritaglio foto / taglio video dei file della galleria -->
+            <div class="crew-edit-foto-field" id="f-ritocco-field" style="display:none;"
+                 data-ritaglia="<?= esc_attr($_t(['it'=>'Ritaglia','en'=>'Crop','fr'=>'Recadrer','es'=>'Recortar'])) ?>"
+                 data-taglia="<?= esc_attr($_t(['it'=>'Taglia','en'=>'Trim','fr'=>'Couper','es'=>'Cortar'])) ?>">
+                <label class="crew-edit-foto-label">✂ <?= esc_html($_t(['it'=>'Sistema foto e video','en'=>'Fix up your photos and videos','fr'=>'Retouche tes photos et vidéos','es'=>'Ajusta tus fotos y vídeos'])) ?></label>
+                <div class="crew-edit-foto-hint"><?= esc_html($_t(['it'=>'Ritaglia le foto o accorcia i video già caricati.','en'=>'Crop photos or shorten videos you have already uploaded.','fr'=>'Recadre les photos ou raccourcis les vidéos déjà en ligne.','es'=>'Recorta las fotos o acorta los vídeos que ya has subido.'])) ?></div>
+                <div id="f-ritocco-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:10px;"></div>
+                <style>.crew-edit-ritocco-item img,.crew-edit-ritocco-item video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#000;display:block}.crew-edit-ritocco-item button{width:100%;margin-top:6px;padding:8px 4px;background:#1a1a1e;border:1px solid #2a2a2e;color:#fff;border-radius:8px;font-weight:600;font-size:12px;cursor:pointer}</style>
             </div>
 
             <!-- 2026-07-26 — Copertina profilo (cover + focal point), popolata via JS da galleria_foto -->
@@ -453,6 +463,7 @@ $token_get = $_GET['t']    ?? '';
 
 <script>
 window.crewEditConfig = {
+    lang:           <?= json_encode($__l) ?>, /* ticket #771 */
     apiLoad:        '/crm_toagency/actions/crew-self-edit-load.php',
     apiSave:        '/crm_toagency/actions/crew-self-edit-save.php',
     apiUploadFoto:  '/crm_toagency/actions/crew-upload-foto-profilo.php',
@@ -500,6 +511,8 @@ window.crewEditConfig = {
 <link rel="stylesheet" href="<?= esc_url($theme_uri . '/assets/toa-ruoli.css') ?>?v=20261014r1"><!-- ticket #622 -->
 <script src="<?= esc_url($theme_uri . '/assets/toa-ruoli.js') ?>?v=20261014r1" defer></script>
 <script src="<?= esc_url($theme_uri . '/assets/crew-cv.js') ?>?v=20261028a1" defer></script><!-- ticket #710 -->
-<script src="<?= esc_url($theme_uri . '/assets/crew-self-edit.js') ?>?v=20261028a1" defer></script>
+<script src="<?php echo esc_url($theme_uri . '/assets/toa-dichiarazione.js'); ?>?v=20261222a" defer></script><!-- ticket #771 -->
+<script src="/crm_toagency/assets/media-ritocco.js?v=20261029a" defer></script><!-- ticket #771 -->
+<script src="<?= esc_url($theme_uri . '/assets/crew-self-edit.js') ?>?v=20261222a" defer></script>
 
 <?php toa_component('footer'); ?>

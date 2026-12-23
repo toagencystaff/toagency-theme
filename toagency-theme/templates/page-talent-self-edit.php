@@ -712,7 +712,7 @@ $token_get = $_GET['t']    ?? '';
                 </details>
 
                 <label class="tse-legal-checkbox">
-                    <input type="checkbox" id="tse-legal-ok">
+                    <input type="checkbox" id="tse-legal-ok" data-toa-dich="<?= esc_attr($__l) ?>">
                     <span><?= esc_html($_t($T['legal_consent'])) ?></span>
                 </label>
                 <label class="tse-legal-checkbox">
@@ -1111,7 +1111,7 @@ $token_get = $_GET['t']    ?? '';
             <div class="tse-selftape-slot" id="tse-selftape-video"></div>
             <div class="tse-upload-box">
                 <label class="tse-legal-checkbox">
-                    <input type="checkbox" id="tse-video-legal">
+                    <input type="checkbox" id="tse-video-legal" data-toa-dich="<?= esc_attr($__l) ?>">
                     <span><?= esc_html($_t(['it'=>'Ho i diritti e autorizzo la pubblicazione.','en'=>'I own the rights and allow publication.','fr'=>'Je détiens les droits et autorise la publication.','es'=>'Tengo los derechos y autorizo la publicación.'])) ?></span>
                 </label>
                 <div class="tse-upload-row" style="margin-top:10px;">
@@ -1135,7 +1135,7 @@ $token_get = $_GET['t']    ?? '';
             <p style="font-size:12px; color:#9ca3af; margin:0 0 12px; line-height:1.45;"><?= esc_html($_t(['it'=>'Brevi video dei tuoi dettagli (mani, occhi, profilo, sorriso…), anche girati con il telefono. Max 30 MB ciascuno.','en'=>'Short videos of your details (hands, eyes, profile, smile…), phone footage is fine. Max 30 MB each.','fr'=>'Courtes vidéos de tes détails (mains, yeux, profil, sourire…), même filmées au téléphone. Max 30 Mo chacune.','es'=>'Vídeos cortos de tus detalles (manos, ojos, perfil, sonrisa…), vale grabarlos con el móvil. Máx. 30 MB cada uno.'])) ?></p>
             <div class="tse-upload-box">
                 <label class="tse-legal-checkbox">
-                    <input type="checkbox" id="tse-videodet-legal">
+                    <input type="checkbox" id="tse-videodet-legal" data-toa-dich="<?= esc_attr($__l) ?>">
                     <span><?= esc_html($_t(['it'=>'Ho i diritti e autorizzo la pubblicazione.','en'=>'I own the rights and allow publication.','fr'=>'Je détiens les droits et autorise la publication.','es'=>'Tengo los derechos y autorizo la publicación.'])) ?></span>
                 </label>
                 <div class="tse-upload-row" style="margin-top:10px;">
@@ -1157,7 +1157,7 @@ $token_get = $_GET['t']    ?? '';
             <p style="font-size:12px; color:#9ca3af; margin:0 0 12px; line-height:1.45;"><?= esc_html($_t(['it'=>'Mentre balli o ti esibisci: bastano 30 secondi col telefono. Fino a 4 video, max 30 MB l\'uno.','en'=>'You dancing or performing: 30 seconds on your phone is enough. Up to 4 videos, 30 MB each.','fr'=>'Toi en train de danser ou de te produire : 30 secondes au téléphone suffisent. 4 vidéos au maximum, 30 Mo chacune.','es'=>'Tú bailando o actuando: con 30 segundos de móvil basta. Hasta 4 vídeos de 30 MB cada uno.'])) ?></p>
             <div class="tse-upload-box">
                 <label class="tse-legal-checkbox">
-                    <input type="checkbox" id="tse-videodan-legal">
+                    <input type="checkbox" id="tse-videodan-legal" data-toa-dich="<?= esc_attr($__l) ?>">
                     <span><?= esc_html($_t(['it'=>'Ho i diritti e autorizzo la pubblicazione.','en'=>'I own the rights and allow publication.','fr'=>'Je détiens les droits et autorise la publication.','es'=>'Tengo los derechos y autorizo la publicación.'])) ?></span>
                 </label>
                 <div class="tse-upload-row" style="margin-top:10px;">
@@ -1183,6 +1183,7 @@ $token_get = $_GET['t']    ?? '';
     <span style="position:absolute;top:14px;right:18px;color:#fff;font-size:26px;line-height:1;font-weight:300;">✕</span>
 </div>
 
+<script src="<?php echo esc_url($theme_uri . '/assets/toa-dichiarazione.js'); ?>?v=20261222a" defer></script><!-- ticket #771 -->
 <script>
 window.talentEditConfig = {
     apiLoad:     '/crm_toagency/actions/talent-self-edit-load.php',

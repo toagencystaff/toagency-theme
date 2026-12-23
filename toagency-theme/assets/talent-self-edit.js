@@ -1004,7 +1004,7 @@
         var file = $('tse-file-input').files[0];
         if (!file) { status.textContent = STR.upNeedFile || 'Seleziona un file'; status.className = 'tse-upload-status err'; upShow(status); return; }
         if (!$('tse-legal-ok').checked || !$('tse-verita-ok').checked) {
-            status.textContent = STR.upNeedAccept || 'Devi accettare disclaimer + veridicità';
+            status.textContent = (!$('tse-legal-ok').checked && window.toaDich && window.toaDich.errore) || STR.upNeedAccept || 'Devi accettare disclaimer + veridicità';
             status.className = 'tse-upload-status err';
             upShow(status);
             return;
@@ -1021,7 +1021,7 @@
         fd.append('uuid', UUID);
         fd.append('t', TOKEN);
         fd.append('album_tipo', currentAlbum);
-        fd.append('dichiarazione_legale', '1');
+        fd.append('dichiarazione_legale', '1'); if (window.toaDich) window.toaDich.aggiungi(fd);
         fd.append('veridicita', '1');
         if (dataScatto) fd.append('data_scatto', /^[0-9]{4}-[0-9]{2}$/.test(dataScatto) ? dataScatto + '-01' : dataScatto);
         fd.append('foto', file);
@@ -1521,7 +1521,7 @@
         var file = det ? videoFileDet : (key === 'dan' ? videoFileDan : videoFile);
         var st = tseVidEl(key, 'status'), legal = tseVidEl(key, 'legal');
         if (!file) { st.textContent = tseVideoT('chooseFirst', 'Scegli prima un video'); st.className = 'tse-upload-status err'; return; }
-        if (!legal || !legal.checked) { st.textContent = tseVideoT('consent', 'Spunta il consenso per caricare'); st.className = 'tse-upload-status err'; return; }
+        if (!legal || !legal.checked) { st.textContent = (window.toaDich && window.toaDich.errore) || tseVideoT('consent', 'Spunta il consenso per caricare'); st.className = 'tse-upload-status err'; return; }
         var btn = tseVidEl(key, 'go'); if (btn) btn.disabled = true;
         st.textContent = tseVideoT('loading', 'Caricamento…'); st.className = 'tse-upload-status loading';
         // FIX 2026-10-02 marco ticket-442: prima di inviare riduco il video NEL BROWSER (assets/toa-video-reduce.js: MP4 H.264, max 720 px, ~1,5 Mbit/s).
@@ -1534,7 +1534,7 @@
             st.textContent = tseVideoT('loading', 'Caricamento…'); st.className = 'tse-upload-status loading';
             var fd = new FormData();
             fd.append('uuid', UUID); fd.append('t', TOKEN); fd.append('video', vf);
-            fd.append('dichiarazione_legale', '1'); fd.append('context', 'self_edit');
+            fd.append('dichiarazione_legale', '1'); fd.append('context', 'self_edit'); if (window.toaDich) window.toaDich.aggiungi(fd);
             if (det) fd.append('album_tipo', 'video_dettaglio'); // FIX 2026-10-02 marco #451
             if (key === 'dan') fd.append('album_tipo', 'video_danza'); // #1036
             return fetch(API_VIDEO, { method: 'POST', body: fd, credentials: 'same-origin' })
