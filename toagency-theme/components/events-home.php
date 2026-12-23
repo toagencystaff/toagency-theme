@@ -42,7 +42,7 @@ $t = array(
     'eyebrow' => array('it'=>"Hostess · Steward · Promoter · Staff per eventi",'en'=>"Hostesses · Stewards · Promoters · Event staff",'fr'=>"Hôtesses · Stewards · Promoteurs · Personnel événementiel",'es'=>"Azafatas · Stewards · Promotores · Personal para eventos"),
     'cta_staff' => array('it'=>"Vedi staff e prezzi",'en'=>"See staff & prices",'fr'=>"Voir le personnel et les tarifs",'es'=>"Ver personal y precios"),
     'cta_sel'   => array('it'=>"Richiedi un preventivo",'en'=>"Get a quote",'fr'=>"Demander un devis",'es'=>"Pide presupuesto"),
-    'rating'    => array('it'=>"4,7 su Google · 346 recensioni · dal 2009",'en'=>"4.7 on Google · 346 reviews · since 2009",'fr'=>"4,7 sur Google · 346 avis · depuis 2009",'es'=>"4,7 en Google · 346 reseñas · desde 2009"),
+    'rating'    => array('it'=>"{voto} su Google · {recensioni} recensioni · dal 2009",'en'=>"{voto_en} on Google · {recensioni} reviews · since 2009",'fr'=>"{voto} sur Google · {recensioni} avis · depuis 2009",'es'=>"{voto} en Google · {recensioni} reseñas · desde 2009"),
     'where_h'   => array('it'=>"Dove ti serve lo staff?",'en'=>"Where do you need staff?",'fr'=>"Où avez-vous besoin de personnel ?",'es'=>"¿Dónde necesitas personal?"),
     'where_p'   => array('it'=>"Scegli Paese e città: vedi subito le persone e il prezzo di partenza.",'en'=>"Pick a country and a city to see the people and the starting price straight away.",'fr'=>"Choisissez un pays et une ville : vous voyez tout de suite les profils et le prix de départ.",'es'=>"Elige país y ciudad: ves al momento los perfiles y el precio de partida."),
     'altri'     => array('it'=>"Altri Paesi +",'en'=>"Other countries +",'fr'=>"Autres pays +",'es'=>"Otros países +"),
@@ -152,7 +152,7 @@ toa_component('events-site-head', array('tev_active' => '', 'tev_cta_url' => '#p
           <a class="tev-btn tev-btn--lime tev-btn--lg" href="<?php echo esc_url($staff_link()); ?>"><?php echo esc_html($_t($t['cta_staff'])); ?></a>
           <a class="tev-btn tev-btn--dark tev-btn--lg" href="#preventivo"><?php echo esc_html($_t($t['cta_sel'])); ?></a>
         </div>
-        <p class="tev-note tev-rating"><a href="https://www.google.com/maps/place/TOAGENCY/@45.0647138,7.6851436,17z" target="_blank" rel="noopener">★ <?php echo esc_html($_t($t['rating'])); ?></a></p>
+        <p class="tev-note tev-rating"><a href="https://www.google.com/maps/place/TOAGENCY/@45.0647138,7.6851436,17z" target="_blank" rel="noopener">★ <?php echo esc_html(toa_rating_testo($_t($t['rating']))); ?></a></p>
       </div>
       <div class="tev-mosaic" aria-hidden="true">
         <?php $i = 0; foreach ($hero_foto as $hf): if (!file_exists($sdir . $hf . '.jpg')) continue; ?>

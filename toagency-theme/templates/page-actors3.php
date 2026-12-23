@@ -17,10 +17,10 @@ $t = array(
     ),
     'hero_cta' => array('it'=>'Richiedi un casting','en'=>'Request a casting','fr'=>'Demander un casting','es'=>'Solicita un casting'),
     'trust_line' => array(
-        'it'=>'4,7&#9733; su Google &middot; 346 recensioni &middot; dal 2009 &middot; 20.000+ profili verificati',
-        'en'=>'4.7&#9733; on Google &middot; 346 reviews &middot; since 2009 &middot; 20,000+ verified profiles',
-        'fr'=>'4,7&#9733; sur Google &middot; 346 avis &middot; depuis 2009 &middot; 20 000+ profils v&eacute;rifi&eacute;s',
-        'es'=>'4,7&#9733; en Google &middot; 346 rese&ntilde;as &middot; desde 2009 &middot; 20.000+ perfiles verificados',
+        'it'=>'{voto}&#9733; su Google &middot; {recensioni} recensioni &middot; dal 2009 &middot; 20.000+ profili verificati',
+        'en'=>'{voto_en}&#9733; on Google &middot; {recensioni} reviews &middot; since 2009 &middot; 20,000+ verified profiles',
+        'fr'=>'{voto}&#9733; sur Google &middot; {recensioni} avis &middot; depuis 2009 &middot; 20 000+ profils v&eacute;rifi&eacute;s',
+        'es'=>'{voto}&#9733; en Google &middot; {recensioni} rese&ntilde;as &middot; desde 2009 &middot; 20.000+ perfiles verificados',
     ),
     'serv_eyebrow' => array('it'=>'Produzioni','en'=>'Productions','fr'=>'Productions','es'=>'Producciones'),
     'serv_heading' => array('it'=>'Per ogni tipo di produzione','en'=>'For every type of production','fr'=>'Pour chaque type de production','es'=>'Para cada tipo de producci&oacute;n'),
@@ -89,7 +89,7 @@ toa_component('header');
         <span><?php echo $_t($t['hero_cta']); ?></span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
-    <p style="font-size:0.85rem;color:var(--gray-4);margin-top:16px;font-weight:600"><?php echo $_t($t['trust_line']); ?></p>
+    <p style="font-size:0.85rem;color:var(--gray-4);margin-top:16px;font-weight:600"><?php echo toa_rating_testo($_t($t['trust_line'])); ?></p>
     <div><a href="/wp-content/themes/toagency-theme/assets/pdf/presentazione-<?php echo $lang; ?>.pdf" download class="toa-pdf-link">&darr; <?php echo $_t(array('it'=>'Scarica la presentazione (PDF)','en'=>'Download the presentation (PDF)','fr'=>'T&eacute;l&eacute;charger la pr&eacute;sentation (PDF)','es'=>'Descarga la presentaci&oacute;n (PDF)')); ?></a></div>
 </div>
 

@@ -2,7 +2,7 @@
 /**
  * Component: Google Reviews badge + 3 card multilingua
  * FIX 2026-05-30 marco — google-reviews (testi tradotti EN/FR/ES)
- * Dati: 4,7 ★ · 346 recensioni — aggiornare ogni ~6 mesi
+ * Numero e media: inc/toa-rating.php (#1252), non scriverli qui.
  */
 $reviews = [
     [
@@ -48,11 +48,11 @@ $maps_url = 'https://www.google.com/maps/place/TOAGENCY/@45.0647138,7.6851436,17
         <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
       </svg>
       <div class="toa-reviews-score">
-        <span class="toa-reviews-number">4,7</span>
-        <div class="toa-reviews-stars" aria-label="4.7 stelle su 5">
+        <span class="toa-reviews-number"><?php echo toa_rating_testo('{voto}'); ?></span>
+        <div class="toa-reviews-stars" aria-label="<?php echo toa_rating_testo('{voto_en}'); ?> stelle su 5">
           <?php for ($i = 0; $i < 5; $i++): ?><svg viewBox="0 0 20 20" class="toa-star" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><?php endfor; ?>
         </div>
-        <span class="toa-reviews-count"><?php echo _ht(['it'=>'346 recensioni su Google','en'=>'346 reviews on Google','fr'=>'346 avis sur Google','es'=>'346 reseñas en Google']); ?></span>
+        <span class="toa-reviews-count"><?php echo toa_rating_testo(_ht(['it'=>'{recensioni} recensioni su Google','en'=>'{recensioni} reviews on Google','fr'=>'{recensioni} avis sur Google','es'=>'{recensioni} reseñas en Google'])); ?></span>
       </div>
     </div>
     <div class="toa-reviews-grid">

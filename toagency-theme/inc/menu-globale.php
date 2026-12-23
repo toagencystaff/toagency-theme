@@ -434,7 +434,7 @@ function toa_mg_dati() {
         'anche'    => $T('Ti serve anche', 'You may also need', 'Il vous faut aussi', 'También te puede servir'),
         'persone'  => $T('Cerco persone', 'I need people', 'Je cherche des profils', 'Busco personal'),
         'lavoro'   => $T('Cerco lavoro', 'I want to work', 'Je cherche du travail', 'Busco trabajo'),
-        'recens'   => $T('4,7 su Google · 346 recensioni', '4.7 on Google · 346 reviews', '4,7 sur Google · 346 avis', '4,7 en Google · 346 reseñas'),
+        'recens'   => $T('{voto} su Google · {recensioni} recensioni', '{voto_en} on Google · {recensioni} reviews', '{voto} sur Google · {recensioni} avis', '{voto} en Google · {recensioni} reseñas'),
         'da'       => $T('da', 'from', 'à partir de', 'desde'),
         'unita_h'  => $T('a persona, 4 ore', 'per person, 4 hours', 'par personne, 4 heures', 'por persona, 4 horas'),
         'unita_c'  => $T('video UGC', 'UGC video', 'vidéo UGC', 'vídeo UGC'),
@@ -553,7 +553,7 @@ function toa_mg_pannelli() {
     }
     echo '</div><div class="tmg-strip"><span class="tmg-logo tmg-lg tmg-lg--s" role="img" aria-label="TOAgency"></span>';
     foreach ($d['agenzia'] as $l) echo toa_mg_link_html($l);
-    echo '<span class="tmg-strip__rev">' . esc_html(toa_mg_t($ui['recens'])) . '</span>'
+    echo '<span class="tmg-strip__rev">' . esc_html(toa_rating_testo(toa_mg_t($ui['recens']))) . '</span>'
        . '<button type="button" class="tmg-x" data-tmg-close aria-label="' . esc_attr(toa_mg_t($ui['chiudi'])) . '">&times;</button></div></div>';
 
     // pannello scuro «Lavora con noi»

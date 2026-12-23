@@ -12,6 +12,7 @@ $pl = function($arr, $cls = '') use ($e) {
     return $o . '</ul>';
 };
 // prezzo nella forma di ogni lingua (IT/ES "€ 109", EN "€109", FR "109 €")
+require_once __DIR__ . '/../inc/toa-rating.php'; // anche fuori da WordPress
 $eur = function($n, $from = false) use ($lang, $T, $e) {
     $v = ($lang === 'en') ? '€' . $n : (($lang === 'fr') ? $n . ' €' : '€ ' . $n);
     return ($from ? $e($T['pp_c_from']) . ' ' : '') . $v;
@@ -32,7 +33,7 @@ $lbl = function($t) use ($e) { return '<p class="lb">' . $e($t) . '</p>'; };
     <div><div class="pd">15+</div><span><?php echo $e($T['pst_1']); ?></span></div>
     <div><div class="pd">20.000+</div><span><?php echo $e($T['pst_2']); ?></span></div>
     <div><div class="pd">30+</div><span><?php echo $e($T['pst_3']); ?></span></div>
-    <div><div class="pd">4,7</div><span><?php echo $e($T['pst_4']); ?></span></div>
+    <div><div class="pd"><?php echo toa_rating_testo($lang === 'en' ? '{voto_en}' : '{voto}'); ?></div><span><?php echo $e(toa_rating_testo($T['pst_4'])); ?></span></div>
   </div>
   <div class="bk">
     <p class="ey"><?php echo $e($T['c_eye']); ?></p>

@@ -770,6 +770,7 @@ function _t_raw($strings) {
 // === END FIX 2026-05-23 marco — _t_raw helper ===
 
 // === FIX 2026-05-30 marco — schema markup #33 ===
+require_once get_template_directory() . '/inc/toa-rating.php'; // #1252
 require_once get_template_directory() . '/inc/schema.php';
 // 2026-08-25 marco — short-link dei filtri talent/crew database (chat TEMA LINK-FILTRI-CORTI)
 require_once get_template_directory() . '/inc/toa-shortlink.php';
@@ -1209,10 +1210,10 @@ add_action('wp_footer', function() {
     if (!is_page('models')) return;
     $loc = substr(get_locale(), 0, 2);
     $cta = array('it'=>'Richiedi un preventivo','en'=>'Request a quote','fr'=>'Demandez un devis','es'=>'Solicita un presupuesto');
-    $trust = array('it'=>'4,7&#9733; su Google &middot; 346 recensioni &middot; dal 2009 &middot; 20.000+ profili verificati','en'=>'4.7&#9733; on Google &middot; 346 reviews &middot; since 2009 &middot; 20,000+ verified profiles','fr'=>'4,7&#9733; sur Google &middot; 346 avis &middot; depuis 2009 &middot; 20 000+ profils v&eacute;rifi&eacute;s','es'=>'4,7&#9733; en Google &middot; 346 rese&ntilde;as &middot; desde 2009 &middot; 20.000+ perfiles verificados');
+    $trust = array('it'=>'{voto}&#9733; su Google &middot; {recensioni} recensioni &middot; dal 2009 &middot; 20.000+ profili verificati','en'=>'{voto_en}&#9733; on Google &middot; {recensioni} reviews &middot; since 2009 &middot; 20,000+ verified profiles','fr'=>'{voto}&#9733; sur Google &middot; {recensioni} avis &middot; depuis 2009 &middot; 20 000+ profils v&eacute;rifi&eacute;s','es'=>'{voto}&#9733; en Google &middot; {recensioni} rese&ntilde;as &middot; desde 2009 &middot; 20.000+ perfiles verificados');
     $pdfLabel = array('it'=>'Scarica la presentazione (PDF)','en'=>'Download the presentation (PDF)','fr'=>'T&eacute;l&eacute;charger la pr&eacute;sentation (PDF)','es'=>'Descarga la presentaci&oacute;n (PDF)');
     $ctaText = isset($cta[$loc]) ? $cta[$loc] : $cta['it'];
-    $trustText = isset($trust[$loc]) ? $trust[$loc] : $trust['it'];
+    $trustText = toa_rating_testo(isset($trust[$loc]) ? $trust[$loc] : $trust['it']);
     $pdfLabelText = isset($pdfLabel[$loc]) ? $pdfLabel[$loc] : $pdfLabel['it'];
     $formUrl = home_url('/form-b2b/');
     $pdfUrl = home_url('/wp-content/themes/toagency-theme/assets/pdf/presentazione-' . $loc . '.pdf');

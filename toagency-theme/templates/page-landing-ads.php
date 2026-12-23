@@ -183,7 +183,7 @@ if ($lang === 'fr') { $GLOBALS['toa_no_wa'] = true; }
 $b2bonly_l    = ['it'=>'Servizio per aziende, agenzie e produzioni — non per candidature.','en'=>'A service for companies, agencies and productions — not for job applications.','fr'=>'Un service pour entreprises, agences et productions — pas pour les candidatures.','es'=>'Un servicio para empresas, agencias y producciones — no para candidaturas.'];
 $talentexit_l = ['it'=>'Sei un talent in cerca di lavoro? Registrati qui','en'=>'Are you a talent looking for work? Register here','fr'=>'Vous êtes un talent à la recherche de travail ? Inscrivez-vous ici','es'=>'¿Eres un talento que busca trabajo? Regístrate aquí'];
 $REG_TALENT   = 'https://toagency.it' . (['it'=>'/registrati-talent/','en'=>'/en/register-talent/','fr'=>'/fr/inscription-talent/','es'=>'/es/registrate-como-talent/'][$lang] ?? '/registrati-talent/'); // FIX 2026-10-03 (TEMA LP-FRANCIA) — stessi URL di page-collabora.php, nella lingua della pagina
-$trust_l = ['it'=>'4,7/5 · 346 recensioni Google · dal 2009 · 20.000+ profili verificati','en'=>'4.7/5 · 346 Google reviews · since 2009 · 20,000+ verified profiles','fr'=>'4,7/5 · 346 avis Google · depuis 2009 · 20 000+ profils vérifiés','es'=>'4,7/5 · 346 reseñas Google · desde 2009 · 20.000+ perfiles verificados'];
+$trust_l = ['it'=>'{voto}/5 · {recensioni} recensioni Google · dal 2009 · 20.000+ profili verificati','en'=>'{voto_en}/5 · {recensioni} Google reviews · since 2009 · 20,000+ verified profiles','fr'=>'{voto}/5 · {recensioni} avis Google · depuis 2009 · 20 000+ profils vérifiés','es'=>'{voto}/5 · {recensioni} reseñas Google · desde 2009 · 20.000+ perfiles verificados'];
 
 $c   = $COPY[$key] ?? $COPY['casting-italia'];
 $h1  = $c['h1'][$lang]  ?? $c['h1']['it'];
@@ -383,7 +383,7 @@ body.toa-ads-lp .toa-ads-faq-item p{font-size:13.5px;line-height:1.55;color:#a9a
     <div class="toa-ads-msgcol">
       <p class="toa-ads-eyebrow"><?php echo esc_html($eyebrow); ?></p>
       <h1 class="toa-ads-h1" id="toaLpH1"><?php echo esc_html($h1); ?></h1>
-      <div class="toa-ads-trust"><span class="stars">★★★★★</span> <?php echo _ht($trust_l); ?></div>
+      <div class="toa-ads-trust"><span class="stars">★★★★★</span> <?php echo toa_rating_testo(_ht($trust_l)); ?></div>
       <p class="toa-ads-sub" id="toaLpSub"><?php echo esc_html($sub); ?></p>
       <?php if (!empty($__city_js)): /* #1244 — città cercata, scritta nel browser (pagina in cache uguale per tutti) */ ?>
       <script>

@@ -48,7 +48,7 @@ $contact_phone = ($lang === 'fr') ? '' : ' · +39 351 789 9225 ' . $e($T['ct_wa'
       <div><b>15+</b><span><?php echo $e($T['st_1']); ?></span></div>
       <div><b>20.000+</b><span><?php echo $e($T['st_2']); ?></span></div>
       <div><b>50+</b><span><?php echo $e($T['st_3']); ?></span></div>
-      <div><b>4,7</b><span><?php echo $e($T['st_4']); ?></span></div>
+      <div><b><?php echo toa_rating_testo($lang === 'en' ? '{voto_en}' : '{voto}'); ?></b><span><?php echo $e(toa_rating_testo($T['st_4'])); ?></span></div>
     </div>
   </section>
 
