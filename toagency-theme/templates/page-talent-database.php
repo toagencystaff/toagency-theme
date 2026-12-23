@@ -98,7 +98,7 @@ $T = array(
     'cart_invite'    => array('it'=>'Seleziona i talent che ti interessano','en'=>'Select the talent you like','fr'=>'Sélectionnez les talents qui vous intéressent','es'=>'Selecciona los talent que te interesan'),
     'cart_reassure'  => array('it'=>'Se è urgente, rispondiamo subito · Nessun impegno','en'=>'If it’s urgent, we reply right away · No commitment','fr'=>'Si c’est urgent, nous répondons tout de suite · Sans engagement','es'=>'Si es urgente, respondemos enseguida · Sin compromiso'),
 
-    'form_title'     => array('it'=>'Richiedi info sui talent selezionati','en'=>'Request info on selected talents','fr'=>'Demander des infos','es'=>'Solicitar info'),
+    'form_title'     => array('it'=>'Richiedi info talent selezionati','en'=>'Request info on selected talents','fr'=>'Demander des infos','es'=>'Solicitar info'),
     'form_intro'     => array(
         'it'=>'Compila il form: ti ricontattiamo con disponibilità e tariffe.',
         'en'=>'Fill the form: we\'ll get back to you with availability and rates.',
@@ -820,6 +820,8 @@ $hub_sections = array(
 <?php /* 2026-08-11 marco — v76 (HOSTESS EVENTI) + cache-buster filemtime: risolve la cache browser
          sul file statico segnalata da TEMA FOTO TALENT-DB (prima l'include era senza ?v=) */ ?>
 <script src="<?php echo esc_url($theme_uri . '/assets/talent-database-v76.js?v=' . filemtime(get_stylesheet_directory() . '/assets/talent-database-v76.js')); ?>" defer></script>
+<?php /* #1249: zoom foto salvato nel CRM (script unico CRM e sito) */ ?>
+<script src="<?php echo esc_url(site_url('/crm_toagency/assets/foto-zoom.js')); ?>" defer></script>
 <?php /* 2026-10-24 marco — #722: riquadro prezzi indicativi per citta (solo hostess/steward), file isolato; cifre dal CRM */ ?>
 <script src="<?php echo esc_url($theme_uri . '/assets/talent-database-prezzi.js?v=' . filemtime(get_stylesheet_directory() . '/assets/talent-database-prezzi.js')); ?>" defer></script>
 

@@ -98,7 +98,7 @@ $T = [
     'selected_count'  => ['it'=>'selezionati','en'=>'selected','fr'=>'sélectionnés','es'=>'seleccionados'],
     'request_info'    => ['it'=>'📧 Richiedi info','en'=>'📧 Request info','fr'=>'📧 Demander info','es'=>'📧 Solicitar info'],
     'clear_selection' => ['it'=>'Svuota','en'=>'Clear','fr'=>'Vider','es'=>'Vaciar'],
-    'modal_title'     => ['it'=>'Richiedi info sui crew selezionati','en'=>'Request info on selected crew','fr'=>'Demander des infos','es'=>'Solicitar info'],
+    'modal_title'     => ['it'=>'Richiedi info crew selezionati','en'=>'Request info on selected crew','fr'=>'Demander des infos','es'=>'Solicitar info'],
     'modal_intro'     => [
         'it'=>'Ti ricontattiamo con disponibilità e tariffe.',
         'en'=>'We\'ll get back to you with availability and rates.',

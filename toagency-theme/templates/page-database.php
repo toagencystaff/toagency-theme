@@ -26,6 +26,7 @@ $tdh_css = '/assets/database-hub.css';
 $tdh_js  = '/assets/database-hub.js';
 wp_enqueue_style('toa-database-hub', get_template_directory_uri() . $tdh_css, array(), (string) @filemtime($tdir . $tdh_css));
 wp_enqueue_script('toa-database-hub', get_template_directory_uri() . $tdh_js, array(), (string) @filemtime($tdir . $tdh_js), true);
+wp_enqueue_script('toa-foto-zoom', site_url('/crm_toagency/assets/foto-zoom.js'), array(), null, true); // #1249
 
 // URL nella lingua giusta (mai a mano: toa_mg_url legge la traduzione WPML, se manca ricade sulla pagina italiana + ?lang=)
 $mg = function ($path, $lp = false) use ($__l) {

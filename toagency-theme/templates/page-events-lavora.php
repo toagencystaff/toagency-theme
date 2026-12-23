@@ -22,8 +22,8 @@ $t = array(
                     'en'=>"Trade shows, conferences, product launches and sports events in Italy, France, Germany, Spain, the UK and beyond. Create your free profile and we'll offer you jobs near you.",
                     'fr'=>"Salons, congrès, lancements de produits et événements sportifs en Italie, en France, en Allemagne, en Espagne, au Royaume-Uni et ailleurs. Créez votre profil gratuitement : nous vous proposons les missions près de chez vous.",
                     'es'=>"Ferias, congresos, lanzamientos de producto y eventos deportivos en Italia, Francia, Alemania, España, Reino Unido y otros países. Crea tu perfil gratis y te proponemos trabajos en tu zona."),
-    'cta'  => array('it'=>"Crea il tuo profilo gratis",'en'=>"Create your free profile",'fr'=>"Créez votre profil gratuitement",'es'=>"Crea tu perfil gratis"),
-    'cta_s'=> array('it'=>"Crea il tuo profilo",'en'=>"Create your profile",'fr'=>"Créer mon profil",'es'=>"Crear mi perfil"),
+    'cta'  => array('it'=>"Crea profilo gratis",'en'=>"Create your free profile",'fr'=>"Créez votre profil gratuitement",'es'=>"Crea tu perfil gratis"),
+    'cta_s'=> array('it'=>"Crea profilo",'en'=>"Create your profile",'fr'=>"Créer mon profil",'es'=>"Crear mi perfil"),
     'look_h' => array('it'=>"Cosa guardano i clienti degli eventi",'en'=>"What event clients look at",'fr'=>"Ce que regardent les clients de l'événementiel",'es'=>"Lo que miran los clientes de eventos"),
     'look_p' => array('it'=>"Non servono misure da modella. Contano queste quattro cose: più ne compili, più è facile proporti.",'en'=>"You don't need model measurements. These four things matter: the more you fill in, the easier it is to put you forward.",'fr'=>"Pas besoin de mensurations de mannequin. Ces quatre choses comptent : plus vous en remplissez, plus il est facile de vous proposer.",'es'=>"No hacen falta medidas de modelo. Cuentan estas cuatro cosas: cuantas más completes, más fácil es proponerte."),
     'look' => array(

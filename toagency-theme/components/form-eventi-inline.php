@@ -13,7 +13,7 @@ $fe_leadsrc = (isset($leadsrc) && $leadsrc) ? $leadsrc : 'Pagina Servizi Eventi'
 // 2026-11-03 (#811 mini sito TOA Events): con 'extra' => true compaiono 5 campi facoltativi (citta' o fiera, data, orario, persone, lingue)
 // che finiscono in testa al messaggio inviato al CRM. Senza 'extra' il form resta identico (es. /hostess-steward/).
 $fe_extra = !empty($extra);
-$fe_heading = array('it'=>'Richiedi un preventivo gratuito','en'=>'Request a free quote','fr'=>'Demande un devis gratuit','es'=>'Solicita un presupuesto gratuito');
+$fe_heading = array('it'=>'Richiedi preventivo gratuito','en'=>'Request a free quote','fr'=>'Demande un devis gratuit','es'=>'Pide presupuesto gratis');
 $fe_sub     = array('it'=>'Raccontaci il tuo evento — ti ricontattiamo subito, prezzi trasparenti.','en'=>'Tell us about your event — we get back to you right away, transparent prices.','fr'=>'Parlez-nous de votre événement — on vous recontacte tout de suite, prix transparents.','es'=>'Cuéntanos tu evento — te contactamos enseguida, precios transparentes.');
 // 17/12/2026 TEMA TOA STUDIO: argomento facoltativo 'sub' (sottotitolo) per le pagine che non parlano di eventi (modelli, TOA Studio). Senza, resta il testo eventi.
 if (isset($sub) && is_array($sub) && $sub) { $fe_sub = $sub; }
@@ -36,7 +36,7 @@ $fe_msg_ph = (isset($msg_ph) && is_array($msg_ph)) ? $msg_ph : array('it'=>'Che 
 
 $fe_js = array(
   'sending'  => array('it'=>'Invio...','en'=>'Sending...','fr'=>'Envoi...','es'=>'Enviando...'),
-  'submit'   => array('it'=>'Invia la tua richiesta','en'=>'Send your request','fr'=>'Envoyez votre demande','es'=>'Envía tu solicitud'),
+  'submit'   => array('it'=>'Invia richiesta','en'=>'Send your request','fr'=>'Envoyez votre demande','es'=>'Envía tu solicitud'),
   'microcopy'=> array('it'=>'Ti ricontattiamo subito','en'=>'We\'ll get back to you right away','fr'=>'On vous recontacte tout de suite','es'=>'Te contactamos enseguida'),
   'privacy'  => array('it'=>'Devi accettare la privacy policy per continuare.','en'=>'You must accept the privacy policy to continue.','fr'=>'Vous devez accepter la politique de confidentialité pour continuer.','es'=>'Debes aceptar la política de privacidad para continuar.'),
   'error'    => array('it'=>'Invio non riuscito. Vuoi scriverci su WhatsApp?','en'=>'Sending failed. Do you want to message us on WhatsApp?','fr'=>'Échec de l\'envoi. Voulez-vous nous écrire sur WhatsApp ?','es'=>'Error en el envío. ¿Quieres escribirnos por WhatsApp?'),

@@ -48,7 +48,7 @@ $tev_menu = array(
                        'n' => array('it'=>'Lavora con noi','en'=>'Work with us','fr'=>'Travailler avec nous','es'=>'Trabaja con nosotros')),
 );
 if (empty($tev_menu['performer']['url'])) unset($tev_menu['performer']);
-$tev_cta_n   = (isset($tev_cta_label) && is_array($tev_cta_label)) ? $tev_cta_label : array('it'=>'Richiedi un preventivo','en'=>'Get a quote','fr'=>'Demander un devis','es'=>'Pide presupuesto');
+$tev_cta_n   = (isset($tev_cta_label) && is_array($tev_cta_label)) ? $tev_cta_label : array('it'=>'Richiedi preventivo','en'=>'Get a quote','fr'=>'Demander un devis','es'=>'Pide presupuesto');
 $tev_cta_url = isset($tev_cta_url) && $tev_cta_url ? $tev_cta_url : $tev_hub . '#preventivo';
 
 // lingue: solo traduzioni WPML reali della pagina (mai URL costruiti a mano)

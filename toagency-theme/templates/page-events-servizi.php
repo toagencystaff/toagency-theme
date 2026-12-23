@@ -23,7 +23,7 @@ $t = array(
                     'fr'=>"Accueil, bar, animation, photo et vidéo, technique, accès et transports. Un seul interlocuteur, un seul devis.",
                     'es'=>"Recepción, bar, animación, foto y vídeo, técnica, accesos y transporte. Un solo interlocutor, un solo presupuesto."),
     'more' => array('it'=>"Scopri e chiedi un preventivo",'en'=>"Find out more and get a quote",'fr'=>"En savoir plus et demander un devis",'es'=>"Descubre y pide presupuesto"),
-    'ask'  => array('it'=>"Chiedi un preventivo",'en'=>"Get a quote",'fr'=>"Demander un devis",'es'=>"Pide presupuesto"),
+    'ask'  => array('it'=>"Chiedi preventivo",'en'=>"Get a quote",'fr'=>"Demander un devis",'es'=>"Pide presupuesto"),
     'no_h' => array('it'=>"Non trovi quello che cerchi?",'en'=>"Can't find what you need?",'fr'=>"Vous ne trouvez pas ce qu'il vous faut ?",'es'=>"¿No encuentras lo que buscas?"),
     'no_p' => array('it'=>"Scrivici: ti diciamo come possiamo aiutarti.",'en'=>"Write to us and we'll tell you how we can help.",'fr'=>"Écrivez-nous : nous vous dirons comment vous aider.",'es'=>"Escríbenos y te diremos cómo podemos ayudarte."),
     'legal'=> array('it'=>"Mansioni tecniche e di controllo accessi solo con personale in regola con i requisiti di legge. Foto illustrative.",

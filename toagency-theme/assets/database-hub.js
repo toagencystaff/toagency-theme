@@ -53,9 +53,9 @@
   }
 
   /* ───────── card ───────── */
-  function imgTag(src, alt, style, idx) {
+  function imgTag(src, alt, style, idx, zoom) {
     if (!src) return '';
-    return '<img class="tdh-img" src="' + esc(src) + '" alt="' + esc(alt) + '"' + (idx < 8 ? '' : ' loading="lazy"') + ' decoding="async"' + (style ? ' style="' + style + '"' : '') + '>';
+    return '<img class="tdh-img" src="' + esc(src) + '" alt="' + esc(alt) + '"' + (idx < 8 ? '' : ' loading="lazy"') + ' decoding="async"' + (style ? ' style="' + style + '"' : '') + (parseFloat(zoom) > 1 ? ' data-fi-zoom="' + parseFloat(zoom) + '"' : '') + '>';
   }
   /* Nomi: sempre Prima Maiuscola e resto minuscolo, seguiti dal codice (regola di Marco 20/11/2026, vale per tutti). */
   function pc(n) { return String(n || '').toLowerCase().replace(/(^|[\s'\-])([a-zà-ÿ])/g, function (m, sep, ch) { return sep + ch.toUpperCase(); }); }
@@ -73,7 +73,7 @@
     var src = t.cover || (t.foto ? t.foto + '&w=400' : '/actions/foto-talent-public.php?id=' + encodeURIComponent(id) + '&w=400');
     var rot = parseInt(t.foto_rotazione, 10) || 0, pos = (typeof t.foto_position === 'string' && /^\d{1,3}%\s+\d{1,3}%$/.test(t.foto_position.trim())) ? t.foto_position.trim() : '';
     var st = []; if (rot) st.push('transform:rotate(' + rot + 'deg) scale(' + ((rot === 90 || rot === 270) ? 1.35 : 1) + ')'); if (pos) st.push('object-position:' + pos);
-    return '<a class="tdh-c" data-nav="t:' + id + '" href="' + esc(href) + '">' + imgTag(src, pc(t.nome), st.join(';'), i) +
+    return '<a class="tdh-c" data-nav="t:' + id + '" href="' + esc(href) + '">' + imgTag(src, pc(t.nome), st.join(';'), i, t.foto_zoom) +
       '<div class="tdh-m">' + nm(t.nome, tcode(id)) + '<span>' + meta.join(' · ') + '</span></div></a>';
   }
   function cardCrew(c, i) {

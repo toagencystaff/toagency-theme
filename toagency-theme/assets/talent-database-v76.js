@@ -949,8 +949,8 @@ function tdCodeDisplay(id){id=parseInt(id,10)||0;if(id<=0)return '';if(id<900000
             ? '<div class="toa-tdb-card-minor-base">' + minorIcon + '<span class="toa-tdb-card-minor-lbl">' + escapeHtml(i18n('minor_label')) + '</span></div>' +
               '<div class="toa-tdb-card-minor-explain"><p>' + escapeHtml(i18n('minor_explain')) + '</p></div>'
             : (eager
-                ? '<img class="toa-tdb-card-img"' + rotStyle + ' src="' + escapeHtml(fotoSrc) + '" alt="' + escapeHtml(t.nome || '') + '" onerror="tdbCardImgErr(this)" onload="tdbCardImgLoad(this)">'
-                : '<img class="toa-tdb-card-img lazyload"' + rotStyle + ' data-src="' + escapeHtml(fotoSrc) + '" alt="' + escapeHtml(t.nome || '') + '" onerror="tdbCardImgErr(this)" onload="tdbCardImgLoad(this)">');
+                ? '<img class="toa-tdb-card-img"' + rotStyle + fiz(t.foto_zoom) + ' src="' + escapeHtml(fotoSrc) + '" alt="' + escapeHtml(t.nome || '') + '" onerror="tdbCardImgErr(this)" onload="tdbCardImgLoad(this)">'
+                : '<img class="toa-tdb-card-img lazyload"' + rotStyle + fiz(t.foto_zoom) + ' data-src="' + escapeHtml(fotoSrc) + '" alt="' + escapeHtml(t.nome || '') + '" onerror="tdbCardImgErr(this)" onload="tdbCardImgLoad(this)">');
         return '<article class="toa-tdb-card' + sel + (isMinor ? ' toa-tdb-card--minor' : '') + '" data-id="' + id + '">' +
                  '<a class="toa-tdb-card-link" href="?tid=' + id + '" aria-label="' + escapeHtml(t.nome || '') + '" tabindex="-1"></a>' +
                  '<button type="button" class="toa-tdb-card-add" data-add="1" aria-label="' + escapeHtml(i18n('btn_add')) + '">' +
@@ -985,6 +985,9 @@ function tdCodeDisplay(id){id=parseInt(id,10)||0;if(id<=0)return '';if(id<900000
     // 2026-06-02 marco — classe allineata a SiteGround lazySizes ('lazyload'). Questo observer resta
     // come fallback indipendente da SG; quando carica rimuove 'lazyload' così lazySizes non riprocessa
     // (ed evita che resti invisibile se SG applica .lazyload{opacity:0}).
+    // #1249: zoom foto salvato nel CRM, applicato da crm_toagency/assets/foto-zoom.js
+    function fiz(z) { z = parseFloat(z); return z > 1 ? ' data-fi-zoom="' + Math.min(z, 3) + '"' : ''; }
+
     function tdLazyLoadPhotos() {
         function loadImg(img) {
             if (!img.dataset.src) return;
@@ -1364,6 +1367,7 @@ function tdCodeDisplay(id){id=parseInt(id,10)||0;if(id<=0)return '';if(id<900000
                     var tRot = parseInt(item.rotazione, 10) || 0;
                     if (tRot) thumb.style.transform = 'rotate(' + tRot + 'deg) scale(' + ((tRot === 90 || tRot === 270) ? 1.35 : 1) + ')';
                     if (typeof item.position === 'string' && /^\d{1,3}%\s+\d{1,3}%$/.test(item.position.trim())) thumb.style.objectPosition = item.position.trim();
+                    if (parseFloat(item.zoom) > 1) thumb.setAttribute('data-fi-zoom', String(Math.min(parseFloat(item.zoom), 3)));
                     thumb.className = 'toa-tdb-gallery-thumb' + (i === 0 ? ' is-active' : '');
                     thumb.setAttribute('data-idx', String(i));
                     thumbsEl.appendChild(thumb);
@@ -1414,6 +1418,8 @@ function tdCodeDisplay(id){id=parseInt(id,10)||0;if(id<=0)return '';if(id<900000
             var gRot = parseInt(item.rotazione, 10) || 0;
             imgEl.style.transform = gRot ? ('rotate(' + gRot + 'deg) scale(' + ((gRot === 90 || gRot === 270) ? 1.35 : 1) + ')') : '';
             imgEl.style.objectPosition = (typeof item.position === 'string' && /^\d{1,3}%\s+\d{1,3}%$/.test(item.position.trim())) ? item.position.trim() : '';
+            if (parseFloat(item.zoom) > 1) imgEl.setAttribute('data-fi-zoom', String(Math.min(parseFloat(item.zoom), 3)));
+            else imgEl.removeAttribute('data-fi-zoom');
             setTimeout(function () {
                 if (TD.galleryIdx !== capturedIdx) return;
                 imgEl.src = item.url || '';

@@ -33,7 +33,7 @@ $tcr_menu = array(
     'vetrina'   => array('#vetrina',   array('it'=>'Creator','en'=>'Creators','fr'=>'Créateurs','es'=>'Creadores')),
     'come'      => array('#come',      array('it'=>'Come funziona','en'=>'How it works','fr'=>'Comment ça marche','es'=>'Cómo funciona')),
 );
-$tcr_cta = array('it'=>'Chiedi una selezione','en'=>'Get a shortlist','fr'=>'Demander une sélection','es'=>'Pide una selección');
+$tcr_cta = array('it'=>'Richiedi selezione','en'=>'Get a shortlist','fr'=>'Demander une sélection','es'=>'Pide una selección');
 $tcr_dv  = toa_creators_url('diventa', $tcr_lang);
 
 // lingue: solo traduzioni WPML reali della pagina (mai URL costruiti a mano)

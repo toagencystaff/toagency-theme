@@ -11,7 +11,7 @@
  */
 $fc_leadsrc = 'Pagina TOA Creators';
 $fc_t = array(
-  'eyebrow' => array('it'=>'Chiedi una selezione','en'=>'Get a shortlist','fr'=>'Demander une sélection','es'=>'Pide una selección'),
+  'eyebrow' => array('it'=>'Richiedi selezione','en'=>'Get a shortlist','fr'=>'Demander une sélection','es'=>'Pide una selección'),
   'h'       => array('it'=>'Raccontaci il tuo brief','en'=>'Tell us about your brief','fr'=>'Parlez-nous de votre brief','es'=>'Cuéntanos tu brief'),
   'sub'     => array('it'=>'Prodotto, settore, Paese e date: ti mandiamo i creator disponibili con video, pubblico e prezzo. Se è urgente, rispondiamo subito.',
                      'en'=>'Product, sector, country and dates: we send you the creators who are available, with their videos, audience and price. If it\'s urgent, we reply right away.',
@@ -33,7 +33,7 @@ $fc_t = array(
 );
 $fc_js = array(
   'sending'  => array('it'=>'Invio...','en'=>'Sending...','fr'=>'Envoi...','es'=>'Enviando...'),
-  'submit'   => array('it'=>'Invia la richiesta','en'=>'Send your request','fr'=>'Envoyer la demande','es'=>'Enviar la solicitud'),
+  'submit'   => array('it'=>'Invia richiesta','en'=>'Send your request','fr'=>'Envoyer la demande','es'=>'Enviar la solicitud'),
   'privacy'  => array('it'=>'Devi accettare la privacy policy per continuare.','en'=>'You must accept the privacy policy to continue.','fr'=>'Vous devez accepter la politique de confidentialité pour continuer.','es'=>'Debes aceptar la política de privacidad para continuar.'),
   'error'    => array('it'=>'Invio non riuscito. Riprova tra un attimo oppure scrivici a business@toagency.it.','en'=>'Sending failed. Please try again in a moment, or email us at business@toagency.it.','fr'=>"L'envoi a échoué. Réessayez dans un instant ou écrivez-nous à business@toagency.it.",'es'=>'No se ha podido enviar. Inténtalo de nuevo en un momento o escríbenos a business@toagency.it.'),
   'pack'     => array('it'=>'Pacchetto','en'=>'Package','fr'=>'Formule','es'=>'Paquete'),

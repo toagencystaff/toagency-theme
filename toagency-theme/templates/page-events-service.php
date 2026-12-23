@@ -22,7 +22,7 @@ $url = function($k) use ($pages, $lang) {
 };
 
 $t = array(
-    'cta'      => array('it'=>"Richiedi un preventivo",'en'=>"Request a quote",'fr'=>"Demandez un devis",'es'=>"Solicita un presupuesto"),
+    'cta'      => array('it'=>"Richiedi preventivo",'en'=>"Request a quote",'fr'=>"Demandez un devis",'es'=>"Pide presupuesto"),
     'line'     => array('it'=>"Raccontaci cosa ti serve per l'evento: ce ne occupiamo noi.",'en'=>"Tell us what your event needs: we'll take care of it.",'fr'=>"Dites-nous ce dont votre événement a besoin : nous nous en occupons.",'es'=>"Cuéntanos qué necesita tu evento: nos encargamos nosotros."),
     'b2bonly'  => array('it'=>"Servizio per aziende, agenzie e produzioni — non per candidature.",'en'=>"A service for companies, agencies and productions — not for job applications.",'fr'=>"Un service pour entreprises, agences et productions — pas pour les candidatures.",'es'=>"Un servicio para empresas, agencias y producciones — no para candidaturas."),
     'talentexit' => array('it'=>"Sei un talent in cerca di lavoro? Registrati qui",'en'=>"Are you a talent looking for work? Register here",'fr'=>"Vous êtes un talent à la recherche de travail ? Inscrivez-vous ici",'es'=>"¿Eres un talento que busca trabajo? Regístrate aquí"),

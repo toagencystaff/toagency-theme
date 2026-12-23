@@ -771,6 +771,7 @@ function _t_raw($strings) {
 
 // === FIX 2026-05-30 marco — schema markup #33 ===
 require_once get_template_directory() . '/inc/toa-rating.php'; // #1252
+require_once get_template_directory() . '/inc/og-jpeg.php'; // #1060 anteprime link: WebP -> JPEG
 require_once get_template_directory() . '/inc/schema.php';
 // 2026-08-25 marco — short-link dei filtri talent/crew database (chat TEMA LINK-FILTRI-CORTI)
 require_once get_template_directory() . '/inc/toa-shortlink.php';
@@ -916,6 +917,7 @@ add_action('wp_footer', function() {
     @media(max-width:768px){.toa-cast-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
     @media(max-width:480px){.toa-cast-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
     </style>
+    <script src="/crm_toagency/assets/foto-zoom.js" defer></script>
     <script>
     (function(){
       if (document.getElementById('toa-cast-talent')) return; // anti doppia iniezione
@@ -989,7 +991,7 @@ add_action('wp_footer', function() {
           var rot=parseInt(t.foto_rotazione,10)||0;
           var pos=(typeof t.foto_position==='string'&&/^\d{1,3}%\s+\d{1,3}%$/.test(t.foto_position.trim()))?t.foto_position.trim():'';
           var ist=''; if(rot)ist+='transform:rotate('+rot+'deg) scale('+((rot===90||rot===270)?1.35:1)+');'; if(pos)ist+='object-position:'+pos+';';
-          return '<div class="toa-cast-card"><img src="'+FOTO+encodeURIComponent(t.id)+'" alt="'+esc(nm)+'"'+(ist?' style="'+ist+'"':'')+' loading="lazy" decoding="async" onerror="this.closest(\'.toa-cast-card\').remove()" onload="if(!this.naturalWidth||this.naturalWidth<10)this.closest(\'.toa-cast-card\').remove()"><div class="ov"><b>'+esc(nm)+'</b>'+(code?'<span class="code">'+esc(code)+'</span>':'')+(m.length?'<span>'+esc(m.join(' · '))+'</span>':'')+'</div></div>';
+          return '<div class="toa-cast-card"><img src="'+FOTO+encodeURIComponent(t.id)+'" alt="'+esc(nm)+'"'+(ist?' style="'+ist+'"':'')+' '+(parseFloat(t.foto_zoom)>1?' data-fi-zoom="'+parseFloat(t.foto_zoom)+'"':'')+' loading="lazy" decoding="async" onerror="this.closest(\'.toa-cast-card\').remove()" onload="if(!this.naturalWidth||this.naturalWidth<10)this.closest(\'.toa-cast-card\').remove()"><div class="ov"><b>'+esc(nm)+'</b>'+(code?'<span class="code">'+esc(code)+'</span>':'')+(m.length?'<span>'+esc(m.join(' · '))+'</span>':'')+'</div></div>';
         }).join('');
         sec.style.display='';
       }).catch(function(){ try{sec.remove();}catch(e){} });
@@ -1102,6 +1104,7 @@ add_action('wp_footer', function() {
     @media(max-width:480px){.toa-cast-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
     </style>
     <div id="tmGateHold" style="display:none"><?php toa_component('b2b-intent-gate', array('form_id' => 'tmForm')); /* #988 */ ?></div>
+    <script src="/crm_toagency/assets/foto-zoom.js" defer></script>
     <script>
     (function(){
       var L = <?php echo json_encode(substr(get_locale(),0,2)); ?>;
@@ -1138,7 +1141,7 @@ add_action('wp_footer', function() {
                 var rot=parseInt(t.foto_rotazione,10)||0;
                 var pos=(typeof t.foto_position==='string'&&/^\d{1,3}%\s+\d{1,3}%$/.test(t.foto_position.trim()))?t.foto_position.trim():'';
                 var ist=''; if(rot)ist+='transform:rotate('+rot+'deg) scale('+((rot===90||rot===270)?1.35:1)+');'; if(pos)ist+='object-position:'+pos+';';
-                return '<div class="toa-cast-card"><img src="'+FOTO+encodeURIComponent(t.id)+'" alt="'+esc(nm)+'"'+(ist?' style="'+ist+'"':'')+' loading="lazy" decoding="async" onerror="this.closest(\'.toa-cast-card\').remove()" onload="if(!this.naturalWidth||this.naturalWidth<10)this.closest(\'.toa-cast-card\').remove()"><div class="ov"><b>'+esc(nm)+'</b>'+(code?'<span class="code">'+esc(code)+'</span>':'')+(m.length?'<span>'+esc(m.join(' · '))+'</span>':'')+'</div></div>';
+                return '<div class="toa-cast-card"><img src="'+FOTO+encodeURIComponent(t.id)+'" alt="'+esc(nm)+'"'+(ist?' style="'+ist+'"':'')+' '+(parseFloat(t.foto_zoom)>1?' data-fi-zoom="'+parseFloat(t.foto_zoom)+'"':'')+' loading="lazy" decoding="async" onerror="this.closest(\'.toa-cast-card\').remove()" onload="if(!this.naturalWidth||this.naturalWidth<10)this.closest(\'.toa-cast-card\').remove()"><div class="ov"><b>'+esc(nm)+'</b>'+(code?'<span class="code">'+esc(code)+'</span>':'')+(m.length?'<span>'+esc(m.join(' · '))+'</span>':'')+'</div></div>';
               }).join('');
               sec.style.display='';
             })
